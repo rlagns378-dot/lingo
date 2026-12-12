@@ -59,17 +59,17 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <header><b>한걸음</b><span id="stats"></span></header>
 <nav id="langs"></nav>
 <main id="app"></main>
-<script src="pron.js?v=27"></script>
-<script src="convo.js?v=27"></script>
-<script src="toeic.js?v=27"></script>
-<script src="japanese.js?v=27"></script>
-<script src="more.js?v=27"></script>
-<script src="pattern.js?v=27"></script>
-<script src="textbook.js?v=27"></script>
-<script src="story.js?v=27"></script>
-<script src="cert.js?v=27"></script>
-<script src="level.js?v=27"></script><script src="fill.js?v=27"></script>
-<script src="pron-data.js?v=27"></script>
+<script src="pron.js?v=28"></script>
+<script src="convo.js?v=28"></script>
+<script src="toeic.js?v=28"></script>
+<script src="japanese.js?v=28"></script>
+<script src="more.js?v=28"></script>
+<script src="pattern.js?v=28"></script>
+<script src="textbook.js?v=28"></script>
+<script src="story.js?v=28"></script>
+<script src="cert.js?v=28"></script>
+<script src="level.js?v=28"></script><script src="fill.js?v=28"></script><script src="fill-ja.js?v=28"></script><script src="fill-zh.js?v=28"></script><script src="fill-es.js?v=28"></script><script src="fill-en.js?v=28"></script>
+<script src="pron-data.js?v=28"></script>
 <script>
 {
 /* 일본어: 한자|음독|훈독|뜻|예시단어|예시읽기|예시뜻|음성인식 대체정답
@@ -134,7 +134,11 @@ for(const k in D)if(k!=='toeic'){const ls=D[k].levels;ls.forEach((l,i)=>{l.kind=
   ls.sort((a,b)=>a.tab-b.tab||a.stg-b.stg||(KIND[a.kind]||0)-(KIND[b.kind]||0)||a.i-b.i);for(const l of ls)l.sec=STG[l.stg-1];
   console.assert(new Set(ls.map(l=>l.t)).size===ls.length,'제목 중복',k)}
 const parseSay=s=>{const f=s.split('|');return{id:f[0],w:f[0],p1:f[1],p2:f[2],m:f[3],swap:f[4],lab:f[0],labm:f[3],say:f[5]||f[0],alt:[f[0],f[1],f[5]].filter(Boolean)}};
-for(const k in window.FILL||{})for(const t in FILL[k]){const u=D[k].levels.find(l=>l.t===t);console.assert(u&&u.say,'fill: 단원 없음',k,t);if(u&&u.say)u.say.push(...FILL[k][t])}
+// 덧붙인 단어·문장(fill*.js). 일본어 한글 발음이 비면 가나로 자동 생성, 중국어·영어 단어 단원은 5번째 칸이 한글 발음/IPA
+for(const k in window.FILL||{})for(const t in FILL[k]){const u=D[k].levels.find(l=>l.t===t);console.assert(u,'fill: 단원 없음',k,t);if(!u)continue;
+  for(let r of FILL[k][t]){const f=r.split('|');
+    if(u.say){if(k==='ja'&&!f[2]){f[2]=kana2ko(f[1],1);r=f.join('|')}u.say.push(r)}
+    else{if(k==='zh'||k==='en'){if(f[4])PRON[k==='zh'?'ko':'ipa'][(u.idp||'')+f[0]]=f[4];r=f.slice(0,4).join('|')}u.w.push(r)}}}
 for(const k in D)for(const l of D[k].levels){l.w=l.say?l.say.map(parseSay):l.w.map(s=>parse(k,s));if(l.idp)for(const e of l.w)e.id=l.idp+e.id}
 // 발음 두 가지: o=원어 표기(가나·병음·IPA), k=한국어 발음
 const PR=window.PRON||{ko:{},ipa:{}},hasKo=x=>/[가-힣]/.test(x||'');
@@ -184,7 +188,8 @@ const vScore=v=>{const n=v.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').
 const voices=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').startsWith(L().tts.startsWith('es')?'es':L().tts)).sort((a,b)=>vScore(b)-vScore(a)):[];
 const voice=()=>{const vs=voices();return vs.find(v=>v.name===S.voice[S.lang])||vs[0]};
 /* 효과음: 파일 없이 Web Audio로 합성. 정답=두 음 올라감, 오답=낮은 두 음, 통과=세 음 */
-let ac;const sfx=k=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+let ac;const sfx=k=>{try{if(navigator.audioSession)navigator.audioSession.type='playback';// 아이폰 무음 스위치에도 들리게
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
   const seq={ok:[[659,0],[988,.09]],bad:[[220,0],[175,.12]],win:[[523,0],[659,.12],[784,.24],[1047,.36]]}[k];
   for(const[f,t]of seq){const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+t;o.type=k==='bad'?'triangle':'sine';o.frequency.value=f;
     g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.25,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+.25);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+.3)}}catch(e){}};
@@ -272,7 +277,7 @@ function build(l){const pane=$('#pane'),qs=shuffle(l.w.filter(e=>toks(e.w).lengt
       if(b.dataset.p!=null){pick.push(...pool.splice(+b.dataset.p,1));paint()}
       else if(b.dataset.a!=null){pool.push(...pick.splice(+b.dataset.a,1));paint()}
       else if(b.id==='chk'){pane.dataset.done=1;const ok=pick.map(c=>c.w).join('|')===t.join('|');sfx(ok?'ok':'bad');if(ok){score++;S.xp+=10}
-        $('#msg').innerHTML=ok?'정답!':`정답: ${e.w}`;$('#msg').style.color=ok?'var(--ok)':'var(--bad)';speak(e.say);
+        $('#msg').innerHTML=ok?'정답!':`정답: ${e.w}`;$('#msg').style.color=ok?'var(--ok)':'var(--bad)';{const m=n;setTimeout(()=>m===n&&speak(e.say),450)};
         $('#chk').outerHTML='<button class="main" id="nxt">다음</button>'}
       else if(b.id==='nxt'){delete pane.dataset.done;n++;draw()}}};
   delete pane.dataset.done;draw()}
@@ -290,7 +295,7 @@ function quiz(l){const pane=$('#pane'),qs=[];
     pane.onclick=ev=>{const b=ev.target.closest('[data-o]');if(!b||pane.dataset.done)return;pane.dataset.done=1;
       const ok=b.dataset.o===e.id;sfx(ok?'ok':'bad');if(ok){score++;S.xp+=10}
       for(const x of pane.querySelectorAll('[data-o]'))if(x.dataset.o===e.id)x.classList.add('ok');if(!ok)b.classList.add('bad');
-      $('#msg').innerHTML=(ok?'정답!':`오답 — ${e.lab} : ${e.labm}`)+` <button class="main" data-next>계속</button>`;speak(e.say);
+      $('#msg').innerHTML=(ok?'정답!':`오답 — ${e.lab} : ${e.labm}`)+` <button class="main" data-next>계속</button>`;{const m=n;setTimeout(()=>m===n&&speak(e.say),450)};// 효과음이 먼저 들리게
       pane.querySelector('[data-next]').onclick=ev2=>{ev2.stopPropagation();delete pane.dataset.done;n++;draw()}}};
   const end=()=>{const pct=score*10,k=key(app.dataset.lv);if(pct>=80)sfx('win');S.best[k]=Math.max(S.best[k]||0,pct);streak();save();stats();
     pane.innerHTML=`<div class="flash"><div class="big">${pct}%</div><p>${pct>=80?'통과!':'80% 이상이면 통과예요. 그래도 다음 단계로 바로 넘어갈 수 있어요.'}</p>
