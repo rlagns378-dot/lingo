@@ -218,13 +218,13 @@ function home(){stats();langs();
 const nx=i=>{const a=L().levels[i],b=L().levels[i+1];return b&&a.tab===b.tab};// 단어↔회화 경계에서는 다음 단계 숨김
 function level(i){const l=L().levels[i];if(l.tab!=null)S.tab=l.tab;
   app.innerHTML=`<div class="row"><button data-home>← 목록</button>${nx(i)?`<button data-lv="${i+1}">다음 단계 →</button>`:''}</div><h2>${l.t}</h2><p class="mute">${l.d}${l.plan?'':` · ${l.w.length}개`}</p>${l.tip?`<p class="flash" style="min-height:0;padding:14px;text-align:start">${l.tip.startsWith('핵심 패턴')||l.story?l.tip:(S.lang==='toeic'?'전략':'문화 팁')+': '+l.tip}</p>`:''}
-  <div class="row">${l.story?'<button data-mode="read">이야기 읽기</button>':''}<button class="main" data-mode="deck">단어장 (카드)</button><button data-mode="quiz">퀴즈</button><button data-mode="talk">말하기</button>${l.w.filter(e=>toks(e.w).length>2).length>=2?'<button data-mode="build">문장 만들기</button>':''}${l.mock?'<button data-mode="mock">실전 연습</button>':''}</div><div id="pane"></div>`;
+  <div class="row">${l.story?'<button data-mode="read">이야기 읽기</button>':''}<button class="main" data-mode="deck">단어장 (카드)</button><button data-mode="quiz">퀴즈</button><button data-mode="talk">말하기</button>${l.w.filter(e=>toks(e.w).length>2).length>=2?'<button data-mode="build">문장 만들기</button>':''}${l.mock?'<button data-mode="mock">실전 연습</button>':''}<button data-mode="call" ${AI?'':'hidden'}>AI 통화</button></div><div id="pane"></div>`;
   app.dataset.lv=i;
   if(l.plan){app.querySelector('.row').remove();$('#pane').innerHTML=l.plan.map((d,j)=>`<label class="flash" style="display:flex;gap:12px;align-items:center;min-height:0;padding:12px;text-align:start;margin:8px 0"><input type="checkbox" data-pl="${j}" ${S.plan[j]?'checked':''} style="width:22px;height:22px">${d}</label>`).join('');
     $('#pane').onchange=ev=>{S.plan[ev.target.dataset.pl]=ev.target.checked;if(ev.target.checked){streak();S.xp+=5}save();stats()};return}
   mode(l.story?'read':'deck')}
 function mode(m){for(const b of app.querySelectorAll('[data-mode]'))b.classList.toggle('main',b.dataset.mode===m);
-  const l=L().levels[app.dataset.lv];({deck,quiz,talk,mock,build,read})[m](l)}
+  const l=L().levels[app.dataset.lv];if(m!=='call')DIC?.stop().catch(()=>{});({deck,quiz,talk,mock,build,read,call})[m](l)}
 
 /* 단어장: 앞면(단어) → 뒷면(읽기·뜻·예시) → 다시/어려움/좋음/쉬움 */
 const TONES='<small class="mute"><span class="t1">1성 ˉ 높고 평평</span> · <span class="t2">2성 ˊ 올라감</span> · <span class="t3">3성 ˇ 낮게 꺾임</span> · <span class="t4">4성 ˋ 뚝 떨어짐</span> · <span class="t5">경성(5성) 짧고 가볍게</span></small>';
@@ -320,6 +320,40 @@ function talk(l){const pane=$('#pane');pane.onclick=null;let n=0;
       r.start()}};
   draw()}
 
+/* AI 통화: Claude 링크에서만. 상대 역할 대사 → 학습자 답(음성·타자) → 교정 → 끝나면 피드백 */
+let AI=null,DIC=null;const LN={ja:'일본어',zh:'중국어',es:'스페인어',en:'영어',toeic:'영어'};
+function call(l){const pane=$('#pane');pane.onclick=null;const name=LN[S.lang],hist=[];let busy=0,turns=0;
+  const ex=l.w.slice(0,8).map(e=>e.w+' ('+e.m+')').join(' / ');
+  const sys=`너는 ${name} 회화 연습 상대야. 상황: "${l.t}". ${l.tip||''}\n참고 표현: ${ex}\n규칙: 이 상황에 맞는 상대 역할(점원, 친구, 면접관 등)을 맡아 ${name}로만 1~2문장 짧게 말해. 학습자 수준에 맞게 쉬운 말을 쓰고, 매번 대화가 이어지도록 질문하거나 반응해. 학습자가 한국어로 말하면 그 뜻의 ${name} 표현을 fix에 알려 주고 대화를 이어가.\nJSON만 출력: {"say":"${name} 대사","read":"${S.lang==='zh'?'병음':S.lang==='ja'?'히라가나 읽기':''}${S.lang==='zh'||S.lang==='ja'?'':'빈 문자열'}","ko":"대사의 한국어 뜻","fix":"학습자의 방금 말에 어색하거나 틀린 곳이 있으면 고친 문장 + 짧은 한국어 설명, 없으면 빈 문자열"}`;
+  pane.innerHTML=`<p class="mute">AI가 "${l.t}" 상황의 상대역을 맡아요. 대답은 ${DIC?'마이크 버튼으로 말하거나 ':''}직접 입력해요${DIC?'':' (휴대폰은 키보드의 마이크 버튼으로 말할 수 있어요)'}.</p>
+    <div id="log" style="display:flex;flex-direction:column;gap:10px;margin:12px 0"></div>
+    <div class="row" style="flex-wrap:nowrap"><input id="ci" placeholder="${name}로 대답해 보세요" autocomplete="off" style="flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line,#444);background:transparent;color:inherit;font:inherit">${DIC?'<button id="cm">🎤</button>':''}<button class="main" id="cs">보내기</button></div>
+    <div class="row"><button id="ce">통화 끝내고 피드백 받기</button></div><p class="msg" id="msg"></p>`;
+  const log=$('#log'),ci=$('#ci'),msg=$('#msg');
+  const bubble=(me,main,sub,fix)=>{const d=document.createElement('div');d.className='flash';d.style.cssText=`min-height:0;padding:12px;text-align:start;margin:0;${me?'align-self:flex-end;max-width:85%':'max-width:92%'}`;
+    const m=document.createElement('div');m.textContent=main;m.style.fontSize='1.1em';d.append(m);
+    for(const[t,c]of[[sub,'mute'],[fix,'msg']])if(t){const x=document.createElement('div');x.className=c;x.textContent=t;d.append(x)}
+    if(!me){const b=document.createElement('button');b.textContent='다시 듣기';b.style.marginTop='6px';b.onclick=()=>speak(main);d.append(b)}
+    log.append(d);d.scrollIntoView({block:'nearest',behavior:'smooth'});return d};
+  const err=e=>{busy=0;msg.textContent=e?.code==='rate_limited'?'요청이 많아요. 잠시 후 다시 보내 주세요.':e?.code==='not_granted'?'Claude 사용이 허용되지 않았어요.':'응답을 받지 못했어요. 다시 보내 주세요.'};
+  const ask=async()=>{busy=1;msg.textContent='상대가 말하는 중…';
+    const input=[{role:'user',content:sys+'\n\n대화를 시작해 줘. 첫 대사를 해.'}];for(const h of hist)input.push(h);
+    try{const r=await AI.json(input,{cache:false});if(!r||!r.say)throw{};
+      if(r.fix&&log.lastChild){const x=document.createElement('div');x.className='msg';x.textContent='✏️ '+r.fix;log.lastChild.append(x)}
+      hist.push({role:'assistant',content:JSON.stringify({say:r.say})});
+      bubble(0,r.say,[r.read,r.ko].filter(Boolean).join(' · '));speak(r.say);busy=0;msg.textContent=''}catch(e){err(e)}};
+  const send=()=>{const t=ci.value.trim();if(!t||busy)return;ci.value='';bubble(1,t);hist.push({role:'user',content:t});turns++;ask()};
+  $('#cs').onclick=send;ci.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing)send()};
+  if(DIC){const mb=$('#cm');let on=0;
+    mb.onclick=()=>{if(on){DIC.stop().then(()=>{on=0;mb.textContent='🎤';send()}).catch(()=>{});return}
+      speechSynthesis?.cancel();DIC.start().catch(e=>{msg.textContent=e?.code==='not_granted'?'마이크가 허용되지 않았어요. 입력으로 대답해 주세요.':'마이크를 켜지 못했어요.'});on=1;mb.textContent='⏹';base=ci.value?ci.value+' ':''}}
+  $('#ce').onclick=async()=>{if(busy)return;if(!turns){msg.textContent='한 번 이상 대답한 뒤에 피드백을 받을 수 있어요.';return}busy=1;msg.textContent='피드백 만드는 중…';
+    const t=hist.map(h=>(h.role==='user'?'학습자: '+h.content:'상대: '+JSON.parse(h.content).say)).join('\n');
+    try{const r=await AI(`다음은 한국인 학습자의 ${name} 회화 연습 대화야(상황: ${l.t}).\n${t}\n\n한국어로 짧게 피드백해 줘: 잘한 점 1~2개, 고치면 좋을 표현 2~3개(원래 말 → 자연스러운 표현), 다음에 써 볼 표현 2개. 마크다운 기호 없이 줄바꿈으로만 구분해.`,{cache:false});
+      const d=bubble(1,'📝 피드백');d.style.alignSelf='stretch';d.style.maxWidth='none';const x=document.createElement('div');x.style.whiteSpace='pre-wrap';x.textContent=r.text;d.append(x);
+      S.xp+=Math.min(turns,10)*2;streak();save();stats();sfx('win');busy=0;msg.textContent=`통화 완료! +${Math.min(turns,10)*2} XP`}catch(e){err(e)}};
+  ask()}
+let base='';
 let mockStop=()=>{};
 function mock(l){const pane=$('#pane'),m=l.mock;pane.onclick=null;let n=0,timer,rec,run=0;
   const stop=()=>{clearInterval(timer);try{rec&&rec.stop()}catch{}};
@@ -347,6 +381,8 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.dataset.home!=null)home()});
 if('serviceWorker'in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});// 홈 화면 설치 후 오프라인 사용
 home();
+if(window.claude){claude.use('sample').then(x=>{if(!x)return;AI=x;for(const b of document.querySelectorAll('[data-mode=call]'))b.hidden=false}).catch(()=>{});
+  claude.use('dictation').then(d=>{if(!d)return;DIC=d;d.onPartial(({text})=>{const c=$('#ci');if(c)c.value=base+text});d.onFinal(({text})=>{const c=$('#ci');if(c){base+=text+' ';c.value=base}})}).catch(()=>{})}
 // 기기 간 학습 기록 동기화: Claude 링크(아티팩트)에서만 켜짐. 로컬 서버에는 window.claude가 없어 건너뜀
 if(window.claude)(async()=>{try{
   const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;
