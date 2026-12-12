@@ -59,17 +59,17 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <header><b>한걸음</b><span id="stats"></span></header>
 <nav id="langs"></nav>
 <main id="app"></main>
-<script src="pron.js?v=25"></script>
-<script src="convo.js?v=25"></script>
-<script src="toeic.js?v=25"></script>
-<script src="japanese.js?v=25"></script>
-<script src="more.js?v=25"></script>
-<script src="pattern.js?v=25"></script>
-<script src="textbook.js?v=25"></script>
-<script src="story.js?v=25"></script>
-<script src="cert.js?v=25"></script>
-<script src="level.js?v=25"></script>
-<script src="pron-data.js?v=25"></script>
+<script src="pron.js?v=26"></script>
+<script src="convo.js?v=26"></script>
+<script src="toeic.js?v=26"></script>
+<script src="japanese.js?v=26"></script>
+<script src="more.js?v=26"></script>
+<script src="pattern.js?v=26"></script>
+<script src="textbook.js?v=26"></script>
+<script src="story.js?v=26"></script>
+<script src="cert.js?v=26"></script>
+<script src="level.js?v=26"></script>
+<script src="pron-data.js?v=26"></script>
 <script>
 {
 /* 일본어: 한자|음독|훈독|뜻|예시단어|예시읽기|예시뜻|음성인식 대체정답
@@ -182,6 +182,11 @@ function stats(){$('#stats').textContent=`XP ${S.xp} · 연속 ${S.streak}일${s
 const vScore=v=>{const n=v.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC');v={name:n};return(/natural|neural|online/i.test(v.name)?8:0)+(/siri|premium|enhanced|고품질/i.test(v.name)?6:0)+(/google/i.test(v.name)?4:0)+(/kyoko|o-ren|hattori|tingting|meijia|lili|yu-shu|monica|paulina|marisol|jorge|juan|diego|marisa|francisca|samantha|ava|zoe|evan/i.test(v.name)?5:0)+(/compact|eloquence|novelty|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|fred|junior|ralph|kathy|zarvox|whisper|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|wobble|bahh|bad news|good news/i.test(v.name)?-6:0)};
 const voices=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').startsWith(L().tts.startsWith('es')?'es':L().tts)).sort((a,b)=>vScore(b)-vScore(a)):[];
 const voice=()=>{const vs=voices();return vs.find(v=>v.name===S.voice[S.lang])||vs[0]};
+/* 효과음: 파일 없이 Web Audio로 합성. 정답=두 음 올라감, 오답=낮은 두 음, 통과=세 음 */
+let ac;const sfx=k=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const seq={ok:[[659,0],[988,.09]],bad:[[220,0],[175,.12]],win:[[523,0],[659,.12],[784,.24],[1047,.36]]}[k];
+  for(const[f,t]of seq){const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+t;o.type=k==='bad'?'triangle':'sine';o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.25,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+.25);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+.3)}}catch(e){}};
 const tip=m=>{let el=$('#toast');if(!el){el=document.createElement('p');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;margin:0;padding:12px 14px;border-radius:12px;background:#222;color:#fff;z-index:9';document.body.append(el)}el.textContent=m;clearTimeout(el.t);el.t=setTimeout(()=>el.remove(),5000)};
 function speak(t,end){if(!window.speechSynthesis){tip('이 브라우저는 듣기(음성 합성)를 지원하지 않아요.');return end&&end()}
   if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();// 휴대폰 Safari는 바로 cancel→speak 하면 소리가 안 나는 경우가 있어 필요할 때만
@@ -265,7 +270,7 @@ function build(l){const pane=$('#pane'),qs=shuffle(l.w.filter(e=>toks(e.w).lengt
     pane.onclick=ev=>{const b=ev.target.closest('button');if(!b||(pane.dataset.done&&b.id!=='nxt'))return;
       if(b.dataset.p!=null){pick.push(...pool.splice(+b.dataset.p,1));paint()}
       else if(b.dataset.a!=null){pool.push(...pick.splice(+b.dataset.a,1));paint()}
-      else if(b.id==='chk'){pane.dataset.done=1;const ok=pick.map(c=>c.w).join('|')===t.join('|');if(ok){score++;S.xp+=10}
+      else if(b.id==='chk'){pane.dataset.done=1;const ok=pick.map(c=>c.w).join('|')===t.join('|');sfx(ok?'ok':'bad');if(ok){score++;S.xp+=10}
         $('#msg').innerHTML=ok?'정답!':`정답: ${e.w}`;$('#msg').style.color=ok?'var(--ok)':'var(--bad)';speak(e.say);
         $('#chk').outerHTML='<button class="main" id="nxt">다음</button>'}
       else if(b.id==='nxt'){delete pane.dataset.done;n++;draw()}}};
@@ -282,11 +287,11 @@ function quiz(l){const pane=$('#pane'),qs=[];
       <div class="opts">${opts.map(o=>`<button data-o="${o.id}">${type===0?o.m:type===3?o.exr:o.lab}</button>`).join('')}</div><p class="msg" id="msg"></p>`;
     if(type===2)speak(e.say);
     pane.onclick=ev=>{const b=ev.target.closest('[data-o]');if(!b||pane.dataset.done)return;pane.dataset.done=1;
-      const ok=b.dataset.o===e.id;if(ok){score++;S.xp+=10}
+      const ok=b.dataset.o===e.id;sfx(ok?'ok':'bad');if(ok){score++;S.xp+=10}
       for(const x of pane.querySelectorAll('[data-o]'))if(x.dataset.o===e.id)x.classList.add('ok');if(!ok)b.classList.add('bad');
       $('#msg').innerHTML=(ok?'정답!':`오답 — ${e.lab} : ${e.labm}`)+` <button class="main" data-next>계속</button>`;speak(e.say);
       pane.querySelector('[data-next]').onclick=ev2=>{ev2.stopPropagation();delete pane.dataset.done;n++;draw()}}};
-  const end=()=>{const pct=score*10,k=key(app.dataset.lv);S.best[k]=Math.max(S.best[k]||0,pct);streak();save();stats();
+  const end=()=>{const pct=score*10,k=key(app.dataset.lv);if(pct>=80)sfx('win');S.best[k]=Math.max(S.best[k]||0,pct);streak();save();stats();
     pane.innerHTML=`<div class="flash"><div class="big">${pct}%</div><p>${pct>=80?'통과!':'80% 이상이면 통과예요. 그래도 다음 단계로 바로 넘어갈 수 있어요.'}</p>
     <div class="row"><button class="main" data-mode="quiz">다시 풀기</button><button data-home>목록으로</button>${nx(+app.dataset.lv)?`<button data-lv="${+app.dataset.lv+1}">다음 단계 →</button>`:''}</div></div>`;pane.onclick=null};
   delete pane.dataset.done;draw()}
@@ -303,7 +308,7 @@ function talk(l){const pane=$('#pane');pane.onclick=null;let n=0;
     <div class="row"><button id="prev" ${n?'':'disabled'}>이전</button><button id="nx" ${n<l.w.length-1?'':'disabled'}>다음</button></div>`;
     $('#prev').onclick=()=>{n--;draw()};$('#nx').onclick=()=>{n++;draw()};
     if(SR)$('#mic').onclick=()=>{const r=new SR();r.lang=L().tts;r.maxAlternatives=5;$('#msg').textContent='듣는 중…';
-      r.onresult=ev=>{const alts=[...ev.results[0]].map(a=>a.transcript),ok=alts.some(t=>match(t,e.alt));
+      r.onresult=ev=>{const alts=[...ev.results[0]].map(a=>a.transcript),ok=alts.some(t=>match(t,e.alt));sfx(ok?'ok':'bad');
         $('#msg').textContent=`인식: "${alts[0]}" → ${ok?'정확해요! +5 XP':'조금 달라요. 다시 해 봐요.'}`;if(ok){S.xp+=5;streak();save();stats()}};
       r.onerror=ev=>$('#msg').textContent='음성 인식 오류: '+ev.error+(ev.error==='not-allowed'?' (마이크 권한을 확인하세요. Claude 링크로 연 경우에는 말하기를 쓸 수 없어요)':'');
       r.start()}};
