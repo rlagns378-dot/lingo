@@ -59,17 +59,17 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <header><b>한걸음</b><span id="stats"></span></header>
 <nav id="langs"></nav>
 <main id="app"></main>
-<script src="pron.js?v=26"></script>
-<script src="convo.js?v=26"></script>
-<script src="toeic.js?v=26"></script>
-<script src="japanese.js?v=26"></script>
-<script src="more.js?v=26"></script>
-<script src="pattern.js?v=26"></script>
-<script src="textbook.js?v=26"></script>
-<script src="story.js?v=26"></script>
-<script src="cert.js?v=26"></script>
-<script src="level.js?v=26"></script>
-<script src="pron-data.js?v=26"></script>
+<script src="pron.js?v=27"></script>
+<script src="convo.js?v=27"></script>
+<script src="toeic.js?v=27"></script>
+<script src="japanese.js?v=27"></script>
+<script src="more.js?v=27"></script>
+<script src="pattern.js?v=27"></script>
+<script src="textbook.js?v=27"></script>
+<script src="story.js?v=27"></script>
+<script src="cert.js?v=27"></script>
+<script src="level.js?v=27"></script><script src="fill.js?v=27"></script>
+<script src="pron-data.js?v=27"></script>
 <script>
 {
 /* 일본어: 한자|음독|훈독|뜻|예시단어|예시읽기|예시뜻|음성인식 대체정답
@@ -134,6 +134,7 @@ for(const k in D)if(k!=='toeic'){const ls=D[k].levels;ls.forEach((l,i)=>{l.kind=
   ls.sort((a,b)=>a.tab-b.tab||a.stg-b.stg||(KIND[a.kind]||0)-(KIND[b.kind]||0)||a.i-b.i);for(const l of ls)l.sec=STG[l.stg-1];
   console.assert(new Set(ls.map(l=>l.t)).size===ls.length,'제목 중복',k)}
 const parseSay=s=>{const f=s.split('|');return{id:f[0],w:f[0],p1:f[1],p2:f[2],m:f[3],swap:f[4],lab:f[0],labm:f[3],say:f[5]||f[0],alt:[f[0],f[1],f[5]].filter(Boolean)}};
+for(const k in window.FILL||{})for(const t in FILL[k]){const u=D[k].levels.find(l=>l.t===t);console.assert(u&&u.say,'fill: 단원 없음',k,t);if(u&&u.say)u.say.push(...FILL[k][t])}
 for(const k in D)for(const l of D[k].levels){l.w=l.say?l.say.map(parseSay):l.w.map(s=>parse(k,s));if(l.idp)for(const e of l.w)e.id=l.idp+e.id}
 // 발음 두 가지: o=원어 표기(가나·병음·IPA), k=한국어 발음
 const PR=window.PRON||{ko:{},ipa:{}},hasKo=x=>/[가-힣]/.test(x||'');
