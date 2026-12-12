@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#d62828">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한걸음">
 <title>한걸음 언어 학습</title>
 <meta name="claude:search" content="일본어·중국어·스페인어·영어와 TOEIC 스피킹을 단계별로 익히는 언어 학습 앱이에요. 단어와 회화 탭에서 1단계 입문부터 6단계 고급까지 카드, 퀴즈, 말하기, 문장 만들기로 연습해요. 모든 카드에 원어 표기와 한국어 발음이 있고, 간격 반복 복습으로 다시 볼 카드를 알려 줘요.">
 <style>
@@ -329,6 +334,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.dataset.lv)level(+b.dataset.lv);
   if(b.dataset.mode)mode(b.dataset.mode);
   if(b.dataset.home!=null)home()});
+if('serviceWorker'in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});// 홈 화면 설치 후 오프라인 사용
 home();
 // 기기 간 학습 기록 동기화: Claude 링크(아티팩트)에서만 켜짐. 로컬 서버에는 window.claude가 없어 건너뜀
 if(window.claude)(async()=>{try{
