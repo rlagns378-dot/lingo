@@ -194,7 +194,8 @@ let ac;const sfx=k=>{try{if(navigator.audioSession)navigator.audioSession.type='
   for(const[f,t]of seq){const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+t;o.type=k==='bad'?'triangle':'sine';o.frequency.value=f;
     g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.25,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+.25);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+.3)}}catch(e){}};
 const tip=m=>{let el=$('#toast');if(!el){el=document.createElement('p');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;margin:0;padding:12px 14px;border-radius:12px;background:#222;color:#fff;z-index:9';document.body.append(el)}el.textContent=m;clearTimeout(el.t);el.t=setTimeout(()=>el.remove(),5000)};
-function speak(t,end){if(!window.speechSynthesis){tip('이 브라우저는 듣기(음성 합성)를 지원하지 않아요.');return end&&end()}
+function speak(t,end){if(TTS){TTS.speak(t,{language:L().tts,rate:.95}).then(()=>end&&end(),e=>{if(e?.code==='not_granted'){TTS=null;return speak(t,end)}if(e?.code!=='viewer_stopped')end&&end()});return}// Claude 링크: 브라우저 음성이 막혀 있어 Claude 음성 사용
+  if(!window.speechSynthesis){tip('이 브라우저는 듣기(음성 합성)를 지원하지 않아요.');return end&&end()}
   if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();// 휴대폰 Safari는 바로 cancel→speak 하면 소리가 안 나는 경우가 있어 필요할 때만
   speechSynthesis.resume();const u=new SpeechSynthesisUtterance(t);u.lang=L().tts;u.rate=.95;
   const v=voice();if(v)u.voice=v;else if(!voices().length)tip('이 기기에 '+L().name+' 음성이 없어 기본 음성으로 읽어요. 기기 설정에서 음성을 추가하면 더 정확해요.');
@@ -321,7 +322,7 @@ function talk(l){const pane=$('#pane');pane.onclick=null;let n=0;
   draw()}
 
 /* AI 통화: Claude 링크에서만. 상대 역할 대사 → 학습자 답(음성·타자) → 교정 → 끝나면 피드백 */
-let AI=null,DIC=null;const LN={ja:'일본어',zh:'중국어',es:'스페인어',en:'영어',toeic:'영어'};
+let AI=null,DIC=null,TTS=null;const LN={ja:'일본어',zh:'중국어',es:'스페인어',en:'영어',toeic:'영어'};
 function call(l){const pane=$('#pane');pane.onclick=null;const name=LN[S.lang],hist=[];let busy=0,turns=0;
   const ex=l.w.slice(0,8).map(e=>e.w+' ('+e.m+')').join(' / ');
   const sys=`너는 ${name} 회화 연습 상대야. 상황: "${l.t}". ${l.tip||''}\n참고 표현: ${ex}\n규칙: 이 상황에 맞는 상대 역할(점원, 친구, 면접관 등)을 맡아 ${name}로만 1~2문장 짧게 말해. 학습자 수준에 맞게 쉬운 말을 쓰고, 매번 대화가 이어지도록 질문하거나 반응해. 학습자가 한국어로 말하면 그 뜻의 ${name} 표현을 fix에 알려 주고 대화를 이어가.\nJSON만 출력: {"say":"${name} 대사","read":"${S.lang==='zh'?'병음':S.lang==='ja'?'히라가나 읽기':''}${S.lang==='zh'||S.lang==='ja'?'':'빈 문자열'}","ko":"대사의 한국어 뜻","fix":"학습자의 방금 말에 어색하거나 틀린 곳이 있으면 고친 문장 + 짧은 한국어 설명, 없으면 빈 문자열"}`;
@@ -346,7 +347,7 @@ function call(l){const pane=$('#pane');pane.onclick=null;const name=LN[S.lang],h
   $('#cs').onclick=send;ci.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing)send()};
   if(DIC){const mb=$('#cm');let on=0;
     mb.onclick=()=>{if(on){DIC.stop().then(()=>{on=0;mb.textContent='🎤';send()}).catch(()=>{});return}
-      speechSynthesis?.cancel();DIC.start().catch(e=>{msg.textContent=e?.code==='not_granted'?'마이크가 허용되지 않았어요. 입력으로 대답해 주세요.':'마이크를 켜지 못했어요.'});on=1;mb.textContent='⏹';base=ci.value?ci.value+' ':''}}
+      TTS?.stop();window.speechSynthesis?.cancel();DIC.start().catch(e=>{msg.textContent=e?.code==='not_granted'?'마이크가 허용되지 않았어요. 입력으로 대답해 주세요.':'마이크를 켜지 못했어요.'});on=1;mb.textContent='⏹';base=ci.value?ci.value+' ':''}}
   $('#ce').onclick=async()=>{if(busy)return;if(!turns){msg.textContent='한 번 이상 대답한 뒤에 피드백을 받을 수 있어요.';return}busy=1;msg.textContent='피드백 만드는 중…';
     const t=hist.map(h=>(h.role==='user'?'학습자: '+h.content:'상대: '+JSON.parse(h.content).say)).join('\n');
     try{const r=await AI(`다음은 한국인 학습자의 ${name} 회화 연습 대화야(상황: ${l.t}).\n${t}\n\n한국어로 짧게 피드백해 줘: 잘한 점 1~2개, 고치면 좋을 표현 2~3개(원래 말 → 자연스러운 표현), 다음에 써 볼 표현 2개. 마크다운 기호 없이 줄바꿈으로만 구분해.`,{cache:false});
@@ -382,6 +383,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
 if('serviceWorker'in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});// 홈 화면 설치 후 오프라인 사용
 home();
 if(window.claude){claude.use('sample').then(x=>{if(!x)return;AI=x;for(const b of document.querySelectorAll('[data-mode=call]'))b.hidden=false}).catch(()=>{});
+  claude.use('tts').then(x=>{if(x)TTS=x}).catch(()=>{});
   claude.use('dictation').then(d=>{if(!d)return;DIC=d;d.onPartial(({text})=>{const c=$('#ci');if(c)c.value=base+text});d.onFinal(({text})=>{const c=$('#ci');if(c){base+=text+' ';c.value=base}})}).catch(()=>{})}
 // 기기 간 학습 기록 동기화: Claude 링크(아티팩트)에서만 켜짐. 로컬 서버에는 window.claude가 없어 건너뜀
 if(window.claude)(async()=>{try{
