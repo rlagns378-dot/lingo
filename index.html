@@ -71,7 +71,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <script src="textbook.js?v=29"></script>
 <script src="story.js?v=29"></script>
 <script src="cert.js?v=29"></script>
-<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script>
+<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script>
 <script src="pron-data.js?v=29"></script>
 <script>
 {
@@ -123,7 +123,7 @@ if(window.TOEIC)D.toeic=TOEIC;
 // 단계별 재배치: 시험 등급·교재 진도·주제로 1~6단계를 매기고, 단계 안에서는 단어 → 패턴 → 교재 → 상황 회화 → 이야기 순
 const OLD={};for(const k in D)OLD[k]=D[k].levels.map(l=>l.t);
 const STG=['1단계 · 입문','2단계 · 초급','3단계 · 초중급','4단계 · 중급','5단계 · 중상급','6단계 · 고급'];
-const STGD={ja:['문자·기초 단어·첫 문장','JLPT N5 수준','JLPT N4 수준','JLPT N3 수준','JLPT N2 수준','JLPT N1 수준'],zh:['발음·기초 단어·첫 문장','HSK 1~2급 수준','HSK 3급 수준','HSK 4급 수준','HSK 5급 수준',''],es:['기초 단어·첫 문장','DELE A1 수준','DELE A2 수준','DELE B1 수준','DELE B2 수준','DELE C1 수준'],en:['기초 단어·첫 문장','영어 기초','일상 회화 필수','TOEIC 600 수준','TOEIC 800 수준','TOEIC 900 수준']};
+const STGD={ja:['문자·기초 단어·첫 문장','JLPT N5 수준','JLPT N4 수준','JLPT N3 수준','JLPT N2 수준','JLPT N1 수준'],zh:['발음·기초 단어·첫 문장','HSK 1~2급 수준','HSK 3급 수준','HSK 4급 수준','HSK 5급 수준','HSK 6급 수준'],es:['기초 단어·첫 문장','DELE A1 수준','DELE A2 수준','DELE B1 수준','DELE B2 수준','DELE C1 수준'],en:['기초 단어·첫 문장','영어 기초','일상 회화 필수','TOEIC 600 수준','TOEIC 800 수준','TOEIC 900 수준']};
 const TB={'교J1:':[10,30],'교J2:':[8,99],'교J3:':3,'교J4:':4,'교Z1:':[6,99],'교Z2:':3,'교Z3:':4,'교Z4:':5,'교S1:':[6,14],'교S2:':[9,15],'교S3:':[10,99],'교S4:':3,'교S5:':4,'교E:':[8,99,3]};
 const EX=[[/N5|HSK 1급|HSK 2급|HSK 2\)|A1|영어 기초|생활 회화 1|\(기초\)/,2],[/N4|HSK 3급|HSK 3\)|A2|회화 필수|생활 회화 2/,3],[/N3|HSK 4급|HSK 4\)|B1|TOEIC 600|\(중급\)/,4],[/N2|HSK 5급|B2|TOEIC 800/,5],[/N1|C1|TOEIC 900/,6]];
 const stage=l=>{const tb=TB[l.idp];if(l.lv)return l.lv;
@@ -133,7 +133,7 @@ const stage=l=>{const tb=TB[l.idp];if(l.lv)return l.lv;
   if(l.sec==='주제별 단어'||/기초: 숫자|^가타카나:|부수로/.test(l.t))return 1;
   return(EX.find(([r])=>r.test(l.t))||[])[1]};
 const KIND={'패턴 회화':1,'교재 코스':2,'상황 회화':3,'짧은 이야기':4};
-for(const k in D)if(k!=='toeic'){const ls=D[k].levels;ls.forEach((l,i)=>{l.kind=l.sec||'단어';l.tab=KIND[l.kind]?1:0;l.stg=stage(l);l.i=i;console.assert(l.stg>=1&&l.stg<=6,'단계 없음',k,l.t)});
+for(const k in D)if(k!=='toeic'){const ls=D[k].levels;ls.forEach((l,i)=>{l.kind=l.sec||'단어';l.tab=KIND[l.kind]?1:k==='ja'&&(/^한자:/.test(l.t)||l.w?.[0]?.split('|').length>=7)?2:0;l.stg=stage(l);l.i=i;console.assert(l.stg>=1&&l.stg<=6,'단계 없음',k,l.t)});
   ls.sort((a,b)=>a.tab-b.tab||a.stg-b.stg||(KIND[a.kind]||0)-(KIND[b.kind]||0)||a.i-b.i);for(const l of ls)l.sec=STG[l.stg-1];
   console.assert(new Set(ls.map(l=>l.t)).size===ls.length,'제목 중복',k)}
 const parseSay=s=>{const f=s.split('|');return{id:f[0],w:f[0],p1:f[1],p2:f[2],m:f[3],swap:f[4],lab:f[0],labm:f[3],say:f[5]||f[0],alt:[f[0],f[1],f[5]].filter(Boolean)}};
@@ -211,12 +211,12 @@ function streak(){const t=day();if(S.last!==t){S.streak=S.last===day(-1)?S.strea
 
 function langs(){$('#langs').innerHTML=Object.entries(D).map(([k,v])=>`<button data-lang="${k}" class="${k===S.lang?'on':''}">${v.name}</button>`).join('')}
 
-function home(){stats();langs();
+function home(){if(S.lang!=='ja'&&S.tab>1)S.tab=0;stats();langs();
   const xs=[0,48,-48];let c=0;// 탭마다 1번부터
-  app.innerHTML=`<h2>${L().name}</h2><p class="mute">${L().intro||'초등 기초부터 자격시험 수준까지. 모든 단계가 열려 있어요. 원하는 단계로 바로 넘어가세요.'}</p><div id="vbox">${voicePick()}</div>${S.lang==='toeic'?'':`<div class="row" role="tablist">${['단어','회화'].map((n,j)=>`<button role="tab" aria-selected="${S.tab===j}" data-tab="${j}" class="${S.tab===j?'main':''}">${n}</button>`).join('')}</div>`}`+
+  app.innerHTML=`<h2>${L().name}</h2><p class="mute">${L().intro||'초등 기초부터 자격시험 수준까지. 모든 단계가 열려 있어요. 원하는 단계로 바로 넘어가세요.'}</p><div id="vbox">${voicePick()}</div>${S.lang==='toeic'?'':`<div class="row" role="tablist">${(S.lang==='ja'?['단어','회화','한자']:['단어','회화']).map((n,j)=>`<button role="tab" aria-selected="${S.tab===j}" data-tab="${j}" class="${S.tab===j?'main':''}">${n}</button>`).join('')}</div>`}`+
   L().levels.map((l,i)=>{if(l.tab!=null&&l.tab!==S.tab)return'';const b=l.plan?Math.round(l.plan.filter((_,j)=>S.plan[j]).length/l.plan.length*100):S.best[key(i)]||0,open=1;// 잠금 없음: 어느 단계든 바로 시작
     const due=l.w.filter(e=>{const st=S.srs[S.lang+':'+e.id];return!st||st.due<=Date.now()}).length;
-    const pv=L().levels[i-1];return(l.sec&&(l.sec!==pv?.sec||l.tab!==pv?.tab)?`<h2>${l.sec}</h2><p class="mute">${STGD[S.lang]?.[STG.indexOf(l.sec)]?STGD[S.lang][STG.indexOf(l.sec)]+(l.tab?' · 패턴 → 교재 → 상황 회화 → 이야기 순서예요.':''):({'상황 회화':'상황별 한 장씩. 바꿔 말하기 단어로 표현을 늘려 보세요.','패턴 회화':'학습지처럼 핵심 문장 + 바꿔 말하기로 연습해요.','짧은 이야기':'문맥 속에서 문장을 익혀요. 이야기 읽기 → 문장 만들기 순서로 해 보세요.','자격증 단어':'시험 레벨별 핵심 단어. 순서 상관없이 바로 시작할 수 있어요.','교재 코스':'시중 교재의 단원 순서와 주제를 따라가요. 문장은 새로 만든 연습용이에요.'})[l.sec]||'생활 주제별 기본 단어. 언제든 자유롭게 학습할 수 있어요.'}</p>`:'')+`<div class="node ${open?'':'lock'} ${b>=80?'done':''}" style="--x:${xs[c%3]}px"><button data-lv="${i}" ${open?'':'disabled'} aria-label="${l.t}">${++c}</button>
+    const pv=L().levels[i-1];return(l.sec&&(l.sec!==pv?.sec||l.tab!==pv?.tab)?`<h2>${l.sec}</h2><p class="mute">${STGD[S.lang]?.[STG.indexOf(l.sec)]?STGD[S.lang][STG.indexOf(l.sec)]+(l.tab===1?' · 패턴 → 교재 → 상황 회화 → 이야기 순서예요.':''):({'상황 회화':'상황별 한 장씩. 바꿔 말하기 단어로 표현을 늘려 보세요.','패턴 회화':'학습지처럼 핵심 문장 + 바꿔 말하기로 연습해요.','짧은 이야기':'문맥 속에서 문장을 익혀요. 이야기 읽기 → 문장 만들기 순서로 해 보세요.','자격증 단어':'시험 레벨별 핵심 단어. 순서 상관없이 바로 시작할 수 있어요.','교재 코스':'시중 교재의 단원 순서와 주제를 따라가요. 문장은 새로 만든 연습용이에요.'})[l.sec]||'생활 주제별 기본 단어. 언제든 자유롭게 학습할 수 있어요.'}</p>`:'')+`<div class="node ${open?'':'lock'} ${b>=80?'done':''}" style="--x:${xs[c%3]}px"><button data-lv="${i}" ${open?'':'disabled'} aria-label="${l.t}">${++c}</button>
     <div><b>${l.t}</b><small>${l.d} · ${l.plan?`진행 ${b}%`:`퀴즈 최고 ${b}% · 복습 ${due}장`}</small><div class="bar"><i style="width:${b}%"></i></div></div></div>`}).join('')}
 
 const nx=i=>{const a=L().levels[i],b=L().levels[i+1];return b&&a.tab===b.tab};// 단어↔회화 경계에서는 다음 단계 숨김
@@ -228,7 +228,7 @@ function level(i){const l=L().levels[i];if(l.tab!=null)S.tab=l.tab;
     $('#pane').onchange=ev=>{S.plan[ev.target.dataset.pl]=ev.target.checked;if(ev.target.checked){streak();S.xp+=5}save();stats()};return}
   mode(l.story?'read':'deck')}
 function mode(m){for(const b of app.querySelectorAll('[data-mode]'))b.classList.toggle('main',b.dataset.mode===m);
-  const l=L().levels[app.dataset.lv];if(m!=='call')DIC?.stop().catch(()=>{});({deck,quiz,talk,mock,build,read,call})[m](l)}
+  const l=L().levels[app.dataset.lv];if(m!=='call')DIC?.stop().catch(()=>{});({deck,quiz,talk,mock,build,read,call})[m](l);if(matchMedia('(max-width:480px)').matches)$('#pane').scrollIntoView({block:'start'})}// 휴대폰: 위 소개·버튼이 길어도 학습 화면이 한눈에
 
 /* 단어장: 앞면(단어) → 뒷면(읽기·뜻·예시) → 다시/어려움/좋음/쉬움 */
 const TONES='<small class="mute"><span class="t1">1성 ˉ 높고 평평</span> · <span class="t2">2성 ˊ 올라감</span> · <span class="t3">3성 ˇ 낮게 꺾임</span> · <span class="t4">4성 ˋ 뚝 떨어짐</span> · <span class="t5">경성(5성) 짧고 가볍게</span></small>';
