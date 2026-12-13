@@ -38,6 +38,7 @@ small,.mute{color:var(--mute)}
 .flash{background:var(--card);border-radius:18px;padding:28px 20px;text-align:center;margin:12px 0;min-height:260px}
 .big{overflow-wrap:anywhere;font-size:clamp(32px,9vw,64px);line-height:1.1;font-weight:700;margin:8px 0}
 .mid{font-size:30px;font-weight:700}
+.pic{font-size:44px;line-height:1}button.eg{min-height:32px;padding:2px 8px;margin-right:4px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;text-align:start;max-width:360px;margin:16px auto}
 dt{color:var(--mute)}dd{margin:0;font-weight:600}
 hr{border:0;border-top:1px dashed var(--line);margin:16px 0}
@@ -71,7 +72,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <script src="textbook.js?v=29"></script>
 <script src="story.js?v=29"></script>
 <script src="cert.js?v=29"></script>
-<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script>
+<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script><script src="extra2.js?v=31"></script><script src="pic.js?v=31"></script>
 <script src="pron-data.js?v=29"></script>
 <script>
 {
@@ -151,6 +152,16 @@ for(const k in D){const b=k==='toeic'?'en':k;for(const l of D[k].levels)for(cons
   else if(b==='zh'){e.o=e.p1;e.k=e.p2||PR.ko[e.id]}
   else if(b==='es'){e.k=e.p1;e.o=esIPA(e.w)}
   else if(hasKo(e.p1)){e.k=e.p1;e.o=e.p2||PR.ipa[e.id]}else{e.o=e.p1;e.k=PR.ko[e.id]}}}
+// 단어 카드 그림(pic.js)과 예문: 예문은 같은 언어 회화 단원 문장 중 그 단어가 들어간 가장 짧은 것(새로 지어내지 않음)
+const PIC=window.PIC||{},egKey=(k,w)=>{w=w.replace(/[〜~…]/g,'').trim();if(k==='es')w=w.replace(/^(el|la|los|las|un|una) /i,'');
+  if(k==='ja'&&/[一-龯]/.test(w)&&/[ぁ-ん]$/.test(w)&&w.length>2)w=w.slice(0,-1);// 활용형도 잡게 어미 한 글자 뗌
+  return(k==='ja'||k==='zh')&&w.length<2||/[|<>"]/.test(w)?'':w};
+for(const k in D){if(k==='toeic')continue;const ss=D[k].levels.filter(l=>l.tab===1).flatMap(l=>l.w).sort((a,b)=>a.w.length-b.w.length);
+  for(const l of D[k].levels)if(l.tab!==1)for(const e of l.w){
+    e.pic=e.m.split(/[,/·;]/).map(x=>PIC[x.trim()]||PIC[x.replace(/\(.*?\)/g,'').trim()]).find(Boolean);
+    const key=e.on==null&&egKey(k,e.w);if(!key)continue;
+    const re=k==='es'||k==='en'?new RegExp('(?<![\\p{L}])'+key.replace(/[.*+?^${}()[\]\\]/g,'\\$&')+'(?![\\p{L}])','iu'):null;
+    e.eg=ss.find(s=>s.w!==e.w&&(re?re.test(s.w):s.w.includes(key)))}}
 
 let S;try{S=JSON.parse(localStorage.lingo)}catch{}
 S=Object.assign({xp:0,streak:0,last:'',best:{},srs:{},voice:{},plan:{},lang:'ja',tab:0},S);
@@ -236,14 +247,14 @@ function oHTML(e){if(S.lang!=='zh')return e.o||'—';const t=pinyinHTML(e.o||'')
 const oName=()=>({ja:'읽기',zh:'병음·성조',es:'IPA',en:'IPA',toeic:'IPA'})[S.lang];
 function back(e){return e.on!=null
   ?`<dl><dt>음독</dt><dd>${e.on} <span class="mute">(${e.onk})</span></dd><dt>훈독</dt><dd>${e.kun}${e.kun==='—'?'':` <span class="mute">(${e.kunk})</span>`}</dd><dt>뜻</dt><dd>${e.m}</dd></dl><hr><div class="mid">${e.ex}</div><div>${e.exr} <span class="mute">[${e.exk}]</span> · ${e.exm}</div>`
-  :`<dl><dt>${oName()}</dt><dd>${oHTML(e)}</dd><dt>한국어 발음</dt><dd>${e.k||'—'}</dd><dt>뜻</dt><dd>${e.m}</dd>${e.swap?`<dt>${e.swap.startsWith('예')?'예시':'바꿔 말하기'}</dt><dd>${e.swap}</dd>`:''}</dl>${S.lang==='zh'?TONES:''}`}
+  :`<dl><dt>${oName()}</dt><dd>${oHTML(e)}</dd><dt>한국어 발음</dt><dd>${e.k||'—'}</dd><dt>뜻</dt><dd>${e.m}</dd>${e.swap?`<dt>${e.swap.startsWith('예')?'예시':'바꿔 말하기'}</dt><dd>${e.swap}</dd>`:''}${e.eg?`<dt>예문</dt><dd><button class="eg" data-t="${e.eg.say}" aria-label="예문 듣기">🔊</button> ${e.eg.w}<br><span class="mute">${e.eg.m}</span></dd>`:''}</dl>${S.lang==='zh'?TONES:''}`}
 const toTop=()=>{const p=$('#pane');if(p&&p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start'})};// 다음 문제로 넘어가면 새 문제 첫머리가 보이게
 function deck(l){const pane=$('#pane');
   let q=l.w.filter(e=>{const st=S.srs[S.lang+':'+e.id];return!st||st.due<=Date.now()});
   const draw=(open)=>{const e=q[0];
     if(!e){pane.innerHTML=`<div class="flash"><div class="mid">오늘 복습 끝!</div><p class="mute">다음 카드는 예정일에 다시 나와요.</p><button data-cram>그래도 전부 다시 보기</button></div>`;return}
     const st=S.srs[S.lang+':'+e.id];
-    pane.innerHTML=`<p class="mute">남은 카드 ${q.length}장</p><div class="flash"><div class="big">${e.w}</div><button data-t="${e.say}">듣기</button>${open?back(e):''}</div>`+
+    pane.innerHTML=`<p class="mute">남은 카드 ${q.length}장</p><div class="flash">${e.pic?`<div class="pic" aria-hidden="true">${e.pic}</div>`:''}<div class="big">${e.w}</div><button data-t="${e.say}">듣기</button>${open?back(e):''}</div>`+
     (open?`<div class="row grade stick">${['다시','어려움','좋음','쉬움'].map((n,g)=>`<button data-g="${g}">${n}<small>${ivText(sched(st,g))}</small></button>`).join('')}</div>`
          :`<div class="row stick"><button class="main" data-flip>정답 보기</button></div>`);
     if(open)speak(e.say)};
