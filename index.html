@@ -255,12 +255,18 @@ function deck(l){const pane=$('#pane');
   draw(false)}
 
 /* 이야기 읽기: 전체 흐름으로 읽고, 뜻은 숨겼다가 확인 */
-function read(l){const pane=$('#pane');
-  pane.innerHTML=`<div class="row"><button class="main" id="all">전체 듣기</button><button id="mean">뜻 보기/숨기기</button></div>`+
-    l.w.map(e=>`<div class="flash story" style="min-height:0;padding:14px;text-align:start"><button data-t="${e.say}" style="float:right" aria-label="이 문장 듣기">▶</button><div class="mid">${e.w}</div><div class="mute">${oHTML(e)} · ${e.k||''}</div><p class="m" hidden>${e.m}</p></div>`).join('');
-  $('#mean').onclick=()=>pane.querySelectorAll('.m').forEach(p=>p.hidden=!p.hidden);
-  $('#all').onclick=()=>{let j=0;const box=pane.querySelectorAll('.story');
-    const go=()=>{box.forEach((d,k)=>d.style.outline=k===j?'2px solid var(--acc)':'');if(j<l.w.length)speak(l.w[j++].say,go)};go()}}
+function read(l){const pane=$('#pane');pane.onclick=null;let n=0,showM=0,auto=0;// 휴대폰: 한 문장씩 넘겨 스크롤 없이 읽기
+  const draw=()=>{const e=l.w[n];
+    pane.innerHTML=`<p class="mute">${n+1} / ${l.w.length}</p><div class="bar"><i style="width:${(n+1)/l.w.length*100}%"></i></div><div class="flash" style="min-height:0"><div class="mid">${e.w}</div><div class="mute">${oHTML(e)} · ${e.k||''}</div><p class="m" ${showM?'':'hidden'}>${e.m}</p>
+      <div class="row"><button data-t="${e.say}">듣기</button><button id="mean">뜻 ${showM?'숨기기':'보기'}</button><button class="main" id="all">${auto?'멈추기':'끝까지 듣기'}</button></div></div>
+      <div class="row stick"><button id="prev" ${n?'':'disabled'}>이전</button><button id="nx" ${n<l.w.length-1?'':'disabled'}>다음</button></div>`;
+    pane.scrollIntoView({block:'start'});// 위 소개글이 길어도 문장 카드가 화면 안에
+    $('#prev').onclick=()=>{auto=0;n--;draw()};$('#nx').onclick=()=>{auto=0;n++;draw()};
+    $('#mean').onclick=()=>{showM^=1;draw()};
+    $('#all').onclick=()=>{auto^=1;draw();if(auto)play();else{TTS?.stop();window.speechSynthesis?.cancel()}}};
+  const play=()=>speak(l.w[n].say,()=>{if(!auto||!pane.contains($('#all')))return;// 멈추거나 다른 화면으로 가면 중단
+    if(n<l.w.length-1){n++;draw();play()}else{auto=0;draw()}});
+  draw()}
 
 /* 문장 만들기: 뜻을 보고 조각을 순서대로 눌러 문장 완성 (문장 구조 익히기) */
 function toks(t){const lg=L().tts.slice(0,2);t=t.replace(/[¿¡]/g,'');
