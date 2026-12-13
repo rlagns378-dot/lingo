@@ -41,8 +41,7 @@ small,.mute{color:var(--mute)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;text-align:start;max-width:360px;margin:16px auto}
 dt{color:var(--mute)}dd{margin:0;font-weight:600}
 hr{border:0;border-top:1px dashed var(--line);margin:16px 0}
-.grade{position:sticky;bottom:0;z-index:2;background:var(--bg);padding:8px 0 calc(8px + env(safe-area-inset-bottom));margin-bottom:0}/* 휴대폰: 정답이 길어도 스크롤 없이 바로 채점 */
-.row.grade button{flex:1 1 0;min-width:0;padding:8px 4px}
+.row.grade button{flex:1 1 0;min-width:0;padding:8px 4px}/* 휴대폰: 채점 버튼 4개를 한 줄로 */
 .grade button{display:flex;flex-direction:column;align-items:center;line-height:1.2}
 .grade small{font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;min-height:48px}.chips button{font-size:18px;padding:10px 14px}.chips.ans{border-bottom:2px solid var(--mute);padding-bottom:10px}
@@ -51,6 +50,8 @@ hr{border:0;border-top:1px dashed var(--line);margin:16px 0}
 .opts .ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg))}
 .opts .bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--bg))}
 .msg{font-weight:700;min-height:1.6em}
+.stick .msg:empty{display:none}
+.stick{position:sticky;bottom:0;z-index:2;background:var(--bg);margin:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 .t1{color:#d62828}.t2{color:#d98a00}.t3{color:#2a9d3f}.t4{color:#1d63c9}.t5{color:var(--mute)}sup{font-size:.6em;margin-left:1px}
 .pic svg{display:block;width:100%;height:auto;border-radius:12px;margin:8px 0}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
@@ -236,20 +237,21 @@ const oName=()=>({ja:'읽기',zh:'병음·성조',es:'IPA',en:'IPA',toeic:'IPA'}
 function back(e){return e.on!=null
   ?`<dl><dt>음독</dt><dd>${e.on} <span class="mute">(${e.onk})</span></dd><dt>훈독</dt><dd>${e.kun}${e.kun==='—'?'':` <span class="mute">(${e.kunk})</span>`}</dd><dt>뜻</dt><dd>${e.m}</dd></dl><hr><div class="mid">${e.ex}</div><div>${e.exr} <span class="mute">[${e.exk}]</span> · ${e.exm}</div>`
   :`<dl><dt>${oName()}</dt><dd>${oHTML(e)}</dd><dt>한국어 발음</dt><dd>${e.k||'—'}</dd><dt>뜻</dt><dd>${e.m}</dd>${e.swap?`<dt>${e.swap.startsWith('예')?'예시':'바꿔 말하기'}</dt><dd>${e.swap}</dd>`:''}</dl>${S.lang==='zh'?TONES:''}`}
+const toTop=()=>{const p=$('#pane');if(p&&p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start'})};// 다음 문제로 넘어가면 새 문제 첫머리가 보이게
 function deck(l){const pane=$('#pane');
   let q=l.w.filter(e=>{const st=S.srs[S.lang+':'+e.id];return!st||st.due<=Date.now()});
   const draw=(open)=>{const e=q[0];
     if(!e){pane.innerHTML=`<div class="flash"><div class="mid">오늘 복습 끝!</div><p class="mute">다음 카드는 예정일에 다시 나와요.</p><button data-cram>그래도 전부 다시 보기</button></div>`;return}
     const st=S.srs[S.lang+':'+e.id];
     pane.innerHTML=`<p class="mute">남은 카드 ${q.length}장</p><div class="flash"><div class="big">${e.w}</div><button data-t="${e.say}">듣기</button>${open?back(e):''}</div>`+
-    (open?`<div class="row grade">${['다시','어려움','좋음','쉬움'].map((n,g)=>`<button data-g="${g}">${n}<small>${ivText(sched(st,g))}</small></button>`).join('')}</div>`
-         :`<div class="row"><button class="main" data-flip>정답 보기</button></div>`);
+    (open?`<div class="row grade stick">${['다시','어려움','좋음','쉬움'].map((n,g)=>`<button data-g="${g}">${n}<small>${ivText(sched(st,g))}</small></button>`).join('')}</div>`
+         :`<div class="row stick"><button class="main" data-flip>정답 보기</button></div>`);
     if(open)speak(e.say)};
   pane.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
     if(b.dataset.flip!=null)draw(true);
     else if(b.dataset.cram!=null){q=shuffle([...l.w]);draw(false)}
     else if(b.dataset.g){const g=+b.dataset.g,e=q.shift(),k=S.lang+':'+e.id;S.srs[k]=sched(S.srs[k],g);
-      if(g===0)q.push(e);S.xp+=g?2:0;streak();save();stats();draw(false)}};
+      if(g===0)q.push(e);S.xp+=g?2:0;streak();save();stats();draw(false);toTop()}};
   draw(false)}
 
 /* 이야기 읽기: 전체 흐름으로 읽고, 뜻은 숨겼다가 확인 */
@@ -274,7 +276,7 @@ function build(l){const pane=$('#pane'),qs=shuffle(l.w.filter(e=>toks(e.w).lengt
     const paint=()=>{pane.innerHTML=`<div class="bar"><i style="width:${n/qs.length*100}%"></i></div><div class="flash" style="min-height:0"><div class="mid">${e.m}</div><button data-t="${e.say}">듣기</button>
       <div class="chips ans">${pick.map((c,j)=>`<button data-a="${j}">${c.w}</button>`).join('')||'<span class="mute">아래 조각을 순서대로 누르세요</span>'}</div></div>
       <div class="chips">${pool.map((c,j)=>`<button data-p="${j}">${c.w}</button>`).join('')}</div>
-      <div class="row"><button class="main" id="chk" ${pool.length?'disabled':''}>확인</button></div><p class="msg" id="msg"></p>`};
+      <div class="stick"><p class="msg" id="msg" style="margin:0 0 6px"></p><div class="row" style="margin:0"><button class="main" id="chk" ${pool.length?'disabled':''}>확인</button></div></div>`};
     paint();
     pane.onclick=ev=>{const b=ev.target.closest('button');if(!b||(pane.dataset.done&&b.id!=='nxt'))return;
       if(b.dataset.p!=null){pick.push(...pool.splice(+b.dataset.p,1));paint()}
@@ -282,7 +284,7 @@ function build(l){const pane=$('#pane'),qs=shuffle(l.w.filter(e=>toks(e.w).lengt
       else if(b.id==='chk'){pane.dataset.done=1;const ok=pick.map(c=>c.w).join('|')===t.join('|');sfx(ok?'ok':'bad');if(ok){score++;S.xp+=10}
         $('#msg').innerHTML=ok?'정답!':`정답: ${e.w}`;$('#msg').style.color=ok?'var(--ok)':'var(--bad)';{const m=n;setTimeout(()=>m===n&&speak(e.say),450)};
         $('#chk').outerHTML='<button class="main" id="nxt">다음</button>'}
-      else if(b.id==='nxt'){delete pane.dataset.done;n++;draw()}}};
+      else if(b.id==='nxt'){delete pane.dataset.done;n++;draw();toTop()}}};
   delete pane.dataset.done;draw()}
 
 /* 퀴즈: 뜻 고르기 / 단어 고르기 / 듣고 고르기 */
@@ -293,13 +295,13 @@ function quiz(l){const pane=$('#pane'),qs=[];
     const e=qs[n],type=n%(e.exr?4:3),opts=shuffle([e,...shuffle(l.w.filter(x=>x!==e)).slice(0,3)]);
     const ask=type===0?`<div class="big">${e.w}</div><p>뜻은?</p>`:type===1?`<div class="mid">${e.labm}</div><p>알맞은 단어는?</p>`:type===2?`<button class="main" data-t="${e.say}">다시 듣기</button><p>들은 단어는?</p>`:`<div class="big">${e.ex}</div><p>읽는 법은?</p>`;
     pane.innerHTML=`<div class="bar"><i style="width:${n*10}%"></i></div><div class="flash">${ask}</div>
-      <div class="opts">${opts.map(o=>`<button data-o="${o.id}">${type===0?o.m:type===3?o.exr:o.lab}</button>`).join('')}</div><p class="msg" id="msg"></p>`;
+      <div class="opts">${opts.map(o=>`<button data-o="${o.id}">${type===0?o.m:type===3?o.exr:o.lab}</button>`).join('')}</div><p class="msg stick" id="msg"></p>`;
     if(type===2)speak(e.say);
     pane.onclick=ev=>{const b=ev.target.closest('[data-o]');if(!b||pane.dataset.done)return;pane.dataset.done=1;
       const ok=b.dataset.o===e.id;sfx(ok?'ok':'bad');if(ok){score++;S.xp+=10}
       for(const x of pane.querySelectorAll('[data-o]'))if(x.dataset.o===e.id)x.classList.add('ok');if(!ok)b.classList.add('bad');
       $('#msg').innerHTML=(ok?'정답!':`오답 — ${e.lab} : ${e.labm}`)+` <button class="main" data-next>계속</button>`;{const m=n;setTimeout(()=>m===n&&speak(e.say),450)};// 효과음이 먼저 들리게
-      pane.querySelector('[data-next]').onclick=ev2=>{ev2.stopPropagation();delete pane.dataset.done;n++;draw()}}};
+      pane.querySelector('[data-next]').onclick=ev2=>{ev2.stopPropagation();delete pane.dataset.done;n++;draw();toTop()}}};
   const end=()=>{const pct=score*10,k=key(app.dataset.lv);if(pct>=80)sfx('win');S.best[k]=Math.max(S.best[k]||0,pct);streak();save();stats();
     pane.innerHTML=`<div class="flash"><div class="big">${pct}%</div><p>${pct>=80?'통과!':'80% 이상이면 통과예요. 그래도 다음 단계로 바로 넘어갈 수 있어요.'}</p>
     <div class="row"><button class="main" data-mode="quiz">다시 풀기</button><button data-home>목록으로</button>${nx(+app.dataset.lv)?`<button data-lv="${+app.dataset.lv+1}">다음 단계 →</button>`:''}</div></div>`;pane.onclick=null};
@@ -314,8 +316,8 @@ function talk(l){const pane=$('#pane');pane.onclick=null;let n=0;
   const draw=()=>{const e=l.w[n];
     pane.innerHTML=`<p class="mute">${n+1} / ${l.w.length}</p><div class="flash"><div class="big">${e.lab}</div><div>${oHTML(e)}</div><div class="mute">${e.k||''}</div><p>${e.labm}</p>
     <div class="row"><button data-t="${e.say}">원어민 발음 듣기</button><button class="main" id="mic" ${SR?'':'disabled'}>말하기 시작</button></div><p class="msg" id="msg">${SR?'':'이 브라우저는 음성 인식을 지원하지 않아요. Chrome 또는 Safari를 써 주세요.'}</p></div>
-    <div class="row"><button id="prev" ${n?'':'disabled'}>이전</button><button id="nx" ${n<l.w.length-1?'':'disabled'}>다음</button></div>`;
-    $('#prev').onclick=()=>{n--;draw()};$('#nx').onclick=()=>{n++;draw()};
+    <div class="row stick"><button id="prev" ${n?'':'disabled'}>이전</button><button id="nx" ${n<l.w.length-1?'':'disabled'}>다음</button></div>`;
+    $('#prev').onclick=()=>{n--;draw();toTop()};$('#nx').onclick=()=>{n++;draw();toTop()};
     if(SR)$('#mic').onclick=()=>{const r=new SR();r.lang=L().tts;r.maxAlternatives=5;$('#msg').textContent='듣는 중…';
       r.onresult=ev=>{const alts=[...ev.results[0]].map(a=>a.transcript),ok=alts.some(t=>match(t,e.alt));sfx(ok?'ok':'bad');
         $('#msg').textContent=`인식: "${alts[0]}" → ${ok?'정확해요! +5 XP':'조금 달라요. 다시 해 봐요.'}`;if(ok){S.xp+=5;streak();save();stats()}};
@@ -368,15 +370,13 @@ function mock(l){const pane=$('#pane'),m=l.mock;pane.onclick=null;let n=0,timer,
   const draw=()=>{stop();run++;const q=m.qs[n];
     pane.innerHTML=`<div class="flash" style="text-align:start;min-height:0"><p class="mute">${m.info}</p>${m.ctx?`<pre style="white-space:pre-wrap;font:inherit;background:var(--bg);padding:12px;border-radius:12px">${m.ctx}</pre>`:''}
       <p class="mute">문제 ${n+1} / ${m.qs.length}</p>${q.img?`<div class="pic">${q.img}</div>`:''}<div style="font-size:20px;font-weight:700">${q.t}</div>${q.hint?`<details><summary>묘사 힌트</summary>${q.hint}</details>`:''}${q.ans?`<details id="ans"><summary>모범답안</summary>${q.note?`<p class="mute">${q.note}</p>`:''}<p>${q.ans}</p><button data-t="${q.ans.replace(/[\/↗↘]/g,'')}">모범답안 듣기</button></details>`:''}<p class="msg" id="clock">시작을 누르면 ${q.read?'준비':'문제 듣기'}부터 진행돼요.</p><p id="said"></p></div>
-      <div class="row"><button class="main" id="go">시작</button><button id="nx" ${n<m.qs.length-1?'':'disabled'}>다음 문제</button></div>`;
+      <div class="row stick"><button class="main" id="go">시작</button><button id="nx" ${n<m.qs.length-1?'':'disabled'}>다음 문제</button></div>`;
     $('#nx').onclick=()=>{n++;draw()};
     $('#go').onclick=()=>{$('#go').disabled=true;const id=run;
       const prep=()=>count('준비',q.p,()=>{listen();count('답변',q.a,()=>{stop();$('#clock').textContent='끝! 내 답변을 모범답안과 비교해 보세요.';if($('#ans'))$('#ans').open=true;S.xp+=10;streak();save();stats()},id)},id);
       if(q.read)prep();else{$('#clock').textContent='문제 듣는 중…';let go=0;const once=()=>{if(!go++&&id===run)prep()};speak(q.t,once);setTimeout(once,Math.max(4000,q.t.length*90))}}};// 음성 종료 이벤트가 안 오는 브라우저 대비
   draw()}
 
-// 휴대폰: 학습·퀴즈 화면이 새로 그려질 때마다 학습 영역을 화면 맨 위에 맞춰 스크롤 없이 보이게
-new MutationObserver(ms=>{const p=$('#pane');if(p&&p.firstChild&&ms.some(m=>m.target===p||m.target===app||m.target.id==='msg'))p.scrollIntoView({block:'start'})}).observe(app,{childList:true,subtree:true});
 document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.t)speak(b.dataset.t);
   if(b.dataset.lang){S.lang=b.dataset.lang;save();home()}
