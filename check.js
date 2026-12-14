@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm');
 const html=fs.readFileSync(__dirname+'/index.html','utf8');
 const src=html.slice(html.indexOf('const D={'),html.indexOf('const S=')>0?html.indexOf('const S='):html.indexOf('let S;'));
 const ctx={console};ctx.window=ctx;vm.createContext(ctx);
-for(const f of ['pron.js','convo.js','toeic.js','japanese.js','more.js','pattern.js','textbook.js','story.js','cert.js','level.js','fill.js','fill-ja.js','fill-zh.js','fill-es.js','fill-en.js','kanji.js','extra.js','extra2.js','pic.js','pic2.js','pic3.js','eg-ja.js','eg-zh.js','eg-es.js','eg-en.js','eg34.js','eg56.js','pron-data.js'])if(fs.existsSync(__dirname+'/'+f))vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx);
+for(const f of ['pron.js','convo.js','toeic.js','japanese.js','more.js','pattern.js','textbook.js','story.js','cert.js','level.js','fill.js','fill-ja.js','fill-zh.js','fill-es.js','fill-en.js','kanji.js','extra.js','extra2.js','pic.js','pic2.js','pic3.js','pic4.js','eg-ja.js','eg-zh.js','eg-es.js','eg-en.js','eg34.js','eg56.js','pron-data.js'])if(fs.existsSync(__dirname+'/'+f))vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx);
 vm.runInContext(src.replace('const D=','var D=')+';this.D=D;',ctx);
 const D=ctx.D,errs=[];
 for(const k in D){const ids={};
