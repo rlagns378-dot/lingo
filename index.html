@@ -72,7 +72,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <script src="textbook.js?v=29"></script>
 <script src="story.js?v=29"></script>
 <script src="cert.js?v=29"></script>
-<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script><script src="extra2.js?v=31"></script><script src="pic.js?v=31"></script>
+<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script><script src="extra2.js?v=31"></script><script src="pic.js?v=32"></script><script src="eg-ja.js?v=32"></script><script src="eg-zh.js?v=32"></script><script src="eg-es.js?v=32"></script><script src="eg-en.js?v=32"></script>
 <script src="pron-data.js?v=29"></script>
 <script>
 {
@@ -162,6 +162,9 @@ for(const k in D){if(k==='toeic')continue;const ss=D[k].levels.filter(l=>l.tab==
     const key=e.on==null&&egKey(k,e.w);if(!key)continue;
     const re=k==='es'||k==='en'?new RegExp('(?<![\\p{L}])'+key.replace(/[.*+?^${}()[\]\\]/g,'\\$&')+'(?![\\p{L}])','iu'):null;
     e.eg=ss.find(s=>s.w!==e.w&&(re?re.test(s.w):s.w.includes(key)))}}
+// 자동으로 못 찾은 단어는 직접 쓴 예문(eg-*.js, 줄마다 '단어|예문|뜻')
+for(const k in window.EG||{}){const m={};for(const r of EG[k].trim().split('\n')){const[w,x,ko]=r.split('|');if(x&&ko)m[w.trim()]={w:x,m:ko,say:x}}
+  for(const l of D[k].levels)if(l.tab!==1)for(const e of l.w)if(!e.eg&&e.on==null&&m[e.w])e.eg=m[e.w]}
 
 let S;try{S=JSON.parse(localStorage.lingo)}catch{}
 S=Object.assign({xp:0,streak:0,last:'',best:{},srs:{},voice:{},plan:{},lang:'ja',tab:0},S);
@@ -257,7 +260,7 @@ function deck(l){const pane=$('#pane');
     pane.innerHTML=`<p class="mute">남은 카드 ${q.length}장</p><div class="flash">${e.pic?`<div class="pic" aria-hidden="true">${e.pic}</div>`:''}<div class="big">${e.w}</div><button data-t="${e.say}">듣기</button>${open?back(e):''}</div>`+
     (open?`<div class="row grade stick">${['다시','어려움','좋음','쉬움'].map((n,g)=>`<button data-g="${g}">${n}<small>${ivText(sched(st,g))}</small></button>`).join('')}</div>`
          :`<div class="row stick"><button class="main" data-flip>정답 보기</button></div>`);
-    if(open)speak(e.say)};
+    if(open){speak(e.say);if(matchMedia('(max-width:480px)').matches)pane.scrollIntoView({block:'start'})}};// 휴대폰: 뒷면(예문 포함)이 한 화면에 보이게
   pane.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
     if(b.dataset.flip!=null)draw(true);
     else if(b.dataset.cram!=null){q=shuffle([...l.w]);draw(false)}
