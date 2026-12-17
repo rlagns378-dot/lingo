@@ -116,6 +116,8 @@ hr{border:0;border-top:var(--rule-hair) solid var(--color-rule);margin:var(--spa
 .opts .ok{border-color:var(--color-success);background:color-mix(in oklab,var(--color-success) 14%,var(--color-paper-hi))}
 .opts .bad{border-color:var(--color-error);background:color-mix(in oklab,var(--color-error) 14%,var(--color-paper-hi))}
 .msg{font-weight:500;min-height:1.6em;color:var(--color-ink)}
+.flash.fit{min-height:0}
+.quizbar{display:flex;align-items:center;gap:var(--space-sm)}.quizbar button{margin-left:auto;flex:0 0 40%}
 .stick .msg:empty{display:none}
 .stick{position:sticky;bottom:0;z-index:var(--z-sticky);background:var(--color-paper);margin:0;padding:var(--space-sm) 0 calc(var(--space-sm) + env(safe-area-inset-bottom));border-top:var(--rule-hair) solid var(--color-rule)}
 .t1{color:var(--color-tone-1)}.t2{color:var(--color-tone-2)}.t3{color:var(--color-tone-3)}.t4{color:var(--color-tone-4)}.t5{color:var(--color-muted)}
@@ -382,13 +384,13 @@ function quiz(l){const pane=$('#pane'),qs=[];
   const draw=()=>{if(n===qs.length)return end();
     const e=qs[n],type=n%(e.exr?4:3),opts=shuffle([e,...shuffle(l.w.filter(x=>x!==e)).slice(0,3)]);
     const ask=type===0?`<div class="big">${e.w}</div><p>뜻은?</p>`:type===1?`<div class="mid">${e.labm}</div><p>알맞은 단어는?</p>`:type===2?`<button class="main" data-t="${e.say}">다시 듣기</button><p>들은 단어는?</p>`:`<div class="big">${e.ex}</div><p>읽는 법은?</p>`;
-    pane.innerHTML=`<div class="bar"><i style="width:${n*10}%"></i></div><div class="flash">${ask}</div>
-      <div class="opts">${opts.map(o=>`<button data-o="${o.id}">${type===0?o.m:type===3?o.exr:o.lab}</button>`).join('')}</div><p class="msg stick" id="msg"></p>`;
+    pane.innerHTML=`<p class="mute num">${n+1} / ${qs.length}</p><div class="bar"><i style="width:${(n+1)/qs.length*100}%"></i></div><div class="flash fit">${ask}</div>
+      <div class="opts">${opts.map(o=>`<button data-o="${o.id}">${type===0?o.m:type===3?o.exr:o.lab}</button>`).join('')}</div><p class="msg stick quizbar" id="msg"></p>`;
     if(type===2)speak(e.say);
     pane.onclick=ev=>{const b=ev.target.closest('[data-o]');if(!b||pane.dataset.done)return;pane.dataset.done=1;
       const ok=b.dataset.o===e.id;sfx(ok?'ok':'bad');if(ok){score++;S.xp+=10}
       for(const x of pane.querySelectorAll('[data-o]'))if(x.dataset.o===e.id)x.classList.add('ok');if(!ok)b.classList.add('bad');
-      $('#msg').innerHTML=(ok?'정답':`오답 — ${e.lab} : ${e.labm}`)+` <button class="main" data-next>계속</button>`;{const m=n;setTimeout(()=>m===n&&speak(e.say),450)};// 효과음이 먼저 들리게
+      $('#msg').innerHTML=(ok?'<span>정답</span>':`<span>정답은 ${e.lab} (${e.labm})</span>`)+`<button class="main" data-next>계속</button>`;{const m=n;setTimeout(()=>m===n&&speak(e.say),450)};// 효과음이 먼저 들리게
       pane.querySelector('[data-next]').onclick=ev2=>{ev2.stopPropagation();delete pane.dataset.done;n++;draw();toTop()}}};
   const end=()=>{const pct=score*10,k=key(app.dataset.lv);if(pct>=80)sfx('win');S.best[k]=Math.max(S.best[k]||0,pct);streak();save();stats();
     pane.innerHTML=`<div class="flash"><div class="big">${pct}%</div><p>${pct>=80?'통과':'80% 이상이면 통과예요. 그래도 다음 단계로 바로 넘어갈 수 있어요.'}</p>
@@ -402,13 +404,13 @@ const match=(t,alt)=>{const a=norm(t);return!!a&&alt.some(x=>{const b=norm(x);re
 console.assert(match('¿Que hora es?',['¿Qué hora es?'])&&match('3時です',['三時','さんじ','3時'])&&!match('',['a']));
 function talk(l){const pane=$('#pane');pane.onclick=null;let n=0;
   const draw=()=>{const e=l.w[n];
-    pane.innerHTML=`<p class="mute">${n+1} / ${l.w.length}</p><div class="flash"><div class="big">${e.lab}</div><div>${oHTML(e)}</div><div class="mute">${e.k||''}</div><p>${e.labm}</p>
-    <div class="row"><button data-t="${e.say}">원어민 발음 듣기</button><button class="main" id="mic" ${SR?'':'disabled'}>말하기 시작</button></div><p class="msg" id="msg">${SR?'':'이 브라우저는 음성 인식을 지원하지 않아요. Chrome 또는 Safari를 써 주세요.'}</p></div>
+    pane.innerHTML=`<p class="mute num">${n+1} / ${l.w.length}</p><div class="bar"><i style="width:${(n+1)/l.w.length*100}%"></i></div><div class="flash fit"><div class="big">${e.lab}</div><dl><dt>${oName()}</dt><dd>${oHTML(e)}</dd><dt>한국어 발음</dt><dd>${e.k||'—'}</dd><dt>뜻</dt><dd>${e.labm}</dd></dl><p class="msg" id="msg">${SR?'':'이 브라우저는 음성 인식을 지원하지 않아요. Chrome 또는 Safari를 써 주세요.'}</p></div>
+    <div class="row"><button data-t="${e.say}">원어민 발음 듣기</button><button class="main" id="mic" ${SR?'':'disabled'}>말하기 시작</button></div>
     <div class="row stick"><button id="prev" ${n?'':'disabled'}>이전</button><button id="nx" ${n<l.w.length-1?'':'disabled'}>다음</button></div>`;
     $('#prev').onclick=()=>{n--;draw();toTop()};$('#nx').onclick=()=>{n++;draw();toTop()};
     if(SR)$('#mic').onclick=()=>{const r=new SR();r.lang=L().tts;r.maxAlternatives=5;$('#msg').textContent='듣는 중…';
       r.onresult=ev=>{const alts=[...ev.results[0]].map(a=>a.transcript),ok=alts.some(t=>match(t,e.alt));sfx(ok?'ok':'bad');
-        $('#msg').textContent=`인식: "${alts[0]}" → ${ok?'정확해요! +5 XP':'조금 달라요. 다시 해 봐요.'}`;if(ok){S.xp+=5;streak();save();stats()}};
+        $('#msg').textContent=`인식: "${alts[0]}" → ${ok?'정확해요, +5 XP':'조금 달라요. 다시 해 봐요.'}`;if(ok){S.xp+=5;streak();save();stats()}};
       r.onerror=ev=>$('#msg').textContent='음성 인식 오류: '+ev.error+(ev.error==='not-allowed'?' (마이크 권한을 확인하세요. Claude 링크로 연 경우에는 말하기를 쓸 수 없어요)':'');
       r.start()}};
   draw()}
