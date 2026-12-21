@@ -1,8 +1,8 @@
-/* 문법 탭: 단계별 문법 단원. 맨 위 설명(tip) + 직접 쓴 예문. 행 형식 '문장|읽기||뜻|바꿔 말하기' (한글 발음은 읽기에서 자동 생성).
-   idp '문:'로 다른 카드와 기록이 섞이지 않게. 지금은 일본어만, 다른 언어는 같은 형식으로 덧붙임 */
+/* 문법 탭: 단계별 문법 단원. 맨 위 설명(tip) + 직접 쓴 예문. 행 형식 ja '문장|읽기||뜻|바꿔 말하기' (한글 발음은 읽기에서 자동 생성), es '문장|한글 발음||뜻|바꿔 말하기' (IPA 자동).
+   idp '문:'로 다른 카드와 기록이 섞이지 않게. 언어마다 같은 형식으로 덧붙임 */
 {
-const D=['입문 문법','JLPT N5 문법','JLPT N4 문법','JLPT N3 문법','JLPT N2 문법','JLPT N1 문법'];
-const G=(lv,t,tip,say)=>({t:'문법: '+t,d:D[lv-1],sec:'문법',lv,free:1,tip,say,idp:'문:'});
+const D={ja:['입문 문법','JLPT N5 문법','JLPT N4 문법','JLPT N3 문법','JLPT N2 문법','JLPT N1 문법'],es:['입문 문법','DELE A1 문법','DELE A2 문법','DELE B1 문법','DELE B2 문법','DELE C1 문법']};
+const mk=k=>(lv,t,tip,say)=>({t:'문법: '+t,d:D[k][lv-1],sec:'문법',lv,free:1,tip,say,idp:'문:'}),G=mk('ja'),E=mk('es');
 window.EXTRA.ja.push(
 G(1,'です・ではありません','명사 + です(입니다). 부정은 ではありません(말할 때는 じゃないです), 과거는 でした, 과거 부정은 ではありませんでした.',[
 '私は学生です|わたしはがくせいです||저는 학생이에요|学生 → 会社員(회사원)',
@@ -202,4 +202,191 @@ G(6,'〜とはいえ・〜ものの・〜にもかかわらず','앞 내용을 �
 '雨にもかかわらず、大勢の人が集まった|あめにもかかわらず、おおぜいのひとがあつまった||비가 오는데도 많은 사람이 모였어|',
 '安いとはいえ、品質は悪くない|やすいとはいえ、ひんしつはわるくない||싸다고는 해도 품질은 나쁘지 않아|',
 '注意したにもかかわらず、同じミスを繰り返した|ちゅういしたにもかかわらず、おなじミスをくりかえした||주의를 줬는데도 같은 실수를 되풀이했어|']));
+window.EXTRA.es.push(
+E(1,'ser (~이다)','ser = ~이다. yo soy, tú eres, él·ella·usted es, nosotros somos, ellos son. 이름·국적·직업·성격을 말할 때 써요.',[
+'Soy estudiante|소이 에스뚜디안떼||저는 학생이에요|estudiante → médico(의사)',
+'¿Eres coreano?|에레스 꼬레아노||너 한국 사람이야?|coreano → coreana(여성)',
+'Ella es mi hermana|에야 에스 미 에르마나||그 사람은 제 언니(누나)예요|hermana → amiga(친구)',
+'Somos de Seúl|소모스 데 세울||우리는 서울 출신이에요|',
+'Ellos no son altos|에요스 노 손 알또스||그들은 키가 크지 않아요|']),
+E(1,'관사와 성・수','명사는 남성·여성이 있어요. 정관사 el(남)·la(여)·los·las(복수), 부정관사 un·una. 형용사도 명사에 맞춰 바뀌어요: el coche rojo, la casa roja.',[
+'El libro es nuevo|엘 리브로 에스 누에보||그 책은 새 거예요|',
+'La casa es grande|라 까사 에스 그란데||그 집은 커요|grande → pequeña(작은)',
+'Tengo un perro y una gata|뗑고 운 뻬로 이 우나 가따||개 한 마리와 고양이 한 마리가 있어요|',
+'Los zapatos son negros|로스 사빠또스 손 네그로스||그 신발은 검은색이에요|',
+'Las flores son bonitas|라스 플로레스 손 보니따스||꽃들이 예뻐요|']),
+E(1,'hay와 의문사','hay = ~이 있다(단수·복수 같음). 의문사: qué(무엇), dónde(어디), cuándo(언제), cómo(어떻게), quién(누구), cuánto(얼마).',[
+'¿Qué es esto?|께 에스 에스또||이건 뭐예요?|',
+'¿Dónde está el baño?|돈데 에스따 엘 바뇨||화장실이 어디예요?|el baño → la estación(역)',
+'Hay un banco cerca|아이 운 방꼬 세르까||근처에 은행이 있어요|un banco → una farmacia(약국)',
+'¿Cuánto cuesta?|꾸안또 꾸에스따||얼마예요?|',
+'¿Cómo te llamas?|꼬모 떼 야마스||이름이 뭐야?|']),
+E(2,'현재형 규칙 동사','-ar: hablo, hablas, habla, hablamos, hablan. -er: como, comes, come. -ir: vivo, vives, vive. 주어는 자주 생략해요.',[
+'Hablo un poco de español|아블로 운 뽀꼬 데 에스빠뇰||스페인어를 조금 해요|español → inglés(영어)',
+'¿Dónde vives?|돈데 비베스||어디 살아?|',
+'Comemos a las dos|꼬메모스 아 라스 도스||우리는 2시에 밥 먹어요|',
+'Mi padre trabaja en un hospital|미 빠드레 뜨라바하 엔 운 오스삐딸||아버지는 병원에서 일해요|',
+'Ellos no beben café|에요스 노 베벤 까페||그들은 커피를 안 마셔요|']),
+E(2,'ser와 estar','ser: 변하지 않는 성질·정체(이름, 국적, 성격). estar: 지금 상태와 위치(기분, 몸 상태, 어디 있는지). es aburrido(지루한 사람이다), está aburrido(지금 지루해한다).',[
+'Mi madre es profesora|미 마드레 에스 쁘로페소라||엄마는 선생님이에요|',
+'Hoy estoy cansado|오이 에스또이 깐사도||오늘 피곤해요|cansado → contento(기쁜)',
+'Madrid está en el centro de España|마드릳 에스따 엔 엘 센뜨로 데 에스빠냐||마드리드는 스페인 한가운데 있어요|',
+'La sopa está fría|라 소빠 에스따 프리아||수프가 식었어요|',
+'Él es muy simpático|엘 에스 무이 심빠띠꼬||그는 아주 친절해요|']),
+E(2,'tener와 tener que','tener = 가지다: tengo, tienes, tiene. 나이(tengo 20 años)와 배고픔(tengo hambre)에도 써요. tener que + 동사원형 = ~해야 한다.',[
+'Tengo dos hermanos|뗑고 도스 에르마노스||형제가 두 명 있어요|',
+'¿Cuántos años tienes?|꾸안또스 아뇨스 띠에네스||몇 살이야?|',
+'Tengo mucha hambre|뗑고 무차 암브레||너무 배고파요|hambre → sed(목마름)',
+'Tenemos que estudiar hoy|떼네모스 께 에스뚜디아르 오이||우리는 오늘 공부해야 해요|',
+'No tienes que venir|노 띠에네스 께 베니르||너는 안 와도 돼|']),
+E(2,'gustar','gustar는 "~가 마음에 들다": 좋아하는 대상이 주어예요. me gusta + 단수, me gustan + 복수. 너는 te, 그·그녀는 le.',[
+'Me gusta el chocolate|메 구스따 엘 초꼴라떼||초콜릿을 좋아해요|el chocolate → la música(음악)',
+'Me gustan los gatos|메 구스딴 로스 가또스||고양이를 좋아해요|',
+'¿Te gusta bailar?|떼 구스따 바일라르||춤추는 거 좋아해?|',
+'A mi hermano no le gusta el café|아 미 에르마노 노 레 구스따 엘 까페||남동생은 커피를 안 좋아해요|',
+'Nos encanta viajar|노스 엔깐따 비아하르||우리는 여행을 정말 좋아해요|']),
+E(2,'ir a + 동사원형','ir a + 동사원형 = ~할 거예요(가까운 미래). voy, vas, va, vamos, van. vamos a + 동사원형은 "~하자"도 돼요.',[
+'Voy a comprar pan|보이 아 꼼쁘라르 빤||빵 살 거예요|pan → leche(우유)',
+'¿Qué vas a hacer mañana?|께 바스 아 아세르 마냐나||내일 뭐 할 거야?|',
+'Va a llover esta tarde|바 아 요베르 에스따 따르데||오늘 오후에 비가 올 거예요|',
+'Vamos a cenar juntos|바모스 아 세나르 훈또스||같이 저녁 먹자|',
+'No voy a llegar tarde|노 보이 아 예가르 따르데||늦지 않을게요|']),
+E(2,'어간이 바뀌는 동사','강세 받는 모음이 바뀌는 동사가 있어요. e→ie: querer → quiero, o→ue: poder → puedo, e→i: pedir → pido. nosotros형은 바뀌지 않아요.',[
+'Quiero un café, por favor|끼에로 운 까페, 뽀르 파보르||커피 한 잔 주세요|',
+'¿Puedo pasar?|뿌에도 빠사르||들어가도 돼요?|',
+'Duermo ocho horas|두에르모 오초 오라스||8시간 자요|',
+'Siempre pido lo mismo|시엠쁘레 삐도 로 미스모||항상 같은 걸 시켜요|',
+'¿A qué hora empieza la clase?|아 께 오라 엠삐에사 라 끌라세||수업 몇 시에 시작해요?|']),
+E(3,'재귀동사','자기 자신에게 하는 동작은 재귀동사: levantarse(일어나다) → me levanto, te levantas, se levanta. 대명사는 동사 앞에 와요.',[
+'Me levanto a las siete|메 레반또 아 라스 시에떼||7시에 일어나요|',
+'¿A qué hora te acuestas?|아 께 오라 떼 아꾸에스따스||몇 시에 자?|',
+'Mi hijo se ducha por la noche|미 이호 세 두차 뽀르 라 노체||아들은 밤에 샤워해요|',
+'Nos vemos mañana|노스 베모스 마냐나||내일 봐요|',
+'Me llamo Ana|메 야모 아나||제 이름은 아나예요|']),
+E(3,'현재진행 estar + -ndo','estar + 현재분사 = ~하고 있다. -ar → -ando(hablando), -er·-ir → -iendo(comiendo). leer → leyendo, dormir → durmiendo.',[
+'Estoy trabajando ahora|에스또이 뜨라바한도 아오라||지금 일하고 있어요|',
+'¿Qué estás haciendo?|께 에스따스 아시엔도||뭐 하고 있어?|',
+'Está lloviendo mucho|에스따 요비엔도 무초||비가 많이 오고 있어요|',
+'Los niños están durmiendo|로스 니뇨스 에스딴 두르미엔도||아이들이 자고 있어요|',
+'Estamos esperando el autobús|에스따모스 에스뻬란도 엘 아우또부스||버스를 기다리고 있어요|']),
+E(3,'단순과거','끝난 과거 일(어제, 지난주). -ar: hablé, hablaste, habló. -er·-ir: comí, comiste, comió. 불규칙: fui(갔다, 였다), hice(했다), tuve(가졌다).',[
+'Ayer comí paella|아예르 꼬미 빠에야||어제 빠에야를 먹었어요|',
+'¿Qué hiciste el fin de semana?|께 이시스떼 엘 핀 데 세마나||주말에 뭐 했어?|',
+'Fuimos a la playa|푸이모스 아 라 쁠라야||우리는 해변에 갔어요|',
+'Ella llegó tarde|에야 예고 따르데||그녀는 늦게 왔어요|',
+'El año pasado viví en México|엘 아뇨 빠사도 비비 엔 메히꼬||작년에 멕시코에 살았어요|']),
+E(3,'불완료과거','과거의 습관·배경·묘사(~하곤 했다, ~하고 있었다). -ar: hablaba, -er·-ir: comía. ser → era, ir → iba. 배경은 불완료과거, 그때 일어난 일은 단순과거.',[
+'De niño jugaba al fútbol|데 니뇨 후가바 알 풋볼||어릴 때 축구를 하곤 했어요|',
+'Mi abuela vivía en el campo|미 아부엘라 비비아 엔 엘 깜뽀||할머니는 시골에 사셨어요|',
+'Era un día muy bonito|에라 운 디아 무이 보니또||아주 좋은 날이었어요|',
+'Cuando llegaste, yo dormía|꾸안도 예가스떼, 요 도르미아||네가 왔을 때 나는 자고 있었어|',
+'Antes íbamos al cine cada sábado|안떼스 이바모스 알 시네 까다 사바도||예전엔 토요일마다 영화관에 갔어요|']),
+E(3,'목적격 대명사','직접목적어 lo·la·los·las(그것을, 그를), 간접목적어 le·les(그에게). 동사 앞에 놓아요. le와 lo가 만나면 se lo가 돼요.',[
+'¿Ves la casa? Sí, la veo|베스 라 까사? 시, 라 베오||그 집 보여? 응, 보여|',
+'Te llamo mañana|떼 야모 마냐나||내일 전화할게|',
+'Le di el regalo a Juan|레 디 엘 레갈로 아 후안||후안에게 선물을 줬어요|',
+'¿El libro? Se lo presté a María|엘 리브로? 세 로 쁘레스떼 아 마리아||그 책? 마리아에게 빌려줬어|',
+'No lo sé|노 로 세||몰라요|']),
+E(3,'비교','más + 형용사 + que(~보다 더), menos ... que(~보다 덜), tan ... como(~만큼). 불규칙: mejor(더 좋은), peor(더 나쁜), mayor(나이 많은).',[
+'Mi casa es más grande que la tuya|미 까사 에스 마스 그란데 께 라 뚜야||우리 집이 너희 집보다 커|',
+'El tren es más rápido que el autobús|엘 뜨렌 에스 마스 라삐도 께 엘 아우또부스||기차가 버스보다 빨라요|',
+'Hoy hace tanto calor como ayer|오이 아세 딴또 깔로르 꼬모 아예르||오늘도 어제만큼 더워요|',
+'Este café es mejor|에스떼 까페 에스 메호르||이 커피가 더 나아요|',
+'Mi hermano es mayor que yo|미 에르마노 에스 마요르 께 요||형은 나보다 나이가 많아요|']),
+E(3,'명령형 (tú)','tú 긍정 명령은 3인칭 단수 현재와 같아요: habla, come, escribe. 불규칙: ven(와), pon(놔), di(말해), haz(해). 대명사는 뒤에 붙여요: dímelo.',[
+'Habla más despacio, por favor|아블라 마스 데스빠시오, 뽀르 파보르||좀 더 천천히 말해 줘|',
+'Ven aquí|벤 아끼||이리 와|',
+'Cierra la puerta|시에라 라 뿌에르따||문 닫아|la puerta → la ventana(창문)',
+'Dime la verdad|디메 라 베르닫||사실대로 말해 줘|',
+'Ponte el abrigo|뽄떼 엘 아브리고||외투 입어|']),
+E(4,'현재완료','haber 현재 + 과거분사 = ~했다(오늘·이번 주처럼 지금과 이어진 때, 경험). he, has, ha, hemos, han + hablado·comido. 불규칙: hecho, visto, dicho, escrito.',[
+'Hoy he trabajado mucho|오이 에 뜨라바하도 무초||오늘 일을 많이 했어요|',
+'¿Has estado en España?|아스 에스따도 엔 에스빠냐||스페인에 가 본 적 있어?|',
+'Todavía no hemos comido|또다비아 노 에모스 꼬미도||우리 아직 밥 안 먹었어요|',
+'¿Has visto mis llaves?|아스 비스또 미스 야베스||내 열쇠 봤어?|',
+'Nunca he dicho eso|눙까 에 디초 에소||나는 그런 말 한 적 없어|']),
+E(4,'미래형','동사원형 + é, ás, á, emos, án: hablaré, comeré. 불규칙 어간: tendr-, podr-, har-, saldr-, vendr-. 지금 일에 대한 추측(~일 거야)에도 써요.',[
+'Mañana te llamaré|마냐나 떼 야마레||내일 전화할게|',
+'El próximo año viviré en Barcelona|엘 쁘록시모 아뇨 비비레 엔 바르셀로나||내년에 바르셀로나에서 살 거예요|',
+'¿Qué harás después de graduarte?|께 아라스 데스뿌에스 데 그라두아르떼||졸업하고 뭐 할 거야?|',
+'No podré ir a la fiesta|노 뽀드레 이르 아 라 피에스따||파티에 못 갈 것 같아요|',
+'¿Dónde estará Pedro?|돈데 에스따라 뻬드로||뻬드로는 어디 있을까?|']),
+E(4,'si + 현재 (실제 조건)','일어날 수 있는 조건: si + 현재, 뒤에는 현재·미래·명령. Si llueve, me quedo en casa(비가 오면 집에 있을게).',[
+'Si llueve, no salgo|시 유에베, 노 살고||비가 오면 안 나가요|',
+'Si tienes tiempo, llámame|시 띠에네스 띠엠뽀, 야마메||시간 있으면 전화해|',
+'Si estudias, aprobarás|시 에스뚜디아스, 아쁘로바라스||공부하면 합격할 거야|',
+'Si quieres, te ayudo|시 끼에레스, 떼 아유도||원하면 도와줄게|',
+'Si no te gusta, no lo comas|시 노 떼 구스따, 노 로 꼬마스||싫으면 먹지 마|']),
+E(4,'접속법 현재: 바람','접속법 현재: -ar → -e(hable), -er·-ir → -a(coma, viva). querer que·esperar que·pedir que 뒤에서 주어가 다르면 접속법을 써요. ojalá(~하면 좋겠다)도 접속법.',[
+'Quiero que vengas a mi casa|끼에로 께 벵가스 아 미 까사||네가 우리 집에 왔으면 좋겠어|',
+'Espero que te guste|에스뻬로 께 떼 구스떼||마음에 들었으면 좋겠어요|',
+'Mi madre quiere que estudie medicina|미 마드레 끼에레 께 에스뚜디에 메디시나||엄마는 내가 의학을 공부하길 바라요|',
+'Te pido que no digas nada|떼 삐도 께 노 디가스 나다||아무 말도 하지 말아 줘|',
+'Ojalá haga buen tiempo mañana|오할라 아가 부엔 띠엠뽀 마냐나||내일 날씨가 좋으면 좋겠다|']),
+E(4,'접속법 현재: 감정・의심','감정(me alegra que, siento que), 의심(no creo que, dudo que), 필요(es importante que) 뒤에도 접속법. 긍정 creo que 뒤는 직설법이에요.',[
+'Me alegra que estés aquí|메 알레그라 께 에스떼스 아끼||네가 여기 있어서 기뻐|',
+'Siento que no puedas venir|시엔또 께 노 뿌에다스 베니르||네가 못 온다니 아쉬워|',
+'No creo que sea verdad|노 끄레오 께 세아 베르닫||사실이 아닌 것 같아|',
+'Es importante que duermas bien|에스 임뽀르딴떼 께 두에르마스 비엔||잘 자는 게 중요해|',
+'Creo que tienes razón|끄레오 께 띠에네스 라손||네 말이 맞는 것 같아|']),
+E(4,'por와 para','para: 목적·목적지·기한(~를 위해, ~로, ~까지). por: 원인·경로·교환·감사(~때문에, ~를 지나, ~에 대해).',[
+'Este regalo es para ti|에스떼 레갈로 에스 빠라 띠||이 선물은 너를 위한 거야|',
+'Estudio para ser médico|에스뚜디오 빠라 세르 메디꼬||의사가 되려고 공부해요|',
+'Gracias por todo|그라시아스 뽀르 또도||여러모로 고마워요|',
+'Paseamos por el parque|빠세아모스 뽀르 엘 빠르께||공원을 산책해요|',
+'Necesito el informe para el lunes|네세시또 엘 인포르메 빠라 엘 루네스||월요일까지 보고서가 필요해요|']),
+E(4,'조건법','동사원형 + ía: hablaría, comería(~할 텐데, ~하겠어요). 정중한 부탁과 조언에 써요: ¿Podría...?, Me gustaría..., Yo que tú...',[
+'Me gustaría reservar una mesa|메 구스따리아 레세르바르 우나 메사||테이블을 예약하고 싶어요|',
+'¿Podría ayudarme?|뽀드리아 아유다르메||도와주실 수 있을까요?|',
+'Yo que tú, no lo compraría|요 께 뚜, 노 로 꼼쁘라리아||나라면 그거 안 살 거야|',
+'Deberías descansar un poco|데베리아스 데스깐사르 운 뽀꼬||조금 쉬는 게 좋겠어|',
+'Sería mejor salir temprano|세리아 메호르 살리르 뗌쁘라노||일찍 나가는 게 낫겠어요|']),
+E(5,'접속법 과거와 가정','지금 사실과 반대인 가정: si + 접속법 과거(-ra), 뒤는 조건법. Si tuviera dinero, viajaría(돈이 있다면 여행할 텐데). ojalá + 접속법 과거는 이루기 어려운 바람.',[
+'Si tuviera tiempo, aprendería a tocar la guitarra|시 뚜비에라 띠엠뽀, 아쁘렌데리아 아 또까르 라 기따라||시간이 있다면 기타를 배울 텐데|',
+'Si fuera tú, aceptaría la oferta|시 푸에라 뚜, 아셉따리아 라 오페르따||내가 너라면 그 제안을 받아들이겠어|',
+'¿Qué harías si ganaras la lotería?|께 아리아스 시 가나라스 라 로떼리아||복권에 당첨되면 뭐 할 거야?|',
+'Si viviera cerca del mar, nadaría todos los días|시 비비에라 세르까 델 마르, 나다리아 또도스 로스 디아스||바다 근처에 산다면 매일 수영할 텐데|',
+'Ojalá estuvieras aquí|오할라 에스뚜비에라스 아끼||네가 여기 있으면 좋을 텐데|']),
+E(5,'관계사','que(사람·사물), quien(사람, 전치사 뒤), donde(장소), lo que(~하는 것). el que·la que는 "~하는 사람·것".',[
+'El libro que me prestaste es genial|엘 리브로 께 메 쁘레스따스떼 에스 헤니알||네가 빌려준 책 정말 좋아|',
+'La chica con quien hablé es mi vecina|라 치까 꼰 끼엔 아블레 에스 미 베시나||내가 얘기한 여자는 우리 이웃이야|',
+'Este es el restaurante donde nos conocimos|에스떼 에스 엘 레스따우란떼 돈데 노스 꼬노시모스||여기가 우리가 처음 만난 식당이야|',
+'No entiendo lo que dices|노 엔띠엔도 로 께 디세스||네 말을 이해 못 하겠어|',
+'Lo que más me gusta es leer|로 께 마스 메 구스따 에스 레에르||내가 제일 좋아하는 건 책 읽기야|']),
+E(5,'se 무인칭・수동','se + 3인칭 동사로 행위자 없이 말해요. se habla español(스페인어를 씀), se venden pisos(집 팝니다), se dice que(~라고들 한다).',[
+'Aquí se habla inglés|아끼 세 아블라 잉글레스||여기서는 영어가 통해요|',
+'Se venden coches usados|세 벤덴 꼬체스 우사도스||중고차 팝니다|',
+'¿Cómo se dice "gracias" en coreano?|꼬모 세 디세 그라시아스 엔 꼬레아노||"그라시아스"를 한국어로 뭐라고 해요?|',
+'Se dice que va a nevar|세 디세 께 바 아 네바르||눈이 올 거래요|',
+'No se puede fumar aquí|노 세 뿌에데 푸마르 아끼||여기서는 담배를 피울 수 없어요|']),
+E(5,'시간 접속사와 접속법','아직 일어나지 않은 일은 cuando·hasta que·en cuanto 뒤에 접속법. antes de que 뒤는 늘 접속법. 습관이나 과거는 직설법.',[
+'Cuando llegues, avísame|꾸안도 예게스, 아비사메||도착하면 알려 줘|',
+'Esperaré hasta que termines|에스뻬라레 아스따 께 떼르미네스||네가 끝날 때까지 기다릴게|',
+'En cuanto sepa algo, te lo diré|엔 꾸안또 세빠 알고, 떼 로 디레||뭔가 알게 되면 바로 말해 줄게|',
+'Vámonos antes de que llueva|바모노스 안떼스 데 께 유에바||비 오기 전에 가자|',
+'Cuando era joven, viajaba mucho|꾸안도 에라 호벤, 비아하바 무초||젊었을 때는 여행을 많이 다녔어요|']),
+E(5,'간접화법','남의 말을 옮길 때 시제가 한 칸 과거로: "Estoy cansado" → Dijo que estaba cansado. "Vendré" → Dijo que vendría. 부탁·명령은 que + 접속법.',[
+'Dijo que estaba cansado|디호 께 에스따바 깐사도||그는 피곤하다고 했어|',
+'Me contó que se iba a mudar|메 꼰또 께 세 이바 아 무다르||그녀는 이사할 거라고 했어|',
+'Prometió que vendría|쁘로메띠오 께 벤드리아||그는 오겠다고 약속했어|',
+'Me preguntó si tenía hambre|메 쁘레군또 시 떼니아 암브레||나에게 배고프냐고 물었어|',
+'Le dije que me esperara|레 디헤 께 메 에스뻬라라||나를 기다려 달라고 그에게 말했어|']),
+E(6,'과거 사실과 반대인 가정','si + 접속법 과거완료(hubiera + 과거분사), 뒤는 조건법 완료(habría + 과거분사). Si hubiera sabido, habría venido(알았더라면 왔을 텐데).',[
+'Si hubiera sabido, habría venido antes|시 우비에라 사비도, 아브리아 베니도 안떼스||알았더라면 더 일찍 왔을 텐데|',
+'Si me hubieras llamado, te habría ayudado|시 메 우비에라스 야마도, 떼 아브리아 아유다도||전화했으면 도와줬을 텐데|',
+'Ojalá hubiera estudiado más|오할라 우비에라 에스뚜디아도 마스||공부를 더 했더라면 좋았을 텐데|',
+'Habría sido mejor decírselo|아브리아 시도 메호르 데시르셀로||그에게 말하는 게 나았을 거야|',
+'Si no hubiéramos perdido el tren, ya estaríamos allí|시 노 우비에라모스 뻬르디도 엘 뜨렌, 야 에스따리아모스 아이||기차를 놓치지 않았다면 지금쯤 거기 있을 텐데|']),
+E(6,'양보 aunque・por mucho que','aunque + 직설법: 사실인데도(~지만). aunque + 접속법: 가정이거나 상관없음(~하더라도). por mucho que + 접속법: 아무리 ~해도.',[
+'Aunque está lloviendo, voy a salir|아운께 에스따 요비엔도, 보이 아 살리르||비가 오고 있지만 나갈 거야|',
+'Aunque llueva mañana, iremos|아운께 유에바 마냐나, 이레모스||내일 비가 오더라도 갈 거야|',
+'Por mucho que lo intente, no lo entiendo|뽀르 무초 께 로 인뗀떼, 노 로 엔띠엔도||아무리 해 봐도 이해가 안 돼|',
+'Por más que corras, no llegarás a tiempo|뽀르 마스 께 꼬라스, 노 예가라스 아 띠엠뽀||아무리 뛰어도 제시간에 못 갈 거야|',
+'A pesar de que estaba cansada, terminó el trabajo|아 뻬사르 데 께 에스따바 깐사다, 떼르미노 엘 뜨라바호||피곤했는데도 그녀는 일을 끝냈어|']),
+E(6,'조건 접속사 + 접속법','늘 접속법을 쓰는 접속사: con tal de que·siempre que(~하기만 하면), a menos que·a no ser que(~하지 않는 한), en caso de que(~할 경우).',[
+'Te lo presto con tal de que me lo devuelvas|떼 로 쁘레스또 꼰 딸 데 께 메 로 데부엘바스||돌려주기만 하면 빌려줄게|',
+'Iremos a la playa a menos que llueva|이레모스 아 라 쁠라야 아 메노스 께 유에바||비가 오지 않는 한 해변에 갈 거야|',
+'En caso de que necesites algo, llámame|엔 까소 데 께 네세시떼스 알고, 야마메||뭔가 필요하면 전화해|',
+'Puedes salir siempre que vuelvas antes de las diez|뿌에데스 살리르 시엠쁘레 께 부엘바스 안떼스 데 라스 디에스||10시 전에만 돌아오면 나가도 돼|',
+'No lo haré a no ser que me lo pidas|노 로 아레 아 노 세르 께 메 로 삐다스||네가 부탁하지 않는 한 안 할 거야|']));
 }
