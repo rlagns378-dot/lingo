@@ -171,7 +171,7 @@ pre{background:var(--color-paper-2)!important;border-radius:var(--radius-stock)!
 <main id="app"></main>
 <script src="pron.js?v=29"></script>
 <script src="convo.js?v=29"></script>
-<script src="toeic.js?v=29"></script>
+<script src="toeic.js?v=30"></script>
 <script src="japanese.js?v=29"></script>
 <script src="more.js?v=29"></script>
 <script src="pattern.js?v=29"></script>
@@ -181,7 +181,7 @@ pre{background:var(--color-paper-2)!important;border-radius:var(--radius-stock)!
 <script src="story.js?v=29"></script>
 <script src="story2.js?v=1"></script>
 <script src="cert.js?v=29"></script>
-<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script><script src="extra2.js?v=31"></script><script src="pic.js?v=32"></script><script src="pic2.js?v=37"></script><script src="pic3.js?v=38"></script><script src="pic4.js?v=38"></script><script src="eg-ja.js?v=32"></script><script src="eg-zh.js?v=32"></script><script src="eg-es.js?v=32"></script><script src="eg-en.js?v=32"></script><script src="eg34.js?v=33"></script><script src="eg56.js?v=34"></script>
+<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="fill-gram.js?v=1"></script><script src="fill-toeic.js?v=1"></script><script src="story-ask.js?v=1"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script><script src="extra2.js?v=31"></script><script src="pic.js?v=32"></script><script src="pic2.js?v=37"></script><script src="pic3.js?v=38"></script><script src="pic4.js?v=38"></script><script src="eg-ja.js?v=32"></script><script src="eg-zh.js?v=32"></script><script src="eg-es.js?v=32"></script><script src="eg-en.js?v=32"></script><script src="eg34.js?v=33"></script><script src="eg56.js?v=34"></script>
 <script src="pron-data.js?v=29"></script>
 <script>
 {
@@ -469,8 +469,8 @@ function quiz(l,only,md='quiz'){const pane=$('#pane'),bad=[],ten=a=>{const q=[];
   if(only)qs=shuffle(only);
   else if(md==='dict')qs=shuffle([...l.w]).slice(0,10).map(e=>({e,type:5,l}));
   else if(md==='ask')qs=askOf(l).map(ask=>({e:{},ask,type:7,l}));
-  else{const gs=l.tab===3?l.w.filter(gapOf):[];// 문법 단원은 절반 이상을 빈칸 문제로
-    qs=gs.length?shuffle([...shuffle(gs).slice(0,6).map(e=>({e,type:4,l})),...shuffle([...l.w]).slice(0,4).map((e,i)=>({e,type:i%3,l}))]):ten(l.w).map((e,i)=>({e,type:i%(e.exr?4:3),l}))}
+  else{const gs=l.tab===3?l.w.filter(gapOf):[];// 문법 단원은 15문제, 그중 10개를 빈칸 문제로
+    qs=gs.length?shuffle([...shuffle(gs).slice(0,10).map(e=>({e,type:4,l})),...shuffle([...l.w]).slice(0,5).map((e,i)=>({e,type:i%3,l}))]):ten(l.w).map((e,i)=>({e,type:i%(e.exr?4:3),l}))}
   let n=0,score=0;
   const draw=()=>{if(n===qs.length)return end();const x=qs[n];
     askQ(pane,x,`<p class="mute num">${n+1} / ${qs.length}</p><div class="bar"><i style="width:${(n+1)/qs.length*100}%"></i></div>`,(ok,my)=>{

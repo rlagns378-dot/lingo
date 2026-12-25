@@ -10,7 +10,8 @@
 ## 파일
 - `index.html`: 화면, 퀴즈, 간격 반복(FSRS), 기기 간 동기화 코드 전부
 - `grammar.js`: 문법 단원(4개 언어). `gap.js`: 그 예문의 빈칸 문제(예문을 고치면 함께 고칠 것)
-- `story.js`, `story2.js`: 이야기. `story2.js`는 5·6단계 긴 이야기와 내용 이해 문제
+- `fill-gram.js`: 문법 단원마다 추가한 예문 5개와 그 빈칸 문제. `fill-toeic.js`: 토익스피킹 추가 문장
+- `story.js`, `story2.js`: 이야기. `story2.js`는 5·6단계 긴 이야기와 내용 이해 문제. `story-ask.js`: 2~4단계 이야기의 내용 이해 문제
 - `convo.js`, `pattern.js`, `textbook.js`, `cert.js`, `level.js`, `fill*.js`, `extra*.js`, `kanji.js`: 단어·회화 단원
 - `eg*.js` 예문, `pic*.js` 그림, `pron*.js` 발음
 
