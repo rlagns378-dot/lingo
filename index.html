@@ -80,7 +80,7 @@ button:disabled,button:disabled:hover{--edge:0px;translate:none;background:var(-
 .hi{background:var(--grain),var(--fibre),var(--color-field);border-radius:var(--radius-card);padding:var(--space-lg);margin-bottom:var(--space-lg)}
 .hi h2{font-size:clamp(2.074rem,7vw,2.986rem);line-height:1.1;margin:0 0 var(--space-xs)}
 .hi .mute{color:var(--color-ink-2);max-width:46ch}
-.hi .row{margin-bottom:var(--space-2xs)}
+.hi .row{margin-bottom:var(--space-2xs)}.hi .go,.hi .row>.go:only-child{flex:1;min-height:56px;font-size:var(--text-lg);background:var(--color-chosen);color:var(--color-chosen-ink);box-shadow:none}
 .hi .note{background:none;padding:0;margin:var(--space-md) 0 0;color:var(--color-ink)}
 /* 단어·회화·한자·문법: 홈에 끼운 종이 조각 */
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--space-2xs);padding:var(--space-2xs);margin:var(--space-lg) 0 0;background:var(--color-paper-3);border-radius:20px}
@@ -379,7 +379,7 @@ document.addEventListener('change',ev=>{if(ev.target.id==='vsel'){S.voice[S.lang
 const GOAL=100,bonus=c=>c>=5?5:c>=3?2:0,starsOf=b=>b>=100?3:b>=80?2:b>=60?1:0;let combo=0;
 const comboTag=()=>combo>=2?`<span class="combo">${combo}콤보</span>`:'',okText=()=>combo>=3?`정답, ${combo}콤보! +${10+bonus(combo)} XP`:'정답, +10 XP';
 console.assert([0,2,3,4,5,9].map(bonus).join()==='0,0,2,2,5,5'&&[0,59,60,80,99,100].map(starsOf).join()==='0,0,1,2,2,3','게임 규칙');
-const today=()=>S.td?.d===day()?S.td:S.td={d:day(),xp:0},earn=n=>{S.xp+=n;today().xp+=n};
+const today=()=>S.td?.d===day()?S.td:S.td={d:day(),xp:0},dayN=()=>today().n??={},dayDone=()=>today().done??={},earn=n=>{S.xp+=n;today().xp+=n};
 const starRow=b=>`<span class="stars" role="img" aria-label="별 ${starsOf(b)}개">${[1,2,3].map(i=>`<svg class="${starsOf(b)>=i?'on':''}" viewBox="0 0 24 24"><path d="M12 2.6c.6 0 1 .3 1.3.9l2.3 4.8 5.2.7c1.3.2 1.7 1.6.8 2.5l-3.8 3.7.9 5.2c.2 1.3-1 2.1-2.1 1.5L12 19.4l-4.6 2.5c-1.1.6-2.3-.2-2.1-1.5l.9-5.2-3.8-3.7c-.9-.9-.5-2.3.8-2.5l5.2-.7 2.3-4.8c.3-.6.7-.9 1.3-.9z"/></svg>`).join('')}</span>`;
 function goalBox(){const x=today().xp,near=S.last===day()||S.last===day(-1),st=L().levels.reduce((a,l,i)=>a+(l.plan?0:starsOf(S.best[key(i)]||0)),0);
   const say=x>=GOAL?'오늘 목표 달성! 정말 잘했어요.':x?`좋아요! 목표까지 ${GOAL-x} XP 남았어요.`:near&&S.streak?`${S.streak}일 연속 공부했어요. 오늘도 한 걸음!`:S.last?'기다렸어요! 다시 한 걸음 가 볼까요?':'안녕하세요, 걸음이예요. 첫 한 걸음 가 볼까요?';
@@ -418,7 +418,7 @@ function langs(){$('#langs').innerHTML=Object.entries(D).map(([k,v])=>`<button d
 const lair=s=>{const ok=S.boss[S.lang+'-'+s];return`<div class="lair">${boss(s,ok?'down':'hi')}<div><b>${s}단계 보스 ${BOSS[s-1]}</b><small>${ok?'물리쳤어요!':'단어와 문법으로 물리쳐 보세요.'}</small></div><button data-boss="${s}" aria-label="${s}단계 보스전">${ok?'다시':'도전'}</button></div>`};
 function home(){const has=new Set(L().levels.map(l=>l.tab));if(!has.has(S.tab))S.tab=0;stats();langs();
   let c=0;// 탭마다 1번부터
-  app.innerHTML=`<div class="hi"><h2>${L().name}</h2><p class="mute">${L().intro||'초등 기초부터 자격시험 수준까지. 모든 단계가 열려 있어요. 원하는 단계로 바로 넘어가세요.'}</p><div class="goal" id="goal">${goalBox()}</div><div class="row"><button id="wrongs">틀린 문제 ${wrongList().length}개</button>${S.lang==='toeic'?'':'<button id="lvt">레벨 테스트</button><button data-spd="0">스피드 퀴즈</button>'}<button id="bdg">레벨과 배지</button></div>${S.lt[S.lang]?`<p class="note">추천 시작 단계는 <b>${S.lt[S.lang].s}단계</b>예요. <button class="eg" data-stg="${S.lt[S.lang].s}">바로 가기</button></p>`:''}</div><div id="vbox">${voicePick()}</div>${S.lang==='toeic'?'':`<div class="tabs" role="tablist">${['단어','회화','한자','문법'].map((n,j)=>!has.has(j)?'':`<button role="tab" aria-selected="${S.tab===j}" data-tab="${j}" class="${S.tab===j?'main':''}">${n}</button>`).join('')}</div>`}`+
+  app.innerHTML=`<div class="hi"><h2>${L().name}</h2><p class="mute">${L().intro||'초등 기초부터 자격시험 수준까지. 모든 단계가 열려 있어요. 원하는 단계로 바로 넘어가세요.'}</p><div class="goal" id="goal">${goalBox()}</div><div class="row"><button id="day" class="go">${dayDone()[S.lang]?'오늘의 학습 한 번 더':'오늘의 학습 시작'}</button></div><div class="row"><button id="wrongs">틀린 문제 ${wrongList().length}개</button>${S.lang==='toeic'?'':'<button id="lvt">레벨 테스트</button><button data-spd="0">스피드 퀴즈</button>'}<button id="bdg">레벨과 배지</button></div>${S.lt[S.lang]?`<p class="note">추천 시작 단계는 <b>${S.lt[S.lang].s}단계</b>예요. <button class="eg" data-stg="${S.lt[S.lang].s}">바로 가기</button></p>`:''}</div><div id="vbox">${voicePick()}</div>${S.lang==='toeic'?'':`<div class="tabs" role="tablist">${['단어','회화','한자','문법'].map((n,j)=>!has.has(j)?'':`<button role="tab" aria-selected="${S.tab===j}" data-tab="${j}" class="${S.tab===j?'main':''}">${n}</button>`).join('')}</div>`}`+
   L().levels.map((l,i)=>{if(l.tab!=null&&l.tab!==S.tab)return'';const b=l.plan?Math.round(l.plan.filter((_,j)=>S.plan[j]).length/l.plan.length*100):S.best[key(i)]||0,open=1;// 잠금 없음: 어느 단계든 바로 시작
     const due=l.w.filter(e=>{const st=S.srs[S.lang+':'+e.id];return!st||st.due<=Date.now()}).length;
     const pv=L().levels[i-1];return(l.sec&&(l.sec!==pv?.sec||l.tab!==pv?.tab)?`<h2 class="chap"${l.stg?` id="stg-${l.stg}"`:''}>${l.sec}</h2><p class="mute">${STGD[S.lang]?.[STG.indexOf(l.sec)]?STGD[S.lang][STG.indexOf(l.sec)]+(l.tab===1?' · 패턴 → 교재 → 상황 회화 → 이야기 순서예요.':l.tab===3?' · 설명을 읽고 예문으로 익혀요.':''):({'상황 회화':'상황별 한 장씩. 바꿔 말하기 단어로 표현을 늘려 보세요.','패턴 회화':'학습지처럼 핵심 문장 + 바꿔 말하기로 연습해요.','짧은 이야기':'문맥 속에서 문장을 익혀요. 이야기 읽기 → 문장 만들기 순서로 해 보세요.','자격증 단어':'시험 레벨별 핵심 단어. 순서 상관없이 바로 시작할 수 있어요.','교재 코스':'시중 교재의 단원 순서와 주제를 따라가요. 문장은 새로 만든 연습용이에요.'})[l.sec]||'생활 주제별 기본 단어. 언제든 자유롭게 학습할 수 있어요.'}</p>${l.stg&&l.tab===0?lair(l.stg):''}`:'')+`<div class="unit ${b>=80?'done':''}"><button data-lv="${i}" ${open?'':'disabled'}><span class="no">${++c}</span><span><b>${l.t}</b><small>${l.d}</small></span><span class="score">${l.plan?`<span>진행 ${b}%</span>`:`${starRow(b)}<span>퀴즈 ${b}%</span><span>복습 ${due}장</span>`}</span></button><div class="bar"><i style="width:${b}%"></i></div></div>`}).join('');cheer()}
@@ -442,9 +442,10 @@ function back(e){return e.on!=null
   ?`<dl><dt>음독</dt><dd>${e.on} <span class="mute">(${e.onk})</span></dd><dt>훈독</dt><dd>${e.kun}${e.kun==='—'?'':` <span class="mute">(${e.kunk})</span>`}</dd><dt>뜻</dt><dd>${e.m}</dd></dl><hr><div class="mid">${e.ex}</div><div>${e.exr} <span class="mute">[${e.exk}]</span> · ${e.exm}</div>`
   :`<dl><dt>${oName()}</dt><dd>${oHTML(e)}</dd><dt>한국어 발음</dt><dd>${e.k||'—'}</dd><dt>뜻</dt><dd>${e.m}</dd>${e.swap?`<dt>${e.swap.startsWith('예')?'예시':'바꿔 말하기'}</dt><dd>${e.swap}</dd>`:''}${e.eg?`<dt>예문</dt><dd><button class="eg" data-t="${e.eg.say}" aria-label="예문 듣기"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5"/></svg></button> ${e.eg.w}<br><span class="mute">${e.eg.m}</span></dd>`:''}</dl>${S.lang==='zh'?TONES:''}`}
 const toTop=()=>{const p=$('#pane');if(p&&p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start'})};// 다음 문제로 넘어가면 새 문제 첫머리가 보이게
-function deck(l){const pane=$('#pane');
+function deck(l,done){const pane=$('#pane');
   let q=l.w.filter(e=>{const st=S.srs[S.lang+':'+e.id];return!st||st.due<=Date.now()});
   const draw=(open)=>{const e=q[0];
+    if(!e&&done)return done();
     if(!e){pane.innerHTML=`<div class="flash end">${mascot('ok')}<div class="mid">오늘 복습 끝</div><p class="mute">다음 카드는 예정일에 다시 나와요.</p><button data-cram>그래도 전부 다시 보기</button></div>`;return}
     const st=S.srs[S.lang+':'+e.id];
     pane.innerHTML=`<p class="mute">남은 카드 ${q.length}장</p><div class="flash">${e.pic?`<div class="pic" aria-hidden="true">${e.pic}</div>`:''}<div class="${e.w.length>8?'mid':'big'}">${e.w}</div><button data-t="${e.say}">듣기</button>${open?back(e):''}</div>`+
@@ -579,6 +580,26 @@ function levelTest(){combo=0;const res={};let cur=3,n=0;
   $('#go').onclick=round}
 const goStage=s=>{S.tab=0;save();home();document.getElementById('stg-'+s)?.scrollIntoView({block:'start'})};
 
+/* 오늘의 학습: 새로 배우기 5개 → 복습 카드 10장 → 틀린 문제 5개. 할 것이 없는 순서는 건너뜀 */
+// 새 카드: 추천 단계부터 단원 순서대로, 아직 카드 기록이 없는 단어 3개와 문법 2개(한쪽이 모자라면 다른 쪽으로 채움)
+function newItems(n){const from=S.lt[S.lang]?.s||1,ls=L().levels.filter(l=>!l.plan&&(S.lang==='toeic'||l.stg>=from)).sort((a,b)=>(a.stg||0)-(b.stg||0));
+  const get=tab=>{const o=[];for(const l of ls)if(S.lang==='toeic'?!tab:l.tab===tab)for(const e of l.w){if(o.length===n)return o;if(!S.srs[S.lang+':'+e.id])o.push({e,l,type:tab===3&&gapOf(e)?4:0})}return o};
+  const g=get(3),w=get(0),k=Math.max(n-w.length,Math.min(g.length,Math.floor(n*.4)));return[...w.slice(0,n-k),...g.slice(0,k)]}
+function daily(){const lg=S.lang,now=Date.now(),news=newItems(dayDone()[lg]?5:Math.max(0,5-(dayN()[lg]||0))),
+    due=Object.keys(S.srs).filter(k=>k.startsWith(S.lang+':')&&S.srs[k].due<=now&&idx().has(k)).sort((a,b)=>S.srs[a].due-S.srs[b].due).slice(0,10).map(k=>idx().get(k).e),
+    old=wrongList().slice(0,5).map(x=>({...x,type:x.type===6?1:x.type})),bad=[];let ok=0,all=0;combo=0;
+  app.innerHTML=`<div class="row"><button data-home>그만두기</button></div><h2>오늘의 학습</h2><p class="mute" id="stp"></p><div id="pane"></div>`;scrollTo(0,0);const pane=$('#pane');
+  const ask=(xs,cb,next,i=0)=>{if(i===xs.length)return next();
+    askQ(pane,xs[i],`<p class="mute num"><span>${i+1} / ${xs.length}</span>${comboTag()}</p><div class="bar"><i style="width:${(i+1)/xs.length*100}%"></i></div>`,(r,my)=>{all++;if(r){ok++;earn(10+bonus(combo))}else{bad.push({...xs[i],my});addWrong(xs[i])}cb(xs[i],r);streak();save();stats();ask(xs,cb,next,i+1)})};
+  const learn=next=>{let i=0;const show=()=>{const{e,l}=news[i];pane.innerHTML=`<p class="mute">새 카드 ${i+1} / ${news.length}, ${l.t}</p>${l.tab===3&&l.tip?`<p class="note">${l.tip}</p>`:''}<div class="flash">${e.pic?`<div class="pic" aria-hidden="true">${e.pic}</div>`:''}<div class="${e.w.length>8?'mid':'big'}">${e.w}</div><button data-t="${e.say}">듣기</button>${back(e)}</div><div class="row stick"><button class="main" id="nw">${i+1<news.length?'다음':'방금 배운 것 풀어 보기'}</button></div>`;speak(e.say);
+      $('#nw').onclick=()=>{if(++i<news.length){show();toTop()}else{toTop();ask(shuffle(news),(x,r)=>{const k=S.lang+':'+x.e.id;S.srs[k]=sched(S.srs[k],r?2:0);dayN()[lg]=(dayN()[lg]||0)+1},next)}}};pane.onclick=null;show()};
+  const steps=[news.length&&['새로 배우기',learn],due.length&&['복습 카드',next=>deck({w:due},next)],old.length&&['틀린 문제 다시 풀기',next=>ask(old,(x,r)=>{if(r)dropWrong(x.k)},next)]].filter(Boolean);
+  const run=i=>{if(i===steps.length)return end();$('#stp').textContent=`${i+1} / ${steps.length} ${steps[i][0]}`;steps[i][1](()=>{pane.onclick=null;run(i+1);scrollTo(0,0)})};
+  const end=()=>{const first=!dayDone()[lg]&&steps.length;if(first){dayDone()[lg]=1;earn(20)}streak();save();stats();sfx('win');$('#stp').textContent='';
+    pane.innerHTML=`<div class="flash fit end">${mascot('win')}<div class="mid">${steps.length?'오늘의 학습 끝!':'오늘 할 것이 없어요'}</div><p>${[news.length&&`새 카드 ${news.length}개`,due.length&&`복습 ${due.length}장`,old.length&&`틀린 문제 ${old.length}개`].filter(Boolean).join(', ')}</p>${all?`<p>문제 ${all}개 중 ${ok}개를 맞혔어요.${first?' 보너스 +20 XP':''}</p>`:first?'<p>보너스 +20 XP</p>':''}<div class="row"><button class="main" data-home>목록으로</button><button id="day">한 번 더</button></div></div>${wrongs(bad)}`;
+    if(bad.length)$('#again').onclick=()=>{quiz(null,bad.map(({my,...x})=>({...x,k:x.k||wkey(x)})),'wrong');toTop()};cheer()};
+  run(0)}
+
 /* 보스전: 단계마다 하나. 맞히면 보스 체력 -1(3콤보부터 -2), 틀리면 하트 -1. 소리를 못 켜는 곳에서도 하게 듣기 문제는 없음 */
 const BHP=12,josa=w=>(w.charCodeAt(w.length-1)-0xAC00)%28?'을':'를';
 function bossPage(s){const name=BOSS[s-1],k=S.lang+'-'+s;
@@ -691,7 +712,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.dataset.tab){S.tab=+b.dataset.tab;save();home()}
   if(b.dataset.lv)level(+b.dataset.lv);
   if(b.dataset.mode)mode(b.dataset.mode);
-  if(b.dataset.stg)goStage(+b.dataset.stg);if(b.id==='wrongs')wrongPage();if(b.id==='lvt')levelTest();if(b.id==='bdg')badgePage();if(b.dataset.boss)bossPage(+b.dataset.boss);if(b.dataset.spd)speedPage(+b.dataset.spd||undefined);
+  if(b.dataset.stg)goStage(+b.dataset.stg);if(b.id==='wrongs')wrongPage();if(b.id==='lvt')levelTest();if(b.id==='bdg')badgePage();if(b.id==='day')daily();if(b.dataset.boss)bossPage(+b.dataset.boss);if(b.dataset.spd)speedPage(+b.dataset.spd||undefined);
   if(b.dataset.home!=null)home()});
 if('serviceWorker'in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});// 홈 화면 설치 후 오프라인 사용
 home();
@@ -706,7 +727,7 @@ if(window.claude)(async()=>{try{
     for(const k of langs)o['srs-'+k]=Object.fromEntries(Object.entries(S.srs).filter(([id])=>id.startsWith(k+':')));return o};
   // shortcut: XP는 두 기기 중 큰 값을 씀(동시에 따로 쌓으면 일부만 남음), 기기별 합산이 필요해지면 이력 문서로 바꿀 것
   const merge=(n,r)=>{if(n==='main'){S.xp=Math.max(S.xp,r.xp||0);
-      if(r.td){const t=today();if(r.td.d===t.d){t.xp=Math.max(t.xp,r.td.xp||0);if(r.td.c)t.c=1}}
+      if(r.td){const t=today();if(r.td.d===t.d){t.xp=Math.max(t.xp,r.td.xp||0);if(r.td.c)t.c=1;Object.assign(dayDone(),r.td.done);for(const[k,v]of Object.entries(r.td.n||{}))dayN()[k]=Math.max(v,dayN()[k]||0)}}
       if(dnum(r.last)>dnum(S.last)){S.last=r.last;S.streak=r.streak||0}else if(r.last===S.last)S.streak=Math.max(S.streak,r.streak||0);
       for(const f of['best','spd'])for(const[k,v]of Object.entries(r[f]||{}))S[f][k]=Math.max(v,S[f][k]||0);
       for(const[k,v]of Object.entries(r.plan||{}))if(v)S.plan[k]=true}
