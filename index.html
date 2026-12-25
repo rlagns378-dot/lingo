@@ -179,6 +179,12 @@ pre{background:var(--color-paper-2)!important;border-radius:var(--radius-stock)!
 #cheer{border:0;border-radius:var(--radius-card);background:var(--color-card);color:var(--color-ink);padding:var(--space-lg);text-align:center;width:min(360px,calc(100% - 32px))}
 #cheer::backdrop{background:oklch(20% 0.014 255 / .55)}
 #cheer .main{width:100%;margin-top:var(--space-sm)}
+/* 레벨·배지 */
+.lvl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--space-md);align-items:center;background:var(--color-card);border-radius:var(--radius-card);box-shadow:inset 0 0 0 1px var(--color-rule);padding:var(--space-md);margin:var(--space-md) 0 var(--space-lg)}
+.lvl p{margin:0}.lvl .bar{height:12px}.lvl .mid{margin:0}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:var(--space-lg) var(--space-sm);list-style:none;margin:var(--space-md) 0;padding:0;text-align:center}
+.badge{display:block;width:80px;margin:0 auto var(--space-2xs)}.badges b{display:block;color:var(--color-ink);line-height:1.3}.badges small{display:block;line-height:1.35}
+.won{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-sm);max-height:40vh;overflow-y:auto;font-size:var(--text-sm);font-weight:600}.won .badge{width:60px}
 /* 보스전·스피드 퀴즈 */
 .lair{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--space-sm);align-items:center;background:var(--color-paper-3);border-radius:20px;padding:var(--space-sm) var(--space-md)}
 .lair b{display:block;color:var(--color-ink);line-height:1.35}.lair small{display:block;color:var(--color-ink-2);line-height:1.4}
@@ -204,7 +210,7 @@ pre{background:var(--color-paper-2)!important;border-radius:var(--radius-stock)!
 <div class="top"><header><b>한걸음</b><span id="stats"></span></header>
 <nav id="langs" aria-label="언어"></nav></div>
 <main id="app"></main>
-<script src="mascot.js?v=3"></script>
+<script src="mascot.js?v=4"></script>
 <script src="pron.js?v=29"></script>
 <script src="convo.js?v=29"></script>
 <script src="toeic.js?v=30"></script>
@@ -312,7 +318,7 @@ for(const k in window.EG||{}){const m={};for(const r of EG[k].trim().split('\n')
   for(const l of D[k].levels)if(l.tab!==1&&l.tab!==3)for(const e of l.w)if(!e.eg&&e.on==null&&m[e.w])e.eg=m[e.w]}
 
 let S;try{S=JSON.parse(localStorage.lingo)}catch{}
-S=Object.assign({xp:0,streak:0,last:'',best:{},srs:{},voice:{},plan:{},wrong:{},lt:{},boss:{},spd:{},lang:'ja',tab:0},S);
+S=Object.assign({xp:0,streak:0,last:'',best:{},srs:{},voice:{},plan:{},wrong:{},lt:{},boss:{},spd:{},badge:{},lang:'ja',tab:0},S);
 if(!D[S.lang])S.lang='ja';
 let push=()=>{},synced=0;
 const save=()=>{try{localStorage.lingo=JSON.stringify(S)}catch{}push()};
@@ -346,7 +352,7 @@ for(const k in D){const ids=D[k].levels.flatMap(l=>l.w.map(e=>e.id));console.ass
 const L=()=>D[S.lang];
 const key=i=>S.lang+'-'+L().levels[i].t;// 순서가 바뀌어도 기록이 따라가도록 제목 기준
 if(!S.v2){const nb={};for(const[k,v]of Object.entries(S.best)){const m=k.match(/^(\w+)-(\d+)$/),t=m&&OLD[m[1]]?.[+m[2]],nk=t?m[1]+'-'+t:k;nb[nk]=Math.max(v,nb[nk]||0)}S.best=nb;S.v2=1;save()}
-function stats(){if($('#goal'))$('#goal').innerHTML=goalBox();$('#stats').innerHTML=`<span>XP ${S.xp}</span><span>연속 ${S.streak}일</span>${synced?'<span>기기 동기화</span>':''}`;document.documentElement.dataset.l=S.lang;document.documentElement.style.setProperty('--acc',L().color)}
+function stats(){award();if($('#goal'))$('#goal').innerHTML=goalBox();$('#stats').innerHTML=`<span>레벨 ${levelOf(S.xp)}</span><span>연속 ${S.streak}일</span>${synced?'<span>기기 동기화</span>':''}`;document.documentElement.dataset.l=S.lang;document.documentElement.style.setProperty('--acc',L().color)}
 // 자연스러운 목소리 우선: 신경망/온라인 > Siri·프리미엄·고품질 > Google > 기본
 const vScore=v=>{const n=v.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC');v={name:n};return(/natural|neural|online/i.test(v.name)?8:0)+(/siri|premium|enhanced|고품질/i.test(v.name)?6:0)+(/google/i.test(v.name)?4:0)+(/kyoko|o-ren|hattori|tingting|meijia|lili|yu-shu|monica|paulina|marisol|jorge|juan|diego|marisa|francisca|samantha|ava|zoe|evan/i.test(v.name)?5:0)+(/compact|eloquence|novelty|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|fred|junior|ralph|kathy|zarvox|whisper|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|wobble|bahh|bad news|good news/i.test(v.name)?-6:0)};
 const voices=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').startsWith(L().tts.startsWith('es')?'es':L().tts)).sort((a,b)=>vScore(b)-vScore(a)):[];
@@ -378,9 +384,32 @@ const starRow=b=>`<span class="stars" role="img" aria-label="별 ${starsOf(b)}�
 function goalBox(){const x=today().xp,near=S.last===day()||S.last===day(-1),st=L().levels.reduce((a,l,i)=>a+(l.plan?0:starsOf(S.best[key(i)]||0)),0);
   const say=x>=GOAL?'오늘 목표 달성! 정말 잘했어요.':x?`좋아요! 목표까지 ${GOAL-x} XP 남았어요.`:near&&S.streak?`${S.streak}일 연속 공부했어요. 오늘도 한 걸음!`:S.last?'기다렸어요! 다시 한 걸음 가 볼까요?':'안녕하세요, 걸음이예요. 첫 한 걸음 가 볼까요?';
   return mascot(x>=GOAL?'win':x?'ok':'hi')+`<div><p class="say">${say}</p><div class="bar" role="progressbar" aria-label="오늘의 목표" aria-valuemin="0" aria-valuemax="${GOAL}" aria-valuenow="${Math.min(x,GOAL)}"><i style="width:${Math.min(100,x/GOAL*100)}%"></i></div><p class="num"><span>오늘 ${x} / ${GOAL} XP</span><span>모은 별 ${st}개</span></p></div>`}
-// 목표를 채운 날 한 번만. 문제 중간을 끊지 않게 퀴즈가 끝나거나 첫 화면에 올 때 띄움
-function cheer(){const t=today();if(t.xp<GOAL||t.c)return;t.c=1;save();sfx('win');
-  const d=document.createElement('dialog');d.id='cheer';d.setAttribute('aria-labelledby','cht');d.innerHTML=mascot('win')+`<h2 id="cht">오늘 목표 달성!</h2><p>오늘 ${t.xp} XP를 모았고, ${S.streak}일 연속 공부했어요.</p><button class="main">계속하기</button>`;
+/* 레벨: n레벨에 필요한 XP는 50·n·(n-1) → 2레벨 100, 5레벨 1000, 10레벨 4500 */
+const needXp=n=>50*n*(n-1),levelOf=x=>Math.floor((1+Math.sqrt(1+x/12.5))/2),
+  titleOf=n=>n>=50?'전설의 거북':n>=30?'바다 거북':n>=20?'달리는 거북':n>=10?'씩씩한 거북':n>=5?'꼬마 거북':'아기 거북';
+console.assert([0,99,100,299,300,4499,4500].map(levelOf).join()==='1,1,2,2,3,9,10','레벨');
+/* 배지: [id, 그림, 메달 숫자, 이름, 조건, 목표, 지금 값]. 한 번 받으면 S.badge에 남음(연속 일수가 끊겨도 그대로) */
+const sumStars=()=>Object.values(S.best).reduce((a,b)=>a+starsOf(b),0),bossN=k=>Object.keys(S.boss).filter(x=>x.startsWith(k+'-')).length,topSpd=()=>Math.max(0,...Object.values(S.spd)),cards=()=>Object.keys(S.srs).length;
+const BADGES=[['first','foot','','첫 한 걸음','XP를 처음 모으기',1,()=>S.xp],
+  ['day3','fire','3','사흘 연속','3일 연속 공부하기',3,()=>S.streak],['day7','fire','7','일주일 연속','7일 연속 공부하기',7,()=>S.streak],['day30','fire','30','한 달 연속','30일 연속 공부하기',30,()=>S.streak],
+  ['star10','star','10','별 줍기','별 10개 모으기',10,sumStars],['star50','star','50','별 부자','별 50개 모으기',50,sumStars],['star150','star','150','별자리','별 150개 모으기',150,sumStars],
+  ['perfect','full','','만점','단원 퀴즈 100% 맞히기',100,()=>Math.max(0,...Object.values(S.best))],['combo10','full','10','콤보 달인','10콤보 이어 가기',10,()=>combo],
+  ['boss1','boss','1','첫 승리','보스 하나 물리치기',1,()=>Object.keys(S.boss).length],['boss6','boss','6','보스 정복','한 언어의 보스 여섯 모두 물리치기',6,()=>Math.max(...Object.keys(D).map(bossN))],
+  ['spd15','bolt','15','빠른 거북','스피드 퀴즈에서 15개 맞히기',15,topSpd],['spd25','bolt','25','번개 거북','스피드 퀴즈에서 25개 맞히기',25,topSpd],
+  ['card100','card','100','카드 백 장','단어 카드 100장 공부하기',100,cards],['card500','card','500','카드 오백 장','단어 카드 500장 공부하기',500,cards],
+  ['lang2','talk','2','두 언어','두 언어에서 별 받기',2,()=>new Set(Object.keys(S.best).filter(k=>S.best[k]>=60).map(k=>k.split('-')[0])).size]];
+let fresh=[];
+// quiet: 다른 기기에서 받은 기록이면 축하 창을 다시 띄우지 않음
+function award(quiet){const got=BADGES.filter(b=>!S.badge[b[0]]&&b[6]()>=b[5]);for(const b of got)S.badge[b[0]]={at:Date.now()};
+  if(!quiet)fresh.push(...got);if(quiet||S.lv==null)S.lv=levelOf(S.xp);if(got.length)save()}
+function badgePage(){award();const n=levelOf(S.xp),a=needXp(n),z=needXp(n+1);
+  app.innerHTML=`<div class="row"><button data-home>목록으로</button></div><h2>레벨과 배지</h2><div class="lvl">${mascot('ok')}<div><p class="mid">레벨 ${n}</p><p>${titleOf(n)}</p><div class="bar" role="progressbar" aria-label="다음 레벨까지" aria-valuemin="${a}" aria-valuemax="${z}" aria-valuenow="${S.xp}"><i style="width:${(S.xp-a)/(z-a)*100}%"></i></div><p class="mute num">지금 ${S.xp} XP, 다음 레벨까지 ${z-S.xp} XP</p></div></div>
+    <h2 class="chap">배지 ${BADGES.filter(b=>S.badge[b[0]]).length} / ${BADGES.length}</h2><ul class="badges">${BADGES.map(([id,k,num,t,d,goal,v])=>{const on=S.badge[id];return`<li>${badge(k,num,on)}<b>${t}</b><small>${d}</small><small>${on?'<b>받았어요</b>':id==='combo10'?'':`${Math.min(goal,v())} / ${goal}`}</small></li>`}).join('')}</ul>`;scrollTo(0,0)}
+// 오늘 목표(하루 한 번), 레벨 업, 새 배지를 한 창에 모아 축하. 문제 중간을 끊지 않게 퀴즈가 끝나거나 첫 화면에 올 때 띄움
+function cheer(){const t=today(),goal=t.xp>=GOAL&&!t.c,lv=levelOf(S.xp),old=S.lv,up=lv>old,bs=fresh;if($('#cheer')||!(goal||up||bs.length))return;
+  if(goal)t.c=1;S.lv=lv;fresh=[];save();sfx('win');
+  const heads=[up&&`레벨 ${lv} 달성!`,goal&&'오늘 목표 달성!',bs.length&&(bs.length>1?`새 배지 ${bs.length}개!`:'새 배지를 받았어요!')].filter(Boolean);
+  const d=document.createElement('dialog');d.id='cheer';d.setAttribute('aria-labelledby','cht');d.innerHTML=mascot('win')+`<h2 id="cht">${heads[0]}</h2>${heads.slice(1).map(h=>`<p><b>${h}</b></p>`).join('')}${up&&titleOf(lv)!==titleOf(old)?`<p>이제 ${titleOf(lv)}이에요.</p>`:''}${goal?`<p>오늘 ${t.xp} XP를 모았고, ${S.streak}일 연속 공부했어요.</p>`:''}${bs.length?`<div class="won">${bs.map(b=>`<div>${badge(b[1],b[2],1)}${b[3]}</div>`).join('')}</div>`:''}<button class="main">계속하기</button>`;
   d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.append(d);d.showModal()}
 function streak(){const t=day();if(S.last!==t){S.streak=S.last===day(-1)?S.streak+1:1;S.last=t}}
 
@@ -389,7 +418,7 @@ function langs(){$('#langs').innerHTML=Object.entries(D).map(([k,v])=>`<button d
 const lair=s=>{const ok=S.boss[S.lang+'-'+s];return`<div class="lair">${boss(s,ok?'down':'hi')}<div><b>${s}단계 보스 ${BOSS[s-1]}</b><small>${ok?'물리쳤어요!':'단어와 문법으로 물리쳐 보세요.'}</small></div><button data-boss="${s}" aria-label="${s}단계 보스전">${ok?'다시':'도전'}</button></div>`};
 function home(){const has=new Set(L().levels.map(l=>l.tab));if(!has.has(S.tab))S.tab=0;stats();langs();
   let c=0;// 탭마다 1번부터
-  app.innerHTML=`<div class="hi"><h2>${L().name}</h2><p class="mute">${L().intro||'초등 기초부터 자격시험 수준까지. 모든 단계가 열려 있어요. 원하는 단계로 바로 넘어가세요.'}</p><div class="goal" id="goal">${goalBox()}</div><div class="row"><button id="wrongs">틀린 문제 ${wrongList().length}개</button>${S.lang==='toeic'?'':'<button id="lvt">레벨 테스트</button><button data-spd="0">스피드 퀴즈</button>'}</div>${S.lt[S.lang]?`<p class="note">추천 시작 단계는 <b>${S.lt[S.lang].s}단계</b>예요. <button class="eg" data-stg="${S.lt[S.lang].s}">바로 가기</button></p>`:''}</div><div id="vbox">${voicePick()}</div>${S.lang==='toeic'?'':`<div class="tabs" role="tablist">${['단어','회화','한자','문법'].map((n,j)=>!has.has(j)?'':`<button role="tab" aria-selected="${S.tab===j}" data-tab="${j}" class="${S.tab===j?'main':''}">${n}</button>`).join('')}</div>`}`+
+  app.innerHTML=`<div class="hi"><h2>${L().name}</h2><p class="mute">${L().intro||'초등 기초부터 자격시험 수준까지. 모든 단계가 열려 있어요. 원하는 단계로 바로 넘어가세요.'}</p><div class="goal" id="goal">${goalBox()}</div><div class="row"><button id="wrongs">틀린 문제 ${wrongList().length}개</button>${S.lang==='toeic'?'':'<button id="lvt">레벨 테스트</button><button data-spd="0">스피드 퀴즈</button>'}<button id="bdg">레벨과 배지</button></div>${S.lt[S.lang]?`<p class="note">추천 시작 단계는 <b>${S.lt[S.lang].s}단계</b>예요. <button class="eg" data-stg="${S.lt[S.lang].s}">바로 가기</button></p>`:''}</div><div id="vbox">${voicePick()}</div>${S.lang==='toeic'?'':`<div class="tabs" role="tablist">${['단어','회화','한자','문법'].map((n,j)=>!has.has(j)?'':`<button role="tab" aria-selected="${S.tab===j}" data-tab="${j}" class="${S.tab===j?'main':''}">${n}</button>`).join('')}</div>`}`+
   L().levels.map((l,i)=>{if(l.tab!=null&&l.tab!==S.tab)return'';const b=l.plan?Math.round(l.plan.filter((_,j)=>S.plan[j]).length/l.plan.length*100):S.best[key(i)]||0,open=1;// 잠금 없음: 어느 단계든 바로 시작
     const due=l.w.filter(e=>{const st=S.srs[S.lang+':'+e.id];return!st||st.due<=Date.now()}).length;
     const pv=L().levels[i-1];return(l.sec&&(l.sec!==pv?.sec||l.tab!==pv?.tab)?`<h2 class="chap"${l.stg?` id="stg-${l.stg}"`:''}>${l.sec}</h2><p class="mute">${STGD[S.lang]?.[STG.indexOf(l.sec)]?STGD[S.lang][STG.indexOf(l.sec)]+(l.tab===1?' · 패턴 → 교재 → 상황 회화 → 이야기 순서예요.':l.tab===3?' · 설명을 읽고 예문으로 익혀요.':''):({'상황 회화':'상황별 한 장씩. 바꿔 말하기 단어로 표현을 늘려 보세요.','패턴 회화':'학습지처럼 핵심 문장 + 바꿔 말하기로 연습해요.','짧은 이야기':'문맥 속에서 문장을 익혀요. 이야기 읽기 → 문장 만들기 순서로 해 보세요.','자격증 단어':'시험 레벨별 핵심 단어. 순서 상관없이 바로 시작할 수 있어요.','교재 코스':'시중 교재의 단원 순서와 주제를 따라가요. 문장은 새로 만든 연습용이에요.'})[l.sec]||'생활 주제별 기본 단어. 언제든 자유롭게 학습할 수 있어요.'}</p>${l.stg&&l.tab===0?lair(l.stg):''}`:'')+`<div class="unit ${b>=80?'done':''}"><button data-lv="${i}" ${open?'':'disabled'}><span class="no">${++c}</span><span><b>${l.t}</b><small>${l.d}</small></span><span class="score">${l.plan?`<span>진행 ${b}%</span>`:`${starRow(b)}<span>퀴즈 ${b}%</span><span>복습 ${due}장</span>`}</span></button><div class="bar"><i style="width:${b}%"></i></div></div>`}).join('');cheer()}
@@ -662,7 +691,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
   if(b.dataset.tab){S.tab=+b.dataset.tab;save();home()}
   if(b.dataset.lv)level(+b.dataset.lv);
   if(b.dataset.mode)mode(b.dataset.mode);
-  if(b.dataset.stg)goStage(+b.dataset.stg);if(b.id==='wrongs')wrongPage();if(b.id==='lvt')levelTest();if(b.dataset.boss)bossPage(+b.dataset.boss);if(b.dataset.spd)speedPage(+b.dataset.spd||undefined);
+  if(b.dataset.stg)goStage(+b.dataset.stg);if(b.id==='wrongs')wrongPage();if(b.id==='lvt')levelTest();if(b.id==='bdg')badgePage();if(b.dataset.boss)bossPage(+b.dataset.boss);if(b.dataset.spd)speedPage(+b.dataset.spd||undefined);
   if(b.dataset.home!=null)home()});
 if('serviceWorker'in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});// 홈 화면 설치 후 오프라인 사용
 home();
@@ -673,7 +702,7 @@ if(window.claude){claude.use('sample').then(x=>{if(!x)return;AI=x;for(const b of
 if(window.claude)(async()=>{try{
   const db=await claude.use('db'),user=await claude.use('user');if(!db||!user)return;
   const base='data/users/'+await user.id()+'/',langs=Object.keys(D);
-  const split=()=>{const o={main:{xp:S.xp,streak:S.streak,last:S.last,best:S.best,plan:S.plan,td:today(),spd:S.spd},study:{wrong:S.wrong,lt:S.lt,boss:S.boss}};
+  const split=()=>{const o={main:{xp:S.xp,streak:S.streak,last:S.last,best:S.best,plan:S.plan,td:today(),spd:S.spd},study:{wrong:S.wrong,lt:S.lt,boss:S.boss,badge:S.badge}};
     for(const k of langs)o['srs-'+k]=Object.fromEntries(Object.entries(S.srs).filter(([id])=>id.startsWith(k+':')));return o};
   // shortcut: XP는 두 기기 중 큰 값을 씀(동시에 따로 쌓으면 일부만 남음), 기기별 합산이 필요해지면 이력 문서로 바꿀 것
   const merge=(n,r)=>{if(n==='main'){S.xp=Math.max(S.xp,r.xp||0);
@@ -681,7 +710,7 @@ if(window.claude)(async()=>{try{
       if(dnum(r.last)>dnum(S.last)){S.last=r.last;S.streak=r.streak||0}else if(r.last===S.last)S.streak=Math.max(S.streak,r.streak||0);
       for(const f of['best','spd'])for(const[k,v]of Object.entries(r[f]||{}))S[f][k]=Math.max(v,S[f][k]||0);
       for(const[k,v]of Object.entries(r.plan||{}))if(v)S.plan[k]=true}
-    else if(n==='study'){for(const f of['wrong','lt','boss'])for(const[k,v]of Object.entries(r[f]||{}))if(!S[f][k]||(v.at||0)>(S[f][k].at||0))S[f][k]=v}
+    else if(n==='study'){for(const f of['wrong','lt','boss','badge'])for(const[k,v]of Object.entries(r[f]||{}))if(!S[f][k]||(v.at||0)>(S[f][k].at||0))S[f][k]=v}
     else for(const[k,v]of Object.entries(r)){const m=S.srs[k];if(!m||(v.last||0)>(m.last||0))S.srs[k]=v}};// 카드는 더 최근에 복습한 쪽
   const names=Object.keys(split()),seen=new Set,sent={},busy={};let ready=0,t;
   const flush=()=>{const o=split();for(const n of names){const j=JSON.stringify(o[n]);if(j===sent[n]||busy[n])continue;
@@ -690,7 +719,7 @@ if(window.claude)(async()=>{try{
   for(const n of names)db.doc(base+n).onSnapshot(snap=>{if(snap.exists){const r=snap.data();sent[n]??=JSON.stringify(r);merge(n,r)}
       if(!snap.metadata?.fromCache)seen.add(n);
       if(!ready&&seen.size===names.length){ready=1;synced=1}// 모든 문서를 서버에서 읽은 뒤에만 쓰기 시작
-      save();stats()},()=>{});
+      award(1);save();stats()},()=>{});
 }catch{}})();
 }
 </script>

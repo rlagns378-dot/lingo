@@ -32,3 +32,14 @@ window.boss=(s,m='hi')=>{
   return `<svg class="ch bs bs-${m}" viewBox="-6 0 132 132" aria-hidden="true" style="--bs:var(--bs-${s})"><ellipse cx="60" cy="127" rx="42" ry="4" fill="var(--ch-ink)" opacity=".14"/><g class="chb">
   <path d="M20 122q-7 0-6-9C15 62 28 30 60 30s45 32 46 83q1 9-6 9-6 0-10-7-4 7-10 7t-10-7q-4 7-10 7t-10-7q-4 7-10 7t-10-7q-4 7-10 7z" fill="var(--bs)"/>${hat}${eye(43,1)}${eye(77,-1)}
   ${m==='hi'?'<path d="M44 90q16-9 32 0-16 11-32 0z" fill="var(--ch-ink)"/><path d="M49 87.5l4 6 4-7zM63 86.5l4 7 4-6z" fill="var(--ch-belly)"/>':m==='hit'?'<ellipse cx="60" cy="91" rx="8" ry="7" fill="var(--ch-ink)"/>':'<path d="M48 93q6-7 12 0t12 0" fill="none" stroke="var(--ch-ink)" stroke-width="4" stroke-linecap="round"/>'}</g></svg>`};
+/* 배지 메달. badge(그림 이름, 숫자, 받았는지) */
+window.badge=(k,n,on)=>{const[c,p]={
+  foot:['--ch-shell','<ellipse cx="40" cy="47" rx="11" ry="14"/><circle cx="25" cy="31" r="4.5"/><circle cx="35" cy="24" r="5"/><circle cx="46" cy="24" r="5"/><circle cx="56" cy="31" r="4.5"/>'],
+  fire:['--bs-5','<path d="M41 16c3 11 16 16 16 31 0 10-7 17-17 17s-17-7-17-16c0-7 4-11 7-16 2 4 4 5 6 5 3-6 1-13 5-21z"/>'],
+  star:['--color-accent-deep','<path d="M40 17l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" stroke="var(--ch-belly)" stroke-width="3" stroke-linejoin="round"/>'],
+  full:['--ch-body','<path d="M24 41l11 12 22-25" fill="none" stroke="var(--ch-belly)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'],
+  bolt:['--bs-2','<path d="M45 15L23 45h14l-4 21 24-32H42z" stroke="var(--ch-belly)" stroke-width="3" stroke-linejoin="round"/>'],
+  boss:['--bs-6','<path d="M20 55l-3-28 13 10 10-17 10 17 13-10-3 28z" stroke="var(--ch-belly)" stroke-width="3" stroke-linejoin="round"/>'],
+  card:['--bs-3','<rect x="20" y="25" width="28" height="34" rx="5" opacity=".6"/><rect x="31" y="20" width="28" height="34" rx="5"/>'],
+  talk:['--bs-1','<path d="M20 24h40q5 0 5 5v19q0 5-5 5H42L30 64V53H20q-5 0-5-5V29q0-5 5-5z"/>']}[k];
+  return `<svg class="badge${on?' on':''}" viewBox="0 0 80 92" aria-hidden="true" style="--bg-c:var(${on?c:'--color-edge'})"><path d="M24 62l-8 28 14-7 10 9 10-9 14 7-8-28z" fill="var(${on?'--ch-shoe':'--color-rule'})"/><circle cx="40" cy="40" r="37" fill="var(--bg-c)"/><circle cx="40" cy="40" r="31" fill="none" stroke="var(--ch-belly)" stroke-width="2" opacity=".7"/><g fill="var(--ch-belly)">${p}</g>${n?`<rect x="${36-n.length*5}" y="62" width="${8+n.length*10}" height="20" rx="10" fill="var(--color-card)"/><text x="40" y="77" text-anchor="middle" font-size="15" font-weight="600" fill="var(--color-ink)">${n}</text>`:''}</svg>`};
