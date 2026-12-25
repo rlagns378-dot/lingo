@@ -13,6 +13,7 @@
 - `fill-gram.js`: 문법 단원마다 추가한 예문 5개와 그 빈칸 문제. `fill-toeic.js`: 토익스피킹 추가 문장
 - `story.js`, `story2.js`: 이야기. `story2.js`는 5·6단계 긴 이야기와 내용 이해 문제. `story-ask.js`: 2~4단계 이야기의 내용 이해 문제
 - `convo.js`, `pattern.js`, `textbook.js`, `cert.js`, `level.js`, `fill*.js`, `extra*.js`, `kanji.js`: 단어·회화 단원
+- `plus.js`(공통 틀)와 `plus-ja/zh/es/en.js`: 입문 이야기, 상황 회화(집 구하기·면접), 스마트폰 단어와 그 예문(예문이 덮이지 않게 `eg*.js` 뒤에 읽음)
 - `mascot.js`: 캐릭터 「걸음이」(기본·정답·오답·축하)와 단계별 보스 여섯, 배지 메달, 꾸미기 옷 그림. 색은 `index.html`의 `--ch-*`, `--bs-*`
 - `eg*.js` 예문, `pic*.js` 그림, `pron*.js` 발음
 

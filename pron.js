@@ -21,6 +21,17 @@ window.kana2ko=(s,longMark)=>{s=kata2hira(s).replace(/-/g,'');let out='';
     if(longMark&&last>=0&&last<=11171&&!(last%28)&&((c==='う'&&/^(o|yo|u|yu)$/.test(vowelOf(out.slice(-1))))||(c==='い'&&/^e$/.test(vowelOf(out.slice(-1)))))){out+='-';continue}
     out+=K1[c]||c}
   return out};
+// 문장용: 한자·가타카나가 시작되는 곳에서 띄우고 조사 は·へ는 와·에로 읽음. 가나와 짝이 안 맞으면 kana2ko 그대로
+window.jaSay=(w,k)=>{const P='[、。！？!?「」“”\\s]',N='(?!ず|じめ|や[くい]|なし|なれ|っき|さみ)';
+  const cs=w.match(/[^ぁ-ん、。！？!?「」“”\s]*[ぁ-ん]*[、。！？!?「」“”\s]*/g).filter(Boolean).map(c=>c.match(/^([^ぁ-ん、。！？!?「」“”\s]*)([ぁ-ん]*)(.*)$/));
+  const m=kata2hira(k).match(new RegExp('^'+P+'*'+cs.map((c,i)=>(c[1]?'('+c[1].replace(/([ァ-ヶー]+)|母|[^ァ-ヶー母]+/g,(x,y)=>y?kata2hira(y):x==='母'?'(?:はは|かあ|ぼ)':'(?![んっゃゅょー])[^、。！？!?「」“”\\s]+?')+')':'()')+c[2]+P+(c[1]&&!c[2]&&c[3]&&i<cs.length-1?'+':'*')).join('')+'$'));
+  if(!m)return kana2ko(k,1);
+  return cs.map((c,i)=>{const more=i<cs.length-1;let t=c[2];
+    t=t.replace(/ならでは/g,'ならでわ');if(c[1])t=t.replace(new RegExp('^([みりちいしきえけせれめ]?|たり)は'+N),'$1わ ').replace(/^へ/,'え ');
+    t=t.replace(new RegExp('(に|で|と|の|て|から|まで|とき|こと|もの|ほう|ころ|これ|それ|あれ|ここ|そこ|ちら|わたし|あなた|だけ|より|さん|ため)は'+N,'g'),'$1わ ').replace(/を/g,'を ');
+    if(more||c[3])t=t.replace(/は$/,'わ').replace(/へ$/,'え').replace(/(?<=[ぁ-ん])((?<!な)お|(?<![んかまあち])ご)$/,' $1');
+    const glue=!c[3]&&(/(^|\s)[おご]$/.test(t)&&!(c[1]&&t.length===1)||c[1]&&/^[りべっえきみしけげれめせちびぎじつ]$/.test(t));// お湯, 食べ物처럼 한 낱말이면 붙임
+    return kana2ko(m[i+1]+t,1)+c[3].replace(/、/g,', ').replace(/[。！？!?]/g,x=>more?({'。':'. ','！':'! ','？':'? '}[x]||x):'').replace(/「/g,'“').replace(/」/g,'”')+(more&&!glue?' ':'')}).join('').replace(/\s+/g,' ').replace(/ ([,.!?”])/g,'$1').replace(/“ /g,'“').trim()};
 
 // ---------- 스페인어 → IPA ----------
 window.esIPA=text=>text.replace(/[¿¡]/g,'').split(/\s+/).map(w=>{
@@ -76,6 +87,7 @@ window.pinyinHTML=py=>{const tones=[];
   return{html,tones,note:notes[0]||''}};
 
 // 자체 점검
+console.assert(jaSay('今日は家で休む','きょうはいえでやすむ')==='쿄-와 이에데 야스무'&&jaSay('母へお菓子を送るはずです','ははへおかしをおくるはずです')==='하하에 오카시오 오쿠루하즈데스'&&jaSay('夏休みはいつですか？','なつやすみはいつですか')==='나츠야스미와 이츠데스카','일본어 문장 발음');
 console.assert(kana2ko('がっこう',1)==='각코-'&&kana2ko('しんぶん',1)==='심분'&&kana2ko('ちゅうごく',1)==='추-고쿠'&&kana2ko('げんいん',1)==='겐인'&&kana2ko('ニチ・ジツ')==='니치・지츠',kana2ko('がっこう',1),kana2ko('しんぶん',1),kana2ko('ちゅうごく',1));
 console.assert(esIPA('gracias')==='ˈɡɾaθjas'&&esIPA('mañana')==='maˈɲana'&&esIPA('hola')==='ˈola'&&esIPA('ciudad')==='θjuˈdad'&&esIPA('perro')==='ˈpero',esIPA('gracias'),esIPA('mañana'),esIPA('hola'),esIPA('ciudad'),esIPA('perro'));
 console.assert(syllables('Zhōngguó').join('|')==='Zhōng|guó'&&syllables('jīntiān').join('|')==='jīn|tiān'&&syllables('xièxie').join('|')==='xiè|xie'&&syllables('Hánguó').join('|')==='Hán|guó',syllables('Zhōngguó'),syllables('Hánguó'));

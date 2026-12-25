@@ -216,7 +216,7 @@ pre{background:var(--color-paper-2)!important;border-radius:var(--radius-stock)!
 <nav id="langs" aria-label="언어"></nav></div>
 <main id="app"></main>
 <script src="mascot.js?v=5"></script>
-<script src="pron.js?v=29"></script>
+<script src="pron.js?v=30"></script>
 <script src="convo.js?v=29"></script>
 <script src="toeic.js?v=30"></script>
 <script src="japanese.js?v=29"></script>
@@ -228,7 +228,7 @@ pre{background:var(--color-paper-2)!important;border-radius:var(--radius-stock)!
 <script src="story.js?v=29"></script>
 <script src="story2.js?v=1"></script>
 <script src="cert.js?v=29"></script>
-<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="fill-gram.js?v=1"></script><script src="fill-toeic.js?v=1"></script><script src="story-ask.js?v=1"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script><script src="extra2.js?v=31"></script><script src="pic.js?v=32"></script><script src="pic2.js?v=37"></script><script src="pic3.js?v=38"></script><script src="pic4.js?v=38"></script><script src="eg-ja.js?v=32"></script><script src="eg-zh.js?v=32"></script><script src="eg-es.js?v=32"></script><script src="eg-en.js?v=32"></script><script src="eg34.js?v=33"></script><script src="eg56.js?v=34"></script>
+<script src="level.js?v=29"></script><script src="fill.js?v=29"></script><script src="fill-ja.js?v=29"></script><script src="fill-zh.js?v=29"></script><script src="fill-es.js?v=29"></script><script src="fill-en.js?v=29"></script><script src="fill-gram.js?v=1"></script><script src="fill-toeic.js?v=2"></script><script src="story-ask.js?v=1"></script><script src="kanji.js?v=30"></script><script src="extra.js?v=30"></script><script src="extra2.js?v=31"></script><script src="pic.js?v=32"></script><script src="pic2.js?v=37"></script><script src="pic3.js?v=38"></script><script src="pic4.js?v=38"></script><script src="eg-ja.js?v=32"></script><script src="eg-zh.js?v=32"></script><script src="eg-es.js?v=32"></script><script src="eg-en.js?v=32"></script><script src="eg34.js?v=33"></script><script src="eg56.js?v=34"></script><script src="plus.js?v=1"></script><script src="plus-ja.js?v=1"></script><script src="plus-zh.js?v=1"></script><script src="plus-es.js?v=1"></script><script src="plus-en.js?v=1"></script>
 <script src="pron-data.js?v=29"></script>
 <script>
 {
@@ -297,14 +297,14 @@ const parseSay=s=>{const f=s.split('|');return{id:f[0],w:f[0],p1:f[1],p2:f[2],m:
 // 덧붙인 단어·문장(fill*.js). 일본어 한글 발음이 비면 가나로 자동 생성, 중국어·영어 단어 단원은 5번째 칸이 한글 발음/IPA
 for(const k in window.FILL||{})for(const t in FILL[k]){const u=D[k].levels.find(l=>l.t===t);console.assert(u,'fill: 단원 없음',k,t);if(!u)continue;
   for(let r of FILL[k][t]){const f=r.split('|');
-    if(u.say){if(k==='ja'&&!f[2]){f[2]=kana2ko(f[1],1);r=f.join('|')}u.say.push(r)}
+    if(u.say){if(k==='ja'&&!f[2]){f[2]=jaSay(f[0],f[1]);r=f.join('|')}u.say.push(r)}
     else{if(k==='zh'||k==='en'){if(f[4])PRON[k==='zh'?'ko':'ipa'][(u.idp||'')+f[0]]=f[4];r=f.slice(0,4).join('|')}u.w.push(r)}}}
 for(const k in D)for(const l of D[k].levels){l.w=l.say?l.say.map(parseSay):l.w.map(s=>parse(k,s));if(l.idp)for(const e of l.w)e.id=l.idp+e.id}
 // 발음 두 가지: o=원어 표기(가나·병음·IPA), k=한국어 발음
 const PR=window.PRON||{ko:{},ipa:{}},hasKo=x=>/[가-힣]/.test(x||'');
 for(const k in D){const b=k==='toeic'?'en':k;for(const l of D[k].levels)for(const e of l.w){
   if(e.on!=null){e.onk=kana2ko(e.on,1);e.kunk=kana2ko(e.kun);e.exk=kana2ko(e.exr,1);e.o=e.exr;e.k=e.exk}
-  else if(b==='ja'){e.o=e.p1;e.k=e.p2||kana2ko(e.p1,1)}
+  else if(b==='ja'){e.o=e.p1;e.k=e.p2||jaSay(e.w,e.p1)}
   else if(b==='zh'){e.o=e.p1;e.k=e.p2||PR.ko[e.id]}
   else if(b==='es'){e.k=e.p1;e.o=esIPA(e.w)}
   else if(hasKo(e.p1)){e.k=e.p1;e.o=e.p2||PR.ipa[e.id]}else{e.o=e.p1;e.k=PR.ko[e.id]}}}
