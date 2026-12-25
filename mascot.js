@@ -17,3 +17,18 @@ window.mascot=(m='hi')=>{
   <path d="M57.5 53v.1M62.5 53v.1" stroke="var(--ch-ink)" stroke-width="2.2" stroke-linecap="round"/>
   ${m==='bad'?'<path d="M36 38l10-4M84 38l-10-4" stroke="var(--ch-ink)" stroke-width="3" stroke-linecap="round"/>':''}
   ${happy?'<path d="M51 59q9 15 18 0z" fill="var(--ch-shoe)" stroke="var(--ch-ink)" stroke-width="2.6" stroke-linejoin="round"/>':`<path d="${m==='bad'?'M54 64q6-6 12 0':'M52 60q8 7 16 0'}" fill="none" stroke="var(--ch-ink)" stroke-width="3" stroke-linecap="round"/>`}</g></svg>`};
+/* 보스 여섯: 공부를 방해하는 녀석들. 몸은 같고 색(--bs-*)과 머리 장식이 다름. boss(단계 1~6, 'hi'|'hit'|'down') */
+window.BOSS=['졸음이','깜빡이','미루미','헷갈이','지루미','포기대왕'];
+window.boss=(s,m='hi')=>{
+  const hat=['<path d="M34 42Q46 10 88 14 108 18 104 38 96 28 84 30 88 36 87 44 60 30 34 42z" fill="var(--bs-hat)"/><circle cx="104" cy="41" r="7" fill="var(--ch-belly)"/>',
+    '<path d="M60 32C58 20 72 20 71 11 70 3 58 2 55 9" fill="none" stroke="var(--bs-hat)" stroke-width="6" stroke-linecap="round"/>',
+    '<path d="M32 46Q22 34 28 20 38 26 47 34zM88 46q10-12 4-26-10 6-19 14z" fill="var(--bs-hat)"/>',
+    '<path d="M30 50Q8 40 12 16q22 0 31 20zM90 50q22-10 18-34-22 0-31 20z" fill="var(--bs-hat)"/>',
+    '<path d="M30 48l-6-22 19 9 0-23 17 15 17-15 0 23 19-9-6 22z" fill="var(--bs-hat)"/>',
+    '<path d="M28 52Q8 44 8 20q16 4 28 18zM92 52q20-8 20-32-16 4-28 18z" fill="var(--bs-hat)"/><path d="M40 33l-3-24 12 9 11-14 11 14 12-9-3 24q-20-8-40 0z" fill="var(--color-accent)" stroke="var(--color-accent-deep)" stroke-width="2.5" stroke-linejoin="round"/>'][s-1];
+  const eye=(x,d)=>m==='hi'?`<circle cx="${x}" cy="66" r="11" fill="var(--ch-belly)"/><circle cx="${x+3}" cy="68" r="5" fill="var(--ch-ink)"/><path d="M${x-12} ${60-d*5}L${x+12} ${60+d*5}" stroke="var(--ch-ink)" stroke-width="5" stroke-linecap="round"/>`
+    :m==='hit'?`<path d="M${x-d*7} 59L${x+d*6} 66 ${x-d*7} 73" fill="none" stroke="var(--ch-ink)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`
+    :`<path d="M${x-7} 60l14 13M${x+7} 60l-14 13" stroke="var(--ch-ink)" stroke-width="4.5" stroke-linecap="round"/>`;
+  return `<svg class="ch bs bs-${m}" viewBox="-6 0 132 132" aria-hidden="true" style="--bs:var(--bs-${s})"><ellipse cx="60" cy="127" rx="42" ry="4" fill="var(--ch-ink)" opacity=".14"/><g class="chb">
+  <path d="M20 122q-7 0-6-9C15 62 28 30 60 30s45 32 46 83q1 9-6 9-6 0-10-7-4 7-10 7t-10-7q-4 7-10 7t-10-7q-4 7-10 7t-10-7q-4 7-10 7z" fill="var(--bs)"/>${hat}${eye(43,1)}${eye(77,-1)}
+  ${m==='hi'?'<path d="M44 90q16-9 32 0-16 11-32 0z" fill="var(--ch-ink)"/><path d="M49 87.5l4 6 4-7zM63 86.5l4 7 4-6z" fill="var(--ch-belly)"/>':m==='hit'?'<ellipse cx="60" cy="91" rx="8" ry="7" fill="var(--ch-ink)"/>':'<path d="M48 93q6-7 12 0t12 0" fill="none" stroke="var(--ch-ink)" stroke-width="4" stroke-linecap="round"/>'}</g></svg>`};
