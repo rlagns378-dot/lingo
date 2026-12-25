@@ -13,9 +13,10 @@
 - `fill-gram.js`: 문법 단원마다 추가한 예문 5개와 그 빈칸 문제. `fill-toeic.js`: 토익스피킹 추가 문장
 - `story.js`, `story2.js`: 이야기. `story2.js`는 5·6단계 긴 이야기와 내용 이해 문제. `story-ask.js`: 2~4단계 이야기의 내용 이해 문제
 - `convo.js`, `pattern.js`, `textbook.js`, `cert.js`, `level.js`, `fill*.js`, `extra*.js`, `kanji.js`: 단어·회화 단원
+- `mascot.js`: 캐릭터 「걸음이」 그림(기본·정답·오답·축하). 색은 `index.html`의 `--ch-*`
 - `eg*.js` 예문, `pic*.js` 그림, `pron*.js` 발음
 
 ## 주의
 - 학습 기록은 카드 id(문장·단어 자체)와 단원 제목이 키다. 기존 단어·문장·제목을 바꾸면 그 기록이 끊긴다.
-- 기록은 `localStorage.lingo`에 저장된다. `S.srs` 복습, `S.best` 최고 점수, `S.wrong` 틀린 문제, `S.lt` 레벨 테스트.
+- 기록은 `localStorage.lingo`에 저장된다. `S.srs` 복습, `S.best` 최고 점수, `S.wrong` 틀린 문제, `S.lt` 레벨 테스트, `S.td` 오늘 모은 XP. XP는 항상 `earn(n)`으로 더한다(오늘의 목표에 함께 쌓임).
 - 데이터 문자열에는 곧은 큰따옴표를 쓰지 않는다(HTML 속성이 깨짐). “ ”를 쓴다.
