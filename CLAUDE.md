@@ -1,0 +1,20 @@
+# 한걸음 언어 학습
+
+일본어·중국어·스페인어·영어·TOEIC 스피킹 학습 앱. 빌드 도구 없이 `index.html`과 전역 변수에 데이터를 넣는 `.js` 파일로 되어 있다.
+
+- 로컬 실행: `python3 -m http.server 8000` 후 http://localhost:8000
+- 데이터 검사: `node check.js` ("문제 없음"이 나와야 함). 내용을 고치면 항상 실행.
+- 배포본: https://claude.ai/artifact/FyDFuaGvNPYQWTJr8647K2 (이 폴더의 파일을 고쳐도 배포본은 자동으로 바뀌지 않음)
+- 데이터 파일을 고치면 `index.html`의 해당 `?v=` 숫자를 올린다. 새 파일은 `index.html`과 `check.js` 양쪽에 추가한다.
+
+## 파일
+- `index.html`: 화면, 퀴즈, 간격 반복(FSRS), 기기 간 동기화 코드 전부
+- `grammar.js`: 문법 단원(4개 언어). `gap.js`: 그 예문의 빈칸 문제(예문을 고치면 함께 고칠 것)
+- `story.js`, `story2.js`: 이야기. `story2.js`는 5·6단계 긴 이야기와 내용 이해 문제
+- `convo.js`, `pattern.js`, `textbook.js`, `cert.js`, `level.js`, `fill*.js`, `extra*.js`, `kanji.js`: 단어·회화 단원
+- `eg*.js` 예문, `pic*.js` 그림, `pron*.js` 발음
+
+## 주의
+- 학습 기록은 카드 id(문장·단어 자체)와 단원 제목이 키다. 기존 단어·문장·제목을 바꾸면 그 기록이 끊긴다.
+- 기록은 `localStorage.lingo`에 저장된다. `S.srs` 복습, `S.best` 최고 점수, `S.wrong` 틀린 문제, `S.lt` 레벨 테스트.
+- 데이터 문자열에는 곧은 큰따옴표를 쓰지 않는다(HTML 속성이 깨짐). “ ”를 쓴다.

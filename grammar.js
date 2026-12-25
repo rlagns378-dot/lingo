@@ -1,8 +1,8 @@
-/* 문법 탭: 단계별 문법 단원. 맨 위 설명(tip) + 직접 쓴 예문. 행 형식 ja '문장|읽기||뜻|바꿔 말하기' (한글 발음은 읽기에서 자동 생성), es '문장|한글 발음||뜻|바꿔 말하기' (IPA 자동).
+/* 문법 탭: 단계별 문법 단원. 맨 위 설명(tip) + 직접 쓴 예문. 행 형식 ja '문장|읽기||뜻|바꿔 말하기' (한글 발음은 읽기에서 자동 생성), es '문장|한글 발음||뜻|바꿔 말하기' (IPA 자동), zh '문장|병음|한글 발음|뜻|바꿔 말하기', en '문장|한글 발음|IPA|뜻|바꿔 말하기'.
    idp '문:'로 다른 카드와 기록이 섞이지 않게. 언어마다 같은 형식으로 덧붙임 */
 {
-const D={ja:['입문 문법','JLPT N5 문법','JLPT N4 문법','JLPT N3 문법','JLPT N2 문법','JLPT N1 문법'],es:['입문 문법','DELE A1 문법','DELE A2 문법','DELE B1 문법','DELE B2 문법','DELE C1 문법']};
-const mk=k=>(lv,t,tip,say)=>({t:'문법: '+t,d:D[k][lv-1],sec:'문법',lv,free:1,tip,say,idp:'문:'}),G=mk('ja'),E=mk('es');
+const D={ja:['입문 문법','JLPT N5 문법','JLPT N4 문법','JLPT N3 문법','JLPT N2 문법','JLPT N1 문법'],es:['입문 문법','DELE A1 문법','DELE A2 문법','DELE B1 문법','DELE B2 문법','DELE C1 문법'],zh:['입문 문법','HSK 1~2급 문법','HSK 3급 문법','HSK 4급 문법','HSK 5급 문법','HSK 6급 문법'],en:['입문 문법','영어 기초 문법','일상 회화 문법','TOEIC 600 문법','TOEIC 800 문법','TOEIC 900 문법']};
+const mk=k=>(lv,t,tip,say)=>({t:'문법: '+t,d:D[k][lv-1],sec:'문법',lv,free:1,tip,say,idp:'문:'}),G=mk('ja'),E=mk('es'),C=mk('zh'),N=mk('en');
 window.EXTRA.ja.push(
 G(1,'です・ではありません','명사 + です(입니다). 부정은 ではありません(말할 때는 じゃないです), 과거는 でした, 과거 부정은 ではありませんでした.',[
 '私は学生です|わたしはがくせいです||저는 학생이에요|学生 → 会社員(회사원)',
@@ -389,4 +389,396 @@ E(6,'조건 접속사 + 접속법','늘 접속법을 쓰는 접속사: con tal d
 'En caso de que necesites algo, llámame|엔 까소 데 께 네세시떼스 알고, 야마메||뭔가 필요하면 전화해|',
 'Puedes salir siempre que vuelvas antes de las diez|뿌에데스 살리르 시엠쁘레 께 부엘바스 안떼스 데 라스 디에스||10시 전에만 돌아오면 나가도 돼|',
 'No lo haré a no ser que me lo pidas|노 로 아레 아 노 세르 께 메 로 삐다스||네가 부탁하지 않는 한 안 할 거야|']));
+window.EXTRA.zh.push(
+C(1,'是 (~이다)','A 是 B = A는 B예요. 주어가 바뀌어도 형태는 그대로예요. 부정은 不是, 앞에 4성이 오면 不는 2성(bú)으로 읽어요.',[
+'我是韩国人|wǒ shì Hánguórén|워 스 한궈런|저는 한국 사람이에요|韩国人 → 中国人(Zhōngguórén, 중국 사람)',
+'他不是老师|tā bú shì lǎoshī|타 부 스 라오스|그는 선생님이 아니에요|老师 → 医生(yīshēng, 의사)',
+'她是我姐姐|tā shì wǒ jiějie|타 스 워 지에지에|그녀는 제 언니예요|姐姐 → 妹妹(mèimei, 여동생)',
+'今天是星期五|jīntiān shì xīngqīwǔ|진티엔 스 싱치우|오늘은 금요일이에요|',
+'我们都是学生|wǒmen dōu shì xuésheng|워먼 더우 스 쉐성|우리는 모두 학생이에요|']),
+C(1,'这・那와 的','这(이것)·那(저것, 그것). 的는 "~의"로 소유를 나타내요. 가족이나 가까운 사이는 的를 자주 빼요: 我妈妈(우리 엄마).',[
+'这是我的手机|zhè shì wǒ de shǒujī|저 스 워 더 서우지|이건 제 휴대폰이에요|手机 → 钱包(qiánbāo, 지갑)',
+'那是谁的书？|nà shì shéi de shū|나 스 셰이 더 수|저건 누구 책이에요?|',
+'这是我妈妈|zhè shì wǒ māma|저 스 워 마마|이분은 우리 엄마예요|妈妈 → 爸爸(bàba, 아빠)',
+'那不是你的|nà bú shì nǐ de|나 부 스 니 더|그건 당신 것이 아니에요|',
+'这是老师的椅子|zhè shì lǎoshī de yǐzi|저 스 라오스 더 이쯔|이건 선생님 의자예요|']),
+C(1,'질문: 吗・呢와 의문사','문장 끝에 吗를 붙이면 "~예요?". 呢는 "~는요?". 의문사(什么 무엇, 谁 누구, 哪儿 어디)는 대답이 들어갈 자리에 그대로 두고 吗는 붙이지 않아요.',[
+'你是学生吗？|nǐ shì xuésheng ma|니 스 쉐성 마|학생이에요?|',
+'我很好，你呢？|wǒ hěn hǎo, nǐ ne|워 헌 하오, 니 너|저는 잘 지내요, 당신은요?|',
+'你叫什么名字？|nǐ jiào shénme míngzi|니 쟈오 선머 밍쯔|이름이 뭐예요?|',
+'他是谁？|tā shì shéi|타 스 셰이|그는 누구예요?|他 → 她(tā, 그녀)',
+'你去哪儿？|nǐ qù nǎr|니 취 날|어디 가요?|']),
+C(1,'숫자와 양사','숫자와 명사 사이에는 세는 말(양사)이 꼭 들어가요. 个(가장 흔함), 本(책), 杯(잔), 只(동물). "두 개"는 二이 아니라 两을 써요.',[
+'我要一杯咖啡|wǒ yào yì bēi kāfēi|워 야오 이 베이 카페이|커피 한 잔 주세요|咖啡 → 茶(chá, 차)',
+'我有两个弟弟|wǒ yǒu liǎng ge dìdi|워 여우 량 거 디디|저는 남동생이 두 명 있어요|',
+'这本书很有意思|zhè běn shū hěn yǒu yìsi|저 번 수 헌 여우 이쓰|이 책은 재미있어요|',
+'她家有三只猫|tā jiā yǒu sān zhī māo|타 쟈 여우 싼 즈 마오|그녀 집에는 고양이가 세 마리 있어요|猫 → 狗(gǒu, 개)',
+'你们几个人？|nǐmen jǐ ge rén|니먼 지 거 런|몇 명이에요?|']),
+C(2,'有・没有','有 = 있다, 가지고 있다. 부정은 不가 아니라 没를 써서 没有라고 해요. 장소 + 有 + 물건은 "~에 ~이 있다".',[
+'我有一个问题|wǒ yǒu yí ge wèntí|워 여우 이 거 원티|질문이 하나 있어요|',
+'我没有时间|wǒ méiyǒu shíjiān|워 메이여우 스지엔|시간이 없어요|时间 → 钱(qián, 돈)',
+'你有没有零钱？|nǐ yǒu méiyǒu língqián|니 여우 메이여우 링치엔|잔돈 있어요?|',
+'附近有地铁站吗？|fùjìn yǒu dìtiězhàn ma|푸진 여우 디티에잔 마|근처에 지하철역이 있나요?|地铁站 → 银行(yínháng, 은행)',
+'桌子上有一本词典|zhuōzi shang yǒu yì běn cídiǎn|줘쯔 상 여우 이 번 츠디엔|책상 위에 사전이 한 권 있어요|']),
+C(2,'在 (위치)','사람·물건 + 在 + 장소 = ~은 ~에 있다. 在 + 장소 + 동사는 "~에서 ~하다"로, 장소가 동사 앞에 와요.',[
+'我在家|wǒ zài jiā|워 짜이 쟈|저는 집에 있어요|家 → 公司(gōngsī, 회사)',
+'洗手间在哪儿？|xǐshǒujiān zài nǎr|시서우지엔 짜이 날|화장실이 어디예요?|',
+'手机在包里|shǒujī zài bāo li|서우지 짜이 바오 리|휴대폰은 가방 안에 있어요|',
+'我在银行工作|wǒ zài yínháng gōngzuò|워 짜이 인항 궁쭤|저는 은행에서 일해요|',
+'他不在办公室|tā bú zài bàngōngshì|타 부 짜이 반궁스|그는 사무실에 없어요|']),
+C(2,'형용사 문장과 很','형용사 앞에는 是를 쓰지 않아요. 보통 很을 넣고, 이때 很은 "매우" 뜻이 거의 없어요. 부정은 不 + 형용사.',[
+'今天很冷|jīntiān hěn lěng|진티엔 헌 렁|오늘은 추워요|冷 → 热(rè, 덥다)',
+'这个菜不辣|zhège cài bú là|저거 차이 부 라|이 요리는 안 매워요|辣 → 甜(tián, 달다)',
+'中文难不难？|Zhōngwén nán bu nán|중원 난 부 난|중국어 어려워요?|',
+'这件衣服太贵了|zhè jiàn yīfu tài guì le|저 지엔 이푸 타이 꾸이 러|이 옷은 너무 비싸요|',
+'你的房间真干净|nǐ de fángjiān zhēn gānjìng|니 더 팡지엔 전 간징|방이 정말 깨끗하네요|']),
+C(2,'想・要','想 + 동사 = ~하고 싶다. 要 + 동사 = ~하려고 하다, ~해야 한다(더 강한 의지). "~하고 싶지 않다"는 不想이고, 不要 + 동사는 "~하지 마"예요.',[
+'我想喝水|wǒ xiǎng hē shuǐ|워 샹 허 수이|물 마시고 싶어요|喝水 → 睡觉(shuìjiào, 자다)',
+'你想吃什么？|nǐ xiǎng chī shénme|니 샹 츠 선머|뭐 먹고 싶어요?|',
+'我不想去|wǒ bù xiǎng qù|워 부 샹 취|가고 싶지 않아요|',
+'我明天要早起|wǒ míngtiān yào zǎoqǐ|워 밍티엔 야오 짜오치|내일 일찍 일어나야 해요|',
+'不要担心|bú yào dānxīn|부 야오 단신|걱정하지 마세요|']),
+C(2,'会・能・可以','会 = 배워서 할 줄 안다. 能 = 능력이나 상황이 되어 할 수 있다. 可以 = 해도 된다(허락).',[
+'我会游泳|wǒ huì yóuyǒng|워 후이 여우융|저는 수영할 줄 알아요|游泳 → 开车(kāichē, 운전하다)',
+'我不会说中文|wǒ bú huì shuō Zhōngwén|워 부 후이 숴 중원|중국어를 못 해요|',
+'你明天能来吗？|nǐ míngtiān néng lái ma|니 밍티엔 넝 라이 마|내일 올 수 있어요?|',
+'这里可以拍照吗？|zhèli kěyǐ pāizhào ma|저리 커이 파이자오 마|여기서 사진 찍어도 돼요?|拍照 → 抽烟(chōuyān, 담배 피우다)',
+'我今天不能喝酒|wǒ jīntiān bù néng hē jiǔ|워 진티엔 부 넝 허 지우|오늘은 술을 못 마셔요|']),
+C(2,'了 (완료와 변화)','동사 + 了 = 동작이 끝났다. 문장 끝의 了 = 상황이 바뀌었다(~하게 됐다). "안 했다"는 没 + 동사이고, 이때 了는 쓰지 않아요.',[
+'我吃了两碗饭|wǒ chī le liǎng wǎn fàn|워 츠 러 량 완 판|밥을 두 그릇 먹었어요|',
+'他昨天没来|tā zuótiān méi lái|타 쭤티엔 메이 라이|그는 어제 안 왔어요|',
+'下雨了|xià yǔ le|샤 위 러|비가 와요(오기 시작했어요)|下雨 → 下雪(xià xuě, 눈이 오다)',
+'我买了一双鞋|wǒ mǎi le yì shuāng xié|워 마이 러 이 솽 시에|신발을 한 켤레 샀어요|',
+'我不累了|wǒ bú lèi le|워 부 레이 러|이제 안 피곤해요|']),
+C(2,'어순: 시간・也・都','시간은 동사 앞에 와요: 주어 + 시간 + 장소 + 동사. 也(~도)와 都(모두)도 동사 앞에 놓고, 같이 쓰면 也都 순서예요.',[
+'我每天七点起床|wǒ měitiān qī diǎn qǐchuáng|워 메이티엔 치 디엔 치촹|저는 매일 7시에 일어나요|七点 → 八点(bā diǎn, 8시)',
+'我也喜欢音乐|wǒ yě xǐhuan yīnyuè|워 예 시환 인위에|저도 음악을 좋아해요|',
+'他们都不知道|tāmen dōu bù zhīdào|타먼 더우 부 즈다오|그들은 모두 몰라요|',
+'我晚上在家看电视|wǒ wǎnshang zài jiā kàn diànshì|워 완상 짜이 쟈 칸 디엔스|저는 저녁에 집에서 TV를 봐요|',
+'周末我们一起吃饭吧|zhōumò wǒmen yìqǐ chī fàn ba|저우모 워먼 이치 츠 판 바|주말에 같이 밥 먹어요|']),
+C(3,'过 (경험)','동사 + 过 = ~한 적이 있다. 부정은 没 + 동사 + 过. 횟수는 过 뒤에 말해요.',[
+'我去过上海|wǒ qù guo Shànghǎi|워 취 궈 상하이|상하이에 가 본 적이 있어요|上海 → 北京(Běijīng, 베이징)',
+'我没吃过北京烤鸭|wǒ méi chī guo Běijīng kǎoyā|워 메이 츠 궈 베이징 카오야|베이징 오리구이를 먹어 본 적이 없어요|',
+'你学过日语吗？|nǐ xué guo Rìyǔ ma|니 쉐 궈 르위 마|일본어 배운 적 있어요?|',
+'这部电影我看过三次|zhè bù diànyǐng wǒ kàn guo sān cì|저 부 디엔잉 워 칸 궈 싼 츠|이 영화는 세 번 봤어요|',
+'我们以前见过面|wǒmen yǐqián jiàn guo miàn|워먼 이치엔 지엔 궈 미엔|우리 예전에 만난 적 있어요|']),
+C(3,'진행 在・正在 ... 呢','在/正在 + 동사 (+ 呢) = ~하고 있다. 부정은 没在. 과거에 하고 있던 일에도 그대로 써요.',[
+'我在做饭呢|wǒ zài zuò fàn ne|워 짜이 쭤 판 너|밥하고 있어요|做饭 → 洗澡(xǐzǎo, 샤워하다)',
+'你在干什么？|nǐ zài gàn shénme|니 짜이 간 선머|뭐 하고 있어요?|',
+'他正在开会|tā zhèngzài kāihuì|타 정짜이 카이후이|그는 지금 회의 중이에요|',
+'我没在睡觉|wǒ méi zài shuìjiào|워 메이 짜이 수이쟈오|자고 있지 않아요|',
+'你来的时候我正在打电话|nǐ lái de shíhou wǒ zhèngzài dǎ diànhuà|니 라이 더 스허우 워 정짜이 다 디엔화|당신이 왔을 때 저는 전화하고 있었어요|']),
+C(3,'着 (상태 지속)','동사 + 着 = ~한 채로 있다, ~해져 있다. 동사1 + 着 + 동사2 = ~하면서(~한 채로) ~하다.',[
+'门开着|mén kāi zhe|먼 카이 저|문이 열려 있어요|开着 → 关着(guān zhe, 닫혀 있다)',
+'她穿着一条红裙子|tā chuān zhe yì tiáo hóng qúnzi|타 촨 저 이 탸오 훙 췬쯔|그녀는 빨간 치마를 입고 있어요|',
+'墙上挂着一张地图|qiáng shang guà zhe yì zhāng dìtú|챵 상 과 저 이 장 디투|벽에 지도가 한 장 걸려 있어요|',
+'他喜欢听着音乐学习|tā xǐhuan tīng zhe yīnyuè xuéxí|타 시환 팅 저 인위에 쉐시|그는 음악을 들으면서 공부하는 걸 좋아해요|',
+'外面下着雨呢|wàimiàn xià zhe yǔ ne|와이미엔 샤 저 위 너|밖에 비가 오고 있어요|']),
+C(3,'비교 比・没有・一样','A 比 B + 형용사 = A가 B보다 ~하다. 형용사 앞에 很은 못 쓰고 更(더)이나 뒤에 一点儿(조금)·多了(훨씬)를 써요. 没有 = ~만큼 ~하지 않다.',[
+'今天比昨天冷|jīntiān bǐ zuótiān lěng|진티엔 비 쭤티엔 렁|오늘은 어제보다 추워요|',
+'这个比那个便宜一点儿|zhège bǐ nàge piányi yìdiǎnr|저거 비 나거 피엔이 이디얼|이게 저것보다 조금 싸요|',
+'他比我高多了|tā bǐ wǒ gāo duō le|타 비 워 가오 둬 러|그는 저보다 훨씬 커요|',
+'我没有你忙|wǒ méiyǒu nǐ máng|워 메이여우 니 망|저는 당신만큼 바쁘지 않아요|',
+'我跟他一样大|wǒ gēn tā yíyàng dà|워 건 타 이양 다|저는 그와 동갑이에요|']),
+C(3,'정도보어 得','동사 + 得 + 형용사 = ~하는 정도가 ~하다(잘한다, 빨리 한다). 목적어가 있으면 동사를 한 번 더 쓰거나 목적어를 앞으로 보내요.',[
+'你说得很好|nǐ shuō de hěn hǎo|니 숴 더 헌 하오|말을 아주 잘하네요|',
+'他跑得很快|tā pǎo de hěn kuài|타 파오 더 헌 콰이|그는 빨리 달려요|快 → 慢(màn, 느리다)',
+'我昨天睡得很晚|wǒ zuótiān shuì de hěn wǎn|워 쭤티엔 수이 더 헌 완|어제 늦게 잤어요|',
+'她唱歌唱得不错|tā chàng gē chàng de búcuò|타 창 거 창 더 부춰|그녀는 노래를 꽤 잘해요|',
+'你中文说得怎么样？|nǐ Zhōngwén shuō de zěnmeyàng|니 중원 숴 더 쩐머양|중국어는 얼마나 해요?|']),
+C(3,'결과보어','동사 뒤에 결과를 붙여요: 完(다 ~하다), 到(~해 내다), 懂(이해하다), 好(잘 끝내다), 错(잘못 ~하다). 부정은 没.',[
+'我听懂了|wǒ tīngdǒng le|워 팅둥 러|알아들었어요|',
+'作业做完了吗？|zuòyè zuòwán le ma|쭤예 쭤완 러 마|숙제 다 했어요?|',
+'我没看到你的短信|wǒ méi kàndào nǐ de duǎnxìn|워 메이 칸다오 니 더 두안신|당신 문자를 못 봤어요|',
+'对不起，我打错了|duìbuqǐ, wǒ dǎcuò le|뚜이부치, 워 다춰 러|죄송해요, 잘못 걸었어요|',
+'饭已经做好了|fàn yǐjīng zuòhǎo le|판 이징 쭤하오 러|밥이 벌써 다 됐어요|']),
+C(3,'방향보어 来・去','동사 뒤에 来(말하는 사람 쪽으로)·去(멀어지는 쪽으로)를 붙여요. 上·下·进·出·回·过와 묶어 进来(들어오다), 回去(돌아가다)처럼 써요.',[
+'请进来|qǐng jìnlai|칭 진라이|들어오세요|进来 → 坐下(zuòxia, 앉다)',
+'他已经回去了|tā yǐjīng huíqu le|타 이징 후이취 러|그는 벌써 돌아갔어요|',
+'我们上去看看吧|wǒmen shàngqu kànkan ba|워먼 상취 칸칸 바|우리 올라가서 좀 봐요|',
+'他从房间里走出来了|tā cóng fángjiān li zǒu chūlai le|타 충 팡지엔 리 쩌우 추라이 러|그가 방에서 걸어 나왔어요|',
+'下班后我就回家去|xiàbān hòu wǒ jiù huí jiā qù|샤반 허우 워 지우 후이 쟈 취|퇴근하면 바로 집에 돌아갈 거예요|']),
+C(3,'是...的 (강조)','이미 일어난 일의 시간·장소·방법·사람을 강조할 때 是 + 강조할 말 + 동사 + 的. 是는 빼도 되지만 부정(不是)에서는 못 빼요.',[
+'你是什么时候来的？|nǐ shì shénme shíhou lái de|니 스 선머 스허우 라이 더|언제 온 거예요?|',
+'我是坐地铁来的|wǒ shì zuò dìtiě lái de|워 스 쭤 디티에 라이 더|지하철 타고 온 거예요|地铁 → 公交车(gōngjiāochē, 버스)',
+'我们是在大学认识的|wǒmen shì zài dàxué rènshi de|워먼 스 짜이 다쉐 런스 더|우리는 대학에서 알게 됐어요|',
+'这不是我买的|zhè bú shì wǒ mǎi de|저 부 스 워 마이 더|이건 제가 산 게 아니에요|',
+'他是一个人去的|tā shì yí ge rén qù de|타 스 이 거 런 취 더|그는 혼자 간 거예요|']),
+C(4,'把 구문','주어 + 把 + 목적어 + 동사 + 결과. 특정한 것을 어떻게 처리했는지 말해요. 동사만 혼자 올 수 없고 뒤에 결과·위치·了 등이 붙어요. 不·没는 把 앞에 와요.',[
+'请把门关上|qǐng bǎ mén guānshang|칭 바 먼 관상|문 좀 닫아 주세요|门 → 窗户(chuānghu, 창문)',
+'我把钥匙忘在家里了|wǒ bǎ yàoshi wàng zài jiāli le|워 바 야오스 왕 짜이 쟈리 러|열쇠를 집에 두고 왔어요|',
+'他把蛋糕吃完了|tā bǎ dàngāo chīwán le|타 바 단가오 츠완 러|그가 케이크를 다 먹어 버렸어요|',
+'你把护照放在哪儿了？|nǐ bǎ hùzhào fàng zài nǎr le|니 바 후자오 팡 짜이 날 러|여권을 어디에 뒀어요?|',
+'我还没把作业写完|wǒ hái méi bǎ zuòyè xiěwán|워 하이 메이 바 쭤예 시에완|아직 숙제를 다 못 썼어요|']),
+C(4,'被 (피동)','주어 + 被 (+ 행위자) + 동사 + 결과 = ~에게 ~당하다. 행위자는 빼도 돼요. 말할 때는 被 대신 叫·让도 쓰는데 이때는 행위자를 꼭 말해요.',[
+'我的钱包被偷了|wǒ de qiánbāo bèi tōu le|워 더 치엔바오 베이 터우 러|지갑을 도둑맞았어요|钱包 → 自行车(zìxíngchē, 자전거)',
+'他被老板批评了|tā bèi lǎobǎn pīpíng le|타 베이 라오반 피핑 러|그는 사장님께 혼났어요|',
+'杯子被孩子打碎了|bēizi bèi háizi dǎsuì le|베이쯔 베이 하이쯔 다쑤이 러|아이가 컵을 깨뜨렸어요|',
+'衣服被雨淋湿了|yīfu bèi yǔ línshī le|이푸 베이 위 린스 러|옷이 비에 젖었어요|',
+'这件事没被人发现|zhè jiàn shì méi bèi rén fāxiàn|저 지엔 스 메이 베이 런 파시엔|이 일은 들키지 않았어요|']),
+C(4,'가능보어 得・不','동사 + 得/不 + 결과·방향 = ~할 수 있다/없다. 听得懂(알아들을 수 있다), 听不懂(못 알아듣는다). 부정형을 훨씬 자주 써요.',[
+'我听不懂他说的话|wǒ tīng bu dǒng tā shuō de huà|워 팅 부 둥 타 숴 더 화|그가 하는 말을 못 알아듣겠어요|',
+'你看得见吗？|nǐ kàn de jiàn ma|니 칸 더 지엔 마|보여요?|',
+'这么多菜我吃不完|zhème duō cài wǒ chī bu wán|저머 둬 차이 워 츠 부 완|이렇게 많은 요리는 다 못 먹어요|',
+'门打不开|mén dǎ bu kāi|먼 다 부 카이|문이 안 열려요|',
+'我想不起来他的名字|wǒ xiǎng bu qǐlái tā de míngzi|워 샹 부 치라이 타 더 밍쯔|그의 이름이 생각나지 않아요|']),
+C(4,'이유와 반전','因为 ... 所以 ... = ~때문에 ~하다. 虽然 ... 但是 ... = 비록 ~지만 ~하다. 如果 ... 就 ... = 만약 ~면 ~하다. 就는 주어 뒤에 와요.',[
+'因为堵车，所以我迟到了|yīnwèi dǔchē, suǒyǐ wǒ chídào le|인웨이 두처, 쒀이 워 츠다오 러|차가 막혀서 늦었어요|堵车 → 起晚了(qǐwǎn le, 늦게 일어났다)',
+'虽然很累，但是很开心|suīrán hěn lèi, dànshì hěn kāixīn|쑤이란 헌 레이, 단스 헌 카이신|피곤하지만 즐거워요|',
+'如果明天下雨，我就不去|rúguǒ míngtiān xià yǔ, wǒ jiù bú qù|루궈 밍티엔 샤 위, 워 지우 부 취|내일 비가 오면 안 갈래요|',
+'虽然他很年轻，但是经验很丰富|suīrán tā hěn niánqīng, dànshì jīngyàn hěn fēngfù|쑤이란 타 헌 니엔칭, 단스 징옌 헌 펑푸|그는 젊지만 경험이 많아요|',
+'如果有问题，就给我打电话|rúguǒ yǒu wèntí, jiù gěi wǒ dǎ diànhuà|루궈 여우 원티, 지우 게이 워 다 디엔화|문제가 있으면 저한테 전화하세요|']),
+C(4,'越来越・越...越','越来越 + 형용사 = 점점 더 ~하다. 越 A 越 B = A할수록 B하다. 앞에 很·非常을 함께 쓰지 않아요.',[
+'天气越来越热了|tiānqì yuèláiyuè rè le|티엔치 위에라이위에 러 러|날씨가 점점 더워져요|热 → 冷(lěng, 춥다)',
+'你的中文越来越好了|nǐ de Zhōngwén yuèláiyuè hǎo le|니 더 중원 위에라이위에 하오 러|중국어가 점점 좋아지네요|',
+'雨越下越大|yǔ yuè xià yuè dà|위 위에 샤 위에 다|비가 갈수록 세져요|',
+'我越想越生气|wǒ yuè xiǎng yuè shēngqì|워 위에 샹 위에 성치|생각할수록 화가 나요|',
+'越早越好|yuè zǎo yuè hǎo|위에 짜오 위에 하오|빠를수록 좋아요|']),
+C(4,'除了・连...都','除了 A (以外), 都 = A 빼고 모두. 除了 A (以外), 还/也 = A 말고도 또. 连 A 都/也 = A조차도.',[
+'除了他，大家都来了|chúle tā, dàjiā dōu lái le|추러 타, 다쟈 더우 라이 러|그만 빼고 모두 왔어요|',
+'除了英语，我还会说日语|chúle Yīngyǔ, wǒ hái huì shuō Rìyǔ|추러 잉위, 워 하이 후이 숴 르위|영어 말고 일본어도 할 줄 알아요|',
+'我忙得连饭都没吃|wǒ máng de lián fàn dōu méi chī|워 망 더 리엔 판 더우 메이 츠|바빠서 밥도 못 먹었어요|',
+'这个连小孩子都知道|zhège lián xiǎoháizi dōu zhīdào|저거 리엔 샤오하이쯔 더우 즈다오|이건 어린아이도 알아요|',
+'他连一句话也没说|tā lián yí jù huà yě méi shuō|타 리엔 이 쥐 화 예 메이 숴|그는 한마디도 하지 않았어요|']),
+C(5,'让・使 (사역)','让 + 사람 + 동사 = ~에게 ~하게 하다, ~하도록 두다. 使는 글말에서 "~한 상태가 되게 하다". 부정은 不让·没让.',[
+'让我想一想|ràng wǒ xiǎng yi xiǎng|랑 워 샹 이 샹|생각 좀 해 볼게요|',
+'妈妈不让我玩儿手机|māma bú ràng wǒ wánr shǒujī|마마 부 랑 워 왈 서우지|엄마가 휴대폰을 못 하게 해요|',
+'对不起，让你久等了|duìbuqǐ, ràng nǐ jiǔ děng le|뚜이부치, 랑 니 지우 덩 러|죄송해요, 오래 기다리셨죠|',
+'这个消息使大家很吃惊|zhège xiāoxi shǐ dàjiā hěn chījīng|저거 샤오시 스 다쟈 헌 츠징|이 소식은 모두를 놀라게 했어요|',
+'运动能使人保持健康|yùndòng néng shǐ rén bǎochí jiànkāng|윈둥 넝 스 런 바오츠 지엔캉|운동은 사람을 건강하게 해 줘요|']),
+C(5,'不仅...而且・既然...就','不仅 A, 而且 B = A뿐만 아니라 B도. 既然 A, 就 B = 기왕 A했으니 B하다. 因为와 달리 既然은 이미 아는 사실을 받아 판단이나 권유를 말해요.',[
+'她不仅聪明，而且很努力|tā bùjǐn cōngming, érqiě hěn nǔlì|타 부진 충밍, 얼치에 헌 누리|그녀는 똑똑할 뿐 아니라 노력도 해요|',
+'这里不仅安静，而且交通方便|zhèli bùjǐn ānjìng, érqiě jiāotōng fāngbiàn|저리 부진 안징, 얼치에 쟈오퉁 팡비엔|여기는 조용할 뿐 아니라 교통도 편리해요|',
+'既然来了，就多住几天吧|jìrán lái le, jiù duō zhù jǐ tiān ba|지란 라이 러, 지우 둬 주 지 티엔 바|기왕 왔으니 며칠 더 묵어요|',
+'既然你不同意，那就算了|jìrán nǐ bù tóngyì, nà jiù suàn le|지란 니 부 퉁이, 나 지우 쏸 러|동의하지 않는다니 그럼 됐어요|',
+'既然决定了，就别后悔|jìrán juédìng le, jiù bié hòuhuǐ|지란 쥐에딩 러, 지우 볘 허우후이|결정했으면 후회하지 마세요|']),
+C(5,'即使・不管・只要','即使 A, 也 B = 설령 A하더라도 B. 不管 A, 都 B = A와 상관없이 모두 B(뒤에 의문사나 선택형). 只要 A, 就 B = A하기만 하면 B. 只有 A, 才 B = A해야만 B.',[
+'即使下雨，我也要去|jíshǐ xià yǔ, wǒ yě yào qù|지스 샤 위, 워 예 야오 취|비가 오더라도 갈 거예요|',
+'不管多忙，他都会运动|bùguǎn duō máng, tā dōu huì yùndòng|부관 둬 망, 타 더우 후이 윈둥|아무리 바빠도 그는 운동해요|',
+'只要努力，就会有进步|zhǐyào nǔlì, jiù huì yǒu jìnbù|즈야오 누리, 지우 후이 여우 진부|노력하기만 하면 발전이 있을 거예요|',
+'只有多练习，才能说得流利|zhǐyǒu duō liànxí, cái néng shuō de liúlì|즈여우 둬 리엔시, 차이 넝 숴 더 리우리|많이 연습해야만 유창하게 말할 수 있어요|',
+'不管你去不去，我都支持你|bùguǎn nǐ qù bu qù, wǒ dōu zhīchí nǐ|부관 니 취 부 취, 워 더우 즈츠 니|당신이 가든 안 가든 저는 응원해요|']),
+C(5,'对于・关于・至于','对于 = ~에 대해(태도·대상). 关于 = ~에 관한(내용·범위). 至于 = ~로 말하자면(화제를 바꿀 때). 根据 = ~에 따르면.',[
+'对于这个问题，我没有意见|duìyú zhège wèntí, wǒ méiyǒu yìjiàn|뚜이위 저거 원티, 워 메이여우 이지엔|이 문제에 대해서는 이견이 없어요|',
+'我看了一本关于历史的书|wǒ kàn le yì běn guānyú lìshǐ de shū|워 칸 러 이 번 관위 리스 더 수|역사에 관한 책을 한 권 읽었어요|历史 → 经济(jīngjì, 경제)',
+'至于价格，我们可以再商量|zhìyú jiàgé, wǒmen kěyǐ zài shāngliang|즈위 쟈거, 워먼 커이 짜이 상량|가격은 다시 상의할 수 있어요|',
+'根据调查，人数增加了|gēnjù diàochá, rénshù zēngjiā le|건쥐 댜오차, 런수 쩡쟈 러|조사에 따르면 인원이 늘었어요|',
+'这对于我来说很重要|zhè duìyú wǒ lái shuō hěn zhòngyào|저 뚜이위 워 라이 숴 헌 중야오|이건 저에게 중요해요|']),
+C(6,'与其・宁可 (선택)','与其 A, 不如 B = A하느니 B하는 게 낫다. 宁可 A, 也不 B = 차라리 A할지언정 B하지 않겠다.',[
+'与其抱怨，不如行动|yǔqí bàoyuàn, bùrú xíngdòng|위치 바오위엔, 부루 싱둥|불평하느니 행동하는 게 나아요|',
+'与其在家等，不如出去找|yǔqí zài jiā děng, bùrú chūqu zhǎo|위치 짜이 쟈 덩, 부루 추취 자오|집에서 기다리느니 나가서 찾는 게 나아요|',
+'我宁可走路，也不坐他的车|wǒ nìngkě zǒulù, yě bú zuò tā de chē|워 닝커 쩌우루, 예 부 쭤 타 더 처|걸어갈지언정 그의 차는 안 탈래요|',
+'他宁可吃亏，也不说谎|tā nìngkě chīkuī, yě bù shuōhuǎng|타 닝커 츠쿠이, 예 부 숴황|그는 손해를 볼지언정 거짓말은 하지 않아요|',
+'与其说是批评，不如说是建议|yǔqí shuō shì pīpíng, bùrú shuō shì jiànyì|위치 숴 스 피핑, 부루 숴 스 지엔이|비판이라기보다는 제안에 가까워요|']),
+C(6,'반어문과 이중부정','难道 ... 吗? = 설마 ~란 말인가? 何必 = 굳이 ~할 필요가 있나? 不得不 = 어쩔 수 없이 ~하다. 不可不은 "~하지 않으면 안 된다".',[
+'难道你忘了吗？|nándào nǐ wàng le ma|난다오 니 왕 러 마|설마 잊은 거예요?|',
+'何必这么着急呢？|hébì zhème zháojí ne|허비 저머 자오지 너|굳이 이렇게 서두를 필요 있어요?|',
+'我不得不承认，他说得对|wǒ bùdébù chéngrèn, tā shuō de duì|워 부더부 청런, 타 숴 더 뚜이|그의 말이 맞다고 인정할 수밖에 없어요|',
+'没有人不知道这件事|méiyǒu rén bù zhīdào zhè jiàn shì|메이여우 런 부 즈다오 저 지엔 스|이 일을 모르는 사람은 없어요|',
+'这个风险不可不防|zhège fēngxiǎn bù kě bù fáng|저거 펑시엔 부 커 부 팡|이 위험은 대비하지 않으면 안 돼요|']),
+C(6,'글말 문형 以...为・所・则','以 A 为 B = A를 B로 삼다. 所 + 동사 = ~하는 바. 则 = ~는 반면, ~하면 곧. 从而 = 그리하여. 발표나 논설문에 자주 나와요.',[
+'我们应该以质量为中心|wǒmen yīnggāi yǐ zhìliàng wéi zhōngxīn|워먼 잉가이 이 즈량 웨이 중신|우리는 품질을 중심으로 삼아야 합니다|质量 → 客户(kèhù, 고객)',
+'据我所知，他已经辞职了|jù wǒ suǒ zhī, tā yǐjīng cízhí le|쥐 워 쒀 즈, 타 이징 츠즈 러|제가 아는 바로는 그는 이미 사직했습니다|',
+'北方人爱吃面，南方人则爱吃米饭|běifāngrén ài chī miàn, nánfāngrén zé ài chī mǐfàn|베이팡런 아이 츠 미엔, 난팡런 저 아이 츠 미판|북방 사람은 면을 즐기는 반면 남방 사람은 쌀밥을 즐깁니다|',
+"公司改进了技术，从而降低了成本|gōngsī gǎijìn le jìshù, cóng'ér jiàngdī le chéngběn|궁쓰 가이진 러 지수, 충얼 쟝디 러 청번|회사는 기술을 개선해 원가를 낮췄습니다|",
+'这正是大家所关心的问题|zhè zhèng shì dàjiā suǒ guānxīn de wèntí|저 정 스 다쟈 쒀 관신 더 원티|이것이 바로 모두가 관심을 갖는 문제입니다|']));
+window.EXTRA.en.push(
+N(1,'be동사 (am・are・is)','be동사 = ~이다, ~하다(상태). I am, you·we·they are, he·she·it is. 부정은 뒤에 not, 질문은 be동사를 맨 앞으로 보내요.',[
+"I'm a student|아임 어 스튜던트|aɪm ə ˈstuːdnt|저는 학생이에요|student → nurse(간호사)",
+"She isn't tired|쉬 이즌트 타이어드|ʃi ˈɪznt ˈtaɪərd|그녀는 피곤하지 않아요|tired → hungry(배고픈)",
+'Are you Korean?|아 유 코리언|ɑːr ju kəˈriːən|한국 사람이에요?|',
+"They're my friends|데어 마이 프렌즈|ðer maɪ ˈfrendz|그들은 제 친구예요|",
+"It's cold today|잇츠 콜드 투데이|ɪts koʊld təˈdeɪ|오늘은 추워요|cold → hot(더운)"]),
+N(1,'a・an・the와 복수','셀 수 있는 명사 하나 앞에는 a, 모음 소리 앞에는 an. 둘 이상이면 -s. 서로 아는 "그것"에는 the를 써요.',[
+'I have a dog|아이 해브 어 독|aɪ hæv ə ˈdɔːɡ|개를 한 마리 키워요|dog → cat(고양이)',
+'She eats an apple every day|쉬 잇츠 언 애플 에브리 데이|ʃi ˈiːts ən ˈæpəl ˈevri ˈdeɪ|그녀는 매일 사과를 하나 먹어요|',
+'I need two tickets|아이 니드 투 티키츠|aɪ ˈniːd ˈtuː ˈtɪkɪts|표 두 장이 필요해요|',
+'The door is open|더 도어 이즈 오픈|ðə ˈdɔːr ɪz ˈoʊpən|문이 열려 있어요|open → closed(닫힌)',
+'These shoes are new|디즈 슈즈 아 뉴|ðiːz ˈʃuːz ɑːr ˈnuː|이 신발은 새것이에요|']),
+N(1,'인칭대명사와 소유격',"주어 I·he·she·they, 목적어 me·him·her·them, 소유 my·his·her·their. \"~의 것\"은 mine·yours·his·hers. 이름에는 's를 붙여요.",[
+'This is my phone|디스 이즈 마이 폰|ðɪs ɪz maɪ ˈfoʊn|이건 제 휴대폰이에요|phone → bag(가방)',
+'I know him|아이 노우 힘|aɪ ˈnoʊ hɪm|저 그 사람 알아요|him → her(그녀)',
+'Is this yours?|이즈 디스 유어즈|ɪz ðɪs ˈjʊrz|이거 당신 거예요?|',
+'Her name is Anna|허 네임 이즈 애나|hər ˈneɪm ɪz ˈænə|그녀의 이름은 애나예요|',
+"That's Tom's car|댓츠 탐즈 카|ðæts ˈtɑːmz kɑːr|저건 톰의 차예요|"]),
+N(1,'There is・There are',"there is + 하나, there are + 여럿 = ~이 있어요. 부정은 isn't·aren't, 질문은 Is there ...? / Are there ...?",[
+"There's a cafe near here|데어즈 어 카페 니어 히어|ðerz ə kæˈfeɪ nɪr ˈhɪr|이 근처에 카페가 있어요|cafe → bank(은행)",
+'There are three people in the room|데어 아 쓰리 피플 인 더 룸|ðer ɑːr ˈθriː ˈpiːpl ɪn ðə ˈruːm|방에 세 사람이 있어요|',
+'Is there a restroom here?|이즈 데어 어 레스트룸 히어|ɪz ðer ə ˈrestruːm ˈhɪr|여기 화장실 있어요?|',
+"There isn't any milk|데어 이즌트 에니 밀크|ðer ˈɪznt ˈeni mɪlk|우유가 없어요|",
+'Are there any questions?|아 데어 에니 퀘스천스|ɑːr ðer ˈeni ˈkwestʃənz|질문 있나요?|']),
+N(2,'일반동사 현재형','습관이나 늘 그런 일은 현재형. 주어가 he·she·it이면 동사에 -s를 붙여요: works, goes, has. always·usually·often은 일반동사 앞에 와요.',[
+'I work from home|아이 워크 프롬 홈|aɪ ˈwɜːrk frəm ˈhoʊm|저는 재택근무를 해요|',
+'He goes to the gym every morning|히 고즈 투 더 짐 에브리 모닝|hi ˈɡoʊz tə ðə dʒɪm ˈevri ˈmɔːrnɪŋ|그는 매일 아침 헬스장에 가요|',
+'She has two brothers|쉬 해즈 투 브라더스|ʃi hæz ˈtuː ˈbrʌðərz|그녀는 남자 형제가 두 명 있어요|',
+'We usually eat at seven|위 유주얼리 잇 앳 세븐|wi ˈjuːʒuəli ˈiːt ət ˈsevən|우리는 보통 7시에 먹어요|',
+'The store opens at ten|더 스토어 오픈즈 앳 텐|ðə ˈstɔːr ˈoʊpənz ət ˈten|그 가게는 10시에 열어요|opens → closes(닫다)']),
+N(2,"don't・doesn't와 질문","부정은 don't·doesn't + 동사원형, 질문은 Do·Does + 주어 + 동사원형. does를 쓰면 동사의 -s는 사라져요.",[
+"I don't eat meat|아이 돈 잇 밋|aɪ ˈdoʊnt ˈiːt miːt|저는 고기를 안 먹어요|",
+"He doesn't like coffee|히 더즌트 라이크 커피|hi ˈdʌznt ˈlaɪk ˈkɔːfi|그는 커피를 안 좋아해요|coffee → tea(차)",
+'Do you have time?|두 유 해브 타임|də ju hæv ˈtaɪm|시간 있어요?|',
+'Does this bus go downtown?|더즈 디스 버스 고 다운타운|dəz ðɪs ˈbʌs ˈɡoʊ ˌdaʊnˈtaʊn|이 버스 시내로 가나요?|',
+'Do they live here?|두 데이 리브 히어|də ðeɪ ˈlɪv ˈhɪr|그들은 여기 살아요?|']),
+N(2,'의문사 질문','의문사 + do/does/did + 주어 + 동사원형. be동사는 의문사 + be + 주어. who나 what이 주어면 do 없이 바로 동사가 와요.',[
+'What do you want?|왓 두 유 원트|wʌt də ju ˈwɑːnt|뭘 원해요?|',
+'Where does she work?|웨어 더즈 쉬 워크|ˈwer dəz ʃi ˈwɜːrk|그녀는 어디서 일해요?|',
+'Why are you laughing?|와이 아 유 래핑|ˈwaɪ ɑːr ju ˈlæfɪŋ|왜 웃어요?|laughing → crying(우는)',
+'Who called me?|후 콜드 미|ˈhuː kɔːld mi|누가 저한테 전화했어요?|',
+'How often do you exercise?|하우 오픈 두 유 엑서사이즈|haʊ ˈɔːfn də ju ˈeksərsaɪz|얼마나 자주 운동해요?|']),
+N(2,'can・could',"can + 동사원형 = ~할 수 있다, ~해도 된다. 부정 can't. could는 can의 과거이자 더 공손한 부탁이에요.",[
+'I can swim|아이 캔 스윔|aɪ kən ˈswɪm|저는 수영할 수 있어요|swim → drive(운전하다)',
+"I can't hear you|아이 캔트 히어 유|aɪ ˈkænt hɪr ju|잘 안 들려요|",
+'Can I sit here?|캔 아이 싯 히어|kən aɪ ˈsɪt ˈhɪr|여기 앉아도 돼요?|',
+'Could you help me?|쿠드 유 헬프 미|kʊd ju ˈhelp mi|도와주시겠어요?|',
+'She could read when she was four|쉬 쿠드 리드 웬 쉬 워즈 포어|ʃi kʊd ˈriːd wen ʃi wəz fɔːr|그녀는 네 살 때 글을 읽을 수 있었어요|']),
+N(2,'과거형','끝난 일은 과거형. 규칙은 -ed, 불규칙은 외워요: go → went, see → saw, buy → bought. be는 was·were. 부정과 질문은 did + 동사원형.',[
+'I watched a movie last night|아이 워치트 어 무비 라스트 나잇|aɪ ˈwɑːtʃt ə ˈmuːvi ˈlæst ˈnaɪt|어젯밤에 영화를 봤어요|',
+'We went to the beach|위 웬트 투 더 비치|wi ˈwent tə ðə ˈbiːtʃ|우리는 바닷가에 갔어요|beach → park(공원)',
+"I didn't sleep well|아이 디든트 슬립 웰|aɪ ˈdɪdnt ˈsliːp ˈwel|잘 못 잤어요|",
+'Did you see that?|디드 유 씨 댓|dɪd ju ˈsiː ðæt|그거 봤어요?|',
+'It was a great day|잇 워즈 어 그레잇 데이|ɪt wəz ə ˈɡreɪt ˈdeɪ|정말 좋은 날이었어요|']),
+N(2,'현재진행형','am·are·is + 동사-ing = 지금 ~하고 있다. 정해 둔 가까운 약속에도 써요. know·like·want 같은 상태 동사는 진행형으로 잘 쓰지 않아요.',[
+"I'm cooking dinner|아임 쿠킹 디너|aɪm ˈkʊkɪŋ ˈdɪnər|저녁을 만들고 있어요|",
+'What are you doing?|왓 아 유 두잉|wʌt ɑːr ju ˈduːɪŋ|뭐 하고 있어요?|',
+"She isn't answering the phone|쉬 이즌트 앤서링 더 폰|ʃi ˈɪznt ˈænsərɪŋ ðə ˈfoʊn|그녀가 전화를 안 받아요|",
+"It's raining outside|잇츠 레이닝 아웃사이드|ɪts ˈreɪnɪŋ ˌaʊtˈsaɪd|밖에 비가 와요|raining → snowing(눈이 오는)",
+"I'm meeting a friend tonight|아임 미팅 어 프렌드 투나잇|aɪm ˈmiːtɪŋ ə ˈfrend təˈnaɪt|오늘 밤에 친구를 만나요|"]),
+N(2,'미래: be going to・will',"이미 정한 계획은 be going to, 그 자리에서 정한 일·약속·예측은 will. 부정은 not going to·won't.",[
+"I'm going to buy a new laptop|아임 고잉 투 바이 어 뉴 랩탑|aɪm ˈɡoʊɪŋ tə baɪ ə ˈnuː ˈlæptɑːp|새 노트북을 살 거예요|",
+"I'll call you later|아일 콜 유 레이터|aɪl ˈkɔːl ju ˈleɪtər|나중에 전화할게요|call → text(문자하다)",
+'Are you going to travel this summer?|아 유 고잉 투 트래블 디스 서머|ɑːr ju ˈɡoʊɪŋ tə ˈtrævl ðɪs ˈsʌmər|이번 여름에 여행 갈 거예요?|',
+"It won't take long|잇 워운트 테이크 롱|ɪt woʊnt ˈteɪk ˈlɔːŋ|오래 안 걸릴 거예요|",
+"I'll have the soup, please|아일 해브 더 수프, 플리즈|aɪl hæv ðə suːp, pliːz|수프로 할게요|soup → salad(샐러드)"]),
+N(3,'비교급과 최상급','짧은 말은 -er·-est, 긴 말은 more·the most. 불규칙: good-better-best, bad-worse-worst. as ... as = ~만큼 ~한.',[
+'This one is cheaper|디스 원 이즈 치퍼|ðɪs wʌn ɪz ˈtʃiːpər|이게 더 싸요|cheaper → bigger(더 큰)',
+'My sister is taller than me|마이 시스터 이즈 톨러 댄 미|maɪ ˈsɪstər ɪz ˈtɔːlər ðən mi|언니가 저보다 키가 커요|',
+"It's the best pizza in town|잇츠 더 베스트 핏자 인 타운|ɪts ðə ˈbest ˈpiːtsə ɪn ˈtaʊn|동네에서 제일 맛있는 피자예요|",
+'English is more difficult than I expected|잉글리쉬 이즈 모어 디피컬트 댄 아이 익스펙티드|ˈɪŋɡlɪʃ ɪz ˈmɔːr ˈdɪfɪkəlt ðən aɪ ɪkˈspektɪd|영어는 예상보다 어려워요|',
+"He's as busy as you are|히즈 애즈 비지 애즈 유 아|hiːz əz ˈbɪzi əz ju ɑːr|그는 당신만큼 바빠요|"]),
+N(3,'현재완료','have/has + 과거분사 = 과거의 일이 지금과 이어질 때(경험·완료·계속). for + 기간, since + 시작점. yesterday 같은 끝난 때와는 못 써요.',[
+"I've been to Japan twice|아이브 빈 투 재팬 트와이스|aɪv bɪn tə dʒəˈpæn ˈtwaɪs|일본에 두 번 가 봤어요|Japan → Spain(스페인)",
+'Have you ever tried kimchi?|해브 유 에버 트라이드 김치|hæv ju ˈevər ˈtraɪd ˈkɪmtʃi|김치 먹어 본 적 있어요?|',
+"I've already finished|아이브 올레디 피니쉬트|aɪv ɔːlˈredi ˈfɪnɪʃt|벌써 끝냈어요|",
+'She has lived here for ten years|쉬 해즈 리브드 히어 포 텐 이어즈|ʃi hæz ˈlɪvd ˈhɪr fər ˈten ˈjɪrz|그녀는 여기 산 지 10년 됐어요|',
+"I haven't seen him since Monday|아이 해븐트 씬 힘 신스 먼데이|aɪ ˈhævnt ˈsiːn hɪm sɪns ˈmʌndeɪ|월요일부터 그를 못 봤어요|"]),
+N(3,'must・have to・should',"have to·must = ~해야 한다. should = ~하는 게 좋다. mustn't = ~하면 안 된다, don't have to = ~하지 않아도 된다. 이 둘은 뜻이 전혀 달라요.",[
+'I have to go now|아이 해브 투 고 나우|aɪ hæv tə ˈɡoʊ ˈnaʊ|이제 가야 해요|',
+'You should see a doctor|유 슈드 씨 어 닥터|ju ʃʊd ˈsiː ə ˈdɑːktər|병원에 가 보는 게 좋겠어요|',
+"You don't have to pay|유 돈 해브 투 페이|ju ˈdoʊnt hæv tə ˈpeɪ|돈 안 내도 돼요|",
+"You mustn't park here|유 머슨트 파크 히어|ju ˈmʌsnt pɑːrk ˈhɪr|여기 주차하면 안 돼요|",
+'We must wear a seat belt|위 머스트 웨어 어 싯 벨트|wi ˈmʌst ˈwer ə ˌsiːt ˈbelt|안전벨트를 매야 해요|']),
+N(3,'to부정사와 동명사','want·need·decide·hope 뒤에는 to + 동사원형, enjoy·finish·mind·avoid 뒤에는 동사-ing. 전치사 뒤도 -ing. 목적(~하려고)은 to로 말해요.',[
+'I want to learn Spanish|아이 원트 투 런 스패니시|aɪ ˈwɑːnt tə ˈlɜːrn ˈspænɪʃ|스페인어를 배우고 싶어요|Spanish → Chinese(중국어)',
+'I enjoy cooking|아이 인조이 쿠킹|aɪ ɪnˈdʒɔɪ ˈkʊkɪŋ|요리하는 걸 즐겨요|',
+'We decided to stay home|위 디사이디드 투 스테이 홈|wi dɪˈsaɪdɪd tə steɪ ˈhoʊm|우리는 집에 있기로 했어요|',
+'Thank you for helping me|생크 유 포 헬핑 미|θæŋk ju fər ˈhelpɪŋ mi|도와주셔서 감사해요|',
+'I came here to see you|아이 케임 히어 투 씨 유|aɪ keɪm ˈhɪr tə ˈsiː ju|당신을 보러 왔어요|']),
+N(3,'if와 when','if = ~하면(일어날지 모름), when = ~할 때(일어날 일). 미래 일이라도 if·when 절 안에는 will 대신 현재형을 써요.',[
+"If it rains, we'll stay inside|이프 잇 레인즈, 위일 스테이 인사이드|ɪf ɪt reɪnz, wiːl steɪ ˌɪnˈsaɪd|비가 오면 실내에 있을 거예요|",
+'Call me when you get home|콜 미 웬 유 겟 홈|ˈkɔːl mi wen ju ɡet ˈhoʊm|집에 도착하면 전화해요|',
+"If you're hungry, eat something|이프 유어 헝그리, 잇 썸씽|ɪf jʊr ˈhʌŋɡri, ˈiːt ˈsʌmθɪŋ|배고프면 뭐 좀 먹어요|",
+"I'll be angry if you're late|아일 비 앵그리 이프 유어 레잇|aɪl bi ˈæŋɡri ɪf jʊr ˈleɪt|늦으면 화낼 거예요|",
+'When I was young, I lived in Busan|웬 아이 워즈 영, 아이 리브드 인 부산|wen aɪ wəz ˈjʌŋ, aɪ ˈlɪvd ɪn ˈbuːsɑːn|어렸을 때 부산에 살았어요|']),
+N(3,'과거진행과 used to','was·were + -ing = ~하고 있었다. 하고 있던 일은 과거진행, 끼어든 일은 과거형. used to + 동사원형 = 예전엔 ~했다(지금은 아님).',[
+'I was sleeping when you called|아이 워즈 슬리핑 웬 유 콜드|aɪ wəz ˈsliːpɪŋ wen ju kɔːld|당신이 전화했을 때 자고 있었어요|',
+'What were you doing at nine?|왓 워 유 두잉 앳 나인|wʌt wər ju ˈduːɪŋ ət naɪn|9시에 뭐 하고 있었어요?|',
+'It was raining all day|잇 워즈 레이닝 올 데이|ɪt wəz ˈreɪnɪŋ ˈɔːl ˈdeɪ|하루 종일 비가 오고 있었어요|',
+'I used to smoke|아이 유스트 투 스모크|aɪ ˈjuːst tə ˈsmoʊk|예전엔 담배를 피웠어요|',
+'We used to be neighbors|위 유스트 투 비 네이버즈|wi ˈjuːst tə bi ˈneɪbərz|우리는 예전에 이웃이었어요|']),
+N(3,'전치사 at・on・in','시간: at + 시각, on + 요일·날짜, in + 월·년·계절. 장소: at + 지점, on + 표면 위, in + 안.',[
+'The meeting is at three|더 미팅 이즈 앳 쓰리|ðə ˈmiːtɪŋ ɪz ət ˈθriː|회의는 3시예요|',
+'My birthday is on Friday|마이 버쓰데이 이즈 온 프라이데이|maɪ ˈbɜːrθdeɪ ɪz ɑːn ˈfraɪdeɪ|제 생일은 금요일이에요|',
+'We got married in May|위 갓 매리드 인 메이|wi ɡɑːt ˈmærid ɪn meɪ|우리는 5월에 결혼했어요|',
+'Your keys are on the table|유어 키즈 아 온 더 테이블|jʊr ˈkiːz ɑːr ɑːn ðə ˈteɪbl|열쇠는 탁자 위에 있어요|',
+"I'm waiting at the bus stop|아임 웨이팅 앳 더 버스 스탑|aɪm ˈweɪtɪŋ ət ðə ˈbʌs ˈstɑːp|버스 정류장에서 기다리고 있어요|"]),
+N(3,'수량: some・any・much・many','some은 긍정문·권유, any는 부정문·질문. many + 셀 수 있는 복수, much + 셀 수 없는 명사, a lot of는 둘 다. a few(몇 개)와 a little(조금)도 같은 구분이에요.',[
+'Would you like some water?|우드 유 라이크 썸 워터|wʊd ju ˈlaɪk səm ˈwɔːtər|물 좀 드릴까요?|water → juice(주스)',
+"I don't have any money|아이 돈 해브 에니 머니|aɪ ˈdoʊnt hæv ˈeni ˈmʌni|돈이 하나도 없어요|",
+'How many people are coming?|하우 메니 피플 아 커밍|haʊ ˈmeni ˈpiːpl ɑːr ˈkʌmɪŋ|몇 명이 와요?|',
+"We don't have much time|위 돈 해브 머치 타임|wi ˈdoʊnt hæv ˈmʌtʃ ˈtaɪm|시간이 많지 않아요|",
+'I have a few questions|아이 해브 어 퓨 퀘스천스|aɪ hæv ə ˈfjuː ˈkwestʃənz|질문이 몇 개 있어요|']),
+N(4,'수동태','be + 과거분사 = ~되다, ~당하다. 누가 했는지 모르거나 중요하지 않을 때 써요. 행위자는 by로 밝혀요. 안내문과 업무 문서에 자주 나와요.',[
+'The meeting was canceled|더 미팅 워즈 캔슬드|ðə ˈmiːtɪŋ wəz ˈkænsld|회의가 취소됐어요|canceled → postponed(연기된)',
+'This building was built in 1990|디스 빌딩 워즈 빌트 인 나인틴나인티|ðɪs ˈbɪldɪŋ wəz ˈbɪlt ɪn ˌnaɪntiːnˈnaɪnti|이 건물은 1990년에 지어졌어요|',
+'Your order has been shipped|유어 오더 해즈 빈 쉽트|jʊr ˈɔːrdər hæz bɪn ˈʃɪpt|주문하신 상품이 발송됐습니다|',
+'Lunch will be provided|런치 윌 비 프러바이디드|ˈlʌntʃ wɪl bi prəˈvaɪdɪd|점심이 제공됩니다|',
+'The report was written by our team|더 리포트 워즈 리튼 바이 아워 팀|ðə rɪˈpɔːrt wəz ˈrɪtn baɪ ˈaʊər ˈtiːm|보고서는 저희 팀이 작성했어요|']),
+N(4,'관계대명사 who・which・that','명사 뒤에서 그 명사를 설명해요. 사람은 who·that, 사물은 which·that. 뒤에 주어 + 동사가 오면(목적격) 빼도 돼요.',[
+'I know a man who speaks five languages|아이 노우 어 맨 후 스픽스 파이브 랭귀지즈|aɪ ˈnoʊ ə ˈmæn ˈhuː ˈspiːks ˈfaɪv ˈlæŋɡwɪdʒɪz|5개 국어를 하는 남자를 알아요|',
+'The book that I bought is boring|더 북 댓 아이 보트 이즈 보링|ðə ˈbʊk ðæt aɪ bɔːt ɪz ˈbɔːrɪŋ|제가 산 책은 지루해요|',
+'Is this the file you need?|이즈 디스 더 파일 유 니드|ɪz ðɪs ðə ˈfaɪl ju ˈniːd|이게 필요한 파일이에요?|',
+'We need someone who can start today|위 니드 썸원 후 캔 스타트 투데이|wi ˈniːd ˈsʌmwʌn ˈhuː kən ˈstɑːrt təˈdeɪ|오늘 시작할 수 있는 사람이 필요해요|',
+'She works for a company that sells furniture|쉬 웍스 포 어 컴퍼니 댓 셀즈 퍼니처|ʃi ˈwɜːrks fər ə ˈkʌmpəni ðæt ˈselz ˈfɜːrnɪtʃər|그녀는 가구를 파는 회사에서 일해요|']),
+N(4,'현재완료진행','have/has been + -ing = (과거부터 지금까지) 계속 ~하고 있다. 얼마나 오래 했는지 말할 때 for·since와 함께 자주 써요.',[
+"I've been waiting for an hour|아이브 빈 웨이팅 포 언 아워|aɪv bɪn ˈweɪtɪŋ fər ən ˈaʊər|한 시간째 기다리고 있어요|",
+'How long have you been working here?|하우 롱 해브 유 빈 워킹 히어|haʊ ˈlɔːŋ hæv ju bɪn ˈwɜːrkɪŋ ˈhɪr|여기서 일한 지 얼마나 됐어요?|',
+"It's been raining since morning|잇츠 빈 레이닝 신스 모닝|ɪts bɪn ˈreɪnɪŋ sɪns ˈmɔːrnɪŋ|아침부터 계속 비가 와요|",
+"She's been studying all night|쉬즈 빈 스터딩 올 나잇|ʃiz bɪn ˈstʌdiɪŋ ˈɔːl ˈnaɪt|그녀는 밤새 공부하고 있어요|",
+"We've been talking about you|위브 빈 토킹 어바웃 유|wiv bɪn ˈtɔːkɪŋ əˈbaʊt ju|당신 얘기를 하고 있었어요|"]),
+N(4,'동사 + 사람 + to','ask·tell·want·advise·allow + 사람 + to + 동사원형 = ~에게 ~하라고(~하기를) ... 하다. 하지 말라고 할 때는 not to.',[
+'I want you to be happy|아이 원트 유 투 비 해피|aɪ ˈwɑːnt ju tə bi ˈhæpi|당신이 행복했으면 좋겠어요|',
+'She asked me to send the invoice|쉬 애스크트 미 투 센드 디 인보이스|ʃi ˈæskt mi tə send ði ˈɪnvɔɪs|그녀가 송장을 보내 달라고 했어요|',
+'He told us not to worry|히 톨드 어스 낫 투 워리|hi ˈtoʊld ʌs ˈnɑːt tə ˈwɜːri|그가 우리에게 걱정하지 말라고 했어요|',
+'The manager allowed him to leave early|더 매니저 얼라우드 힘 투 리브 얼리|ðə ˈmænɪdʒər əˈlaʊd hɪm tə liːv ˈɜːrli|매니저가 그를 일찍 퇴근하게 해 줬어요|',
+"We'd like you to join us|위드 라이크 유 투 조인 어스|wid ˈlaɪk ju tə dʒɔɪn ʌs|저희와 함께해 주시면 좋겠어요|"]),
+N(4,'접속사와 전치사','뜻이 같아도 뒤에 오는 말이 달라요. because·although·while + 주어 + 동사, because of·despite·during + 명사. TOEIC 단골이에요.',[
+'Although it was late, we kept working|올도 잇 워즈 레잇, 위 켑트 워킹|ɔːlˈðoʊ ɪt wəz ˈleɪt, wi ˈkept ˈwɜːrkɪŋ|늦었지만 우리는 계속 일했어요|',
+'Despite the rain, the event was a success|디스파이트 더 레인, 디 이벤트 워즈 어 석세스|dɪˈspaɪt ðə ˈreɪn, ði ɪˈvent wəz ə səkˈses|비가 왔는데도 행사는 성공적이었어요|',
+'The flight was delayed because of the weather|더 플라이트 워즈 딜레이드 비코즈 오브 더 웨더|ðə ˈflaɪt wəz dɪˈleɪd bɪˈkɔːz əv ðə ˈweðər|날씨 때문에 비행기가 지연됐어요|weather → traffic(교통)',
+'Please turn off your phone during the show|플리즈 턴 오프 유어 폰 듀어링 더 쇼|pliːz tɜːrn ˈɔːf jʊr ˈfoʊn ˈdʊrɪŋ ðə ˈʃoʊ|공연 중에는 휴대폰을 꺼 주세요|',
+"I'll clean while you cook|아일 클린 와일 유 쿡|aɪl kliːn ˈwaɪl ju ˈkʊk|당신이 요리하는 동안 저는 청소할게요|"]),
+N(4,'간접의문문','질문이 문장 안으로 들어가면 의문사 + 주어 + 동사 순서예요(do 없음). 의문사가 없으면 if나 whether(~인지)를 써요. 더 공손하게 들려요.',[
+'Do you know where the station is?|두 유 노우 웨어 더 스테이션 이즈|də ju ˈnoʊ ˈwer ðə ˈsteɪʃn ɪz|역이 어디인지 아세요?|station → hospital(병원)',
+"I don't know what he said|아이 돈 노우 왓 히 세드|aɪ ˈdoʊnt ˈnoʊ wʌt hi ˈsed|그가 뭐라고 했는지 모르겠어요|",
+'Could you tell me how much it costs?|쿠드 유 텔 미 하우 머치 잇 코스츠|kʊd ju ˈtel mi haʊ ˈmʌtʃ ɪt ˈkɔːsts|얼마인지 알려 주시겠어요?|',
+"I wonder if she's coming|아이 원더 이프 쉬즈 커밍|aɪ ˈwʌndər ɪf ʃiz ˈkʌmɪŋ|그녀가 올지 궁금해요|",
+"Let me check whether it's available|렛 미 체크 웨더 잇츠 어베일러블|ˈlet mi ˈtʃek ˈweðər ɪts əˈveɪləbl|이용할 수 있는지 확인해 볼게요|"]),
+N(5,'가정법 과거','지금 사실과 다른 상상: If + 과거형, 주어 + would + 동사원형. be는 were를 써요. I wish + 과거형 = ~라면 좋을 텐데.',[
+'If I had more time, I would travel|이프 아이 해드 모어 타임, 아이 우드 트래블|ɪf aɪ hæd ˈmɔːr ˈtaɪm, aɪ wʊd ˈtrævl|시간이 더 있다면 여행할 텐데요|',
+'If I were you, I would accept the offer|이프 아이 워 유, 아이 우드 억셉트 디 오퍼|ɪf aɪ wər ju, aɪ wʊd əkˈsept ði ˈɔːfər|제가 당신이라면 그 제안을 받아들이겠어요|',
+'What would you do if you lost your job?|왓 우드 유 두 이프 유 로스트 유어 잡|wʌt wʊd ju ˈduː ɪf ju ˈlɔːst jʊr ˈdʒɑːb|직장을 잃는다면 어떻게 할 거예요?|',
+'I wish I spoke French|아이 위시 아이 스포크 프렌치|aɪ ˈwɪʃ aɪ ˈspoʊk ˈfrentʃ|프랑스어를 할 줄 알면 좋을 텐데요|',
+'It would be better if we met in person|잇 우드 비 베터 이프 위 멧 인 퍼슨|ɪt wʊd bi ˈbetər ɪf wi ˈmet ɪn ˈpɜːrsn|직접 만나면 더 좋을 텐데요|']),
+N(5,'분사와 분사구문','-ing는 "~하는, ~하게 만드는", 과거분사는 "~된, ~하게 느끼는": boring(지루하게 하는), bored(지루한). 문장 앞의 분사는 접속사절을 줄인 거예요.',[
+'The results were surprising|더 리절츠 워 서프라이징|ðə rɪˈzʌlts wər sərˈpraɪzɪŋ|결과는 놀라웠어요|',
+"I'm interested in the position|아임 인터레스티드 인 더 포지션|aɪm ˈɪntrəstɪd ɪn ðə pəˈzɪʃn|그 자리에 관심이 있습니다|",
+'Please read the attached document|플리즈 리드 디 어태치트 다큐먼트|pliːz ˈriːd ði əˈtætʃt ˈdɑːkjəmənt|첨부된 문서를 읽어 주세요|attached → enclosed(동봉된)',
+'Walking home, I met an old friend|워킹 홈, 아이 멧 언 올드 프렌드|ˈwɔːkɪŋ ˈhoʊm, aɪ ˈmet ən ˈoʊld ˈfrend|집에 걸어가다가 옛 친구를 만났어요|',
+'Located near the airport, the hotel is convenient|로케이티드 니어 디 에어포트, 더 호텔 이즈 컨비니언트|ˈloʊkeɪtɪd nɪr ði ˈerpɔːrt, ðə hoʊˈtel ɪz kənˈviːniənt|공항 근처에 있어 그 호텔은 편리합니다|']),
+N(5,'관계사 what・where・why','what = ~하는 것(앞에 명사 없음). where = ~하는 곳, when = ~하는 때, why = ~하는 이유. 쉼표 + which는 앞 문장 전체를 받아요.',[
+"That's exactly what I need|댓츠 이그잭틀리 왓 아이 니드|ðæts ɪɡˈzæktli wʌt aɪ ˈniːd|그게 바로 제가 필요한 거예요|",
+'This is the office where I used to work|디스 이즈 디 오피스 웨어 아이 유스트 투 워크|ðɪs ɪz ði ˈɔːfɪs ˈwer aɪ ˈjuːst tə ˈwɜːrk|여기가 제가 예전에 일하던 사무실이에요|',
+'Tell me the reason why you left|텔 미 더 리즌 와이 유 레프트|ˈtel mi ðə ˈriːzn ˈwaɪ ju ˈleft|떠난 이유를 말해 주세요|',
+'He passed the test, which surprised everyone|히 패스트 더 테스트, 위치 서프라이즈드 에브리원|hi ˈpæst ðə ˈtest, ˈwɪtʃ sərˈpraɪzd ˈevriwʌn|그가 시험에 합격해서 모두가 놀랐어요|',
+'I remember the day when we met|아이 리멤버 더 데이 웬 위 멧|aɪ rɪˈmembər ðə ˈdeɪ wen wi ˈmet|우리가 만난 날을 기억해요|']),
+N(5,'사역동사 make・have・let・get','make(시키다)·have(맡기다)·let(허락하다) + 사람 + 동사원형. get은 + 사람 + to. have/get + 물건 + 과거분사 = (남이) ~하게 하다.',[
+'She made me laugh|쉬 메이드 미 래프|ʃi meɪd mi ˈlæf|그녀가 저를 웃게 했어요|laugh → cry(울다)',
+'Let me explain|렛 미 익스플레인|ˈlet mi ɪkˈspleɪn|제가 설명할게요|',
+"I'll have my assistant call you|아일 해브 마이 어시스턴트 콜 유|aɪl hæv maɪ əˈsɪstənt ˈkɔːl ju|비서에게 전화드리라고 하겠습니다|",
+'I had my car repaired|아이 해드 마이 카 리페어드|aɪ hæd maɪ kɑːr rɪˈperd|차를 수리 맡겼어요|',
+'I got him to change his mind|아이 갓 힘 투 체인지 히즈 마인드|aɪ ɡɑːt hɪm tə ˈtʃeɪndʒ hɪz ˈmaɪnd|그를 설득해서 마음을 바꾸게 했어요|']),
+N(5,'간접화법','남의 말을 옮길 때 시제를 한 칸 과거로: "I am busy" → He said he was busy. will → would, can → could. say + 내용, tell + 사람 + 내용.',[
+'He said he was busy|히 세드 히 워즈 비지|hi ˈsed hi wəz ˈbɪzi|그는 바쁘다고 했어요|busy → sick(아픈)',
+'She told me she would be late|쉬 톨드 미 쉬 우드 비 레잇|ʃi ˈtoʊld mi ʃi wʊd bi ˈleɪt|그녀는 늦을 거라고 저에게 말했어요|',
+"They said they couldn't come|데이 세드 데이 쿠든트 컴|ðeɪ ˈsed ðeɪ ˈkʊdənt ˈkʌm|그들은 못 온다고 했어요|",
+'He asked me where I lived|히 애스크트 미 웨어 아이 리브드|hi ˈæskt mi ˈwer aɪ ˈlɪvd|그는 제가 어디 사는지 물었어요|',
+'The client said the price was too high|더 클라이언트 세드 더 프라이스 워즈 투 하이|ðə ˈklaɪənt ˈsed ðə ˈpraɪs wəz ˈtuː ˈhaɪ|고객이 가격이 너무 높다고 했습니다|']),
+N(6,'가정법 과거완료','과거 사실과 반대되는 상상: If + had + 과거분사, 주어 + would have + 과거분사. should have + 과거분사 = ~했어야 했는데(후회).',[
+'If I had known, I would have called|이프 아이 해드 논, 아이 우드 해브 콜드|ɪf aɪ hæd noʊn, aɪ wʊd hæv kɔːld|알았더라면 전화했을 텐데요|',
+'We would have won if he had played|위 우드 해브 원 이프 히 해드 플레이드|wi wʊd hæv wʌn ɪf hi hæd pleɪd|그가 뛰었더라면 우리가 이겼을 거예요|',
+'You should have told me earlier|유 슈드 해브 톨드 미 얼리어|ju ʃʊd hæv ˈtoʊld mi ˈɜːrliər|더 일찍 말해 줬어야죠|',
+'I wish I had studied harder|아이 위시 아이 해드 스터디드 하더|aɪ ˈwɪʃ aɪ hæd ˈstʌdid ˈhɑːrdər|더 열심히 공부했더라면 좋았을 텐데요|',
+'Without your help, we would have failed|위다웃 유어 헬프, 위 우드 해브 페일드|wɪˈðaʊt jʊr ˈhelp, wi wʊd hæv feɪld|당신의 도움이 없었다면 우리는 실패했을 겁니다|']),
+N(6,'도치','never·rarely·not only·only 같은 말이 문장 앞에 나오면 뒤가 의문문 순서(조동사 + 주어)가 돼요. If를 뺀 Should you ... / Had I ... 도 도치예요.',[
+'Never have I seen such a mess|네버 해브 아이 씬 서치 어 메스|ˈnevər hæv aɪ ˈsiːn ˈsʌtʃ ə ˈmes|이렇게 엉망인 건 본 적이 없어요|',
+"Not only is it fast, but it's also cheap|낫 온리 이즈 잇 패스트, 벗 잇츠 올소 칩|ˈnɑːt ˈoʊnli ɪz ɪt fæst, bət ɪts ˈɔːlsoʊ ˈtʃiːp|빠를 뿐만 아니라 저렴하기도 해요|",
+'Rarely does he make mistakes|레얼리 더즈 히 메이크 미스테이크스|ˈrerli dəz hi ˈmeɪk mɪˈsteɪks|그는 좀처럼 실수하지 않습니다|',
+'Should you have any questions, please contact us|슈드 유 해브 에니 퀘스천스, 플리즈 칸택트 어스|ʃʊd ju hæv ˈeni ˈkwestʃənz, pliːz ˈkɑːntækt ʌs|문의 사항이 있으시면 연락 주십시오|',
+'Only then did I understand|온리 덴 디드 아이 언더스탠드|ˈoʊnli ðen dɪd aɪ ˌʌndərˈstænd|그제야 이해했습니다|']),
+N(6,'요구・제안의 that절','suggest·recommend·require·insist + that + 주어 + 동사원형. 주어가 he·she여도 -s가 안 붙어요. It is essential·important that 뒤도 같아요.',[
+'I suggest that he see a specialist|아이 서제스트 댓 히 씨 어 스페셜리스트|aɪ səɡˈdʒest ðæt hi ˈsiː ə ˈspeʃəlɪst|그가 전문의에게 진찰받기를 권합니다|',
+'The company requires that everyone wear a badge|더 컴퍼니 리콰이어즈 댓 에브리원 웨어 어 배지|ðə ˈkʌmpəni rɪˈkwaɪərz ðæt ˈevriwʌn ˈwer ə ˈbædʒ|회사는 모두가 명찰을 착용하도록 요구합니다|',
+'She insisted that we be on time|쉬 인시스티드 댓 위 비 온 타임|ʃi ɪnˈsɪstɪd ðæt wi bi ɑːn ˈtaɪm|그녀는 우리가 제시간에 와야 한다고 강조했습니다|',
+'It is essential that the form be signed|잇 이즈 이센셜 댓 더 폼 비 사인드|ɪt ɪz ɪˈsenʃəl ðæt ðə fɔːrm bi ˈsaɪnd|양식에 반드시 서명이 되어 있어야 합니다|',
+'We recommend that you book in advance|위 레커멘드 댓 유 북 인 어드밴스|wi ˌrekəˈmend ðæt ju ˈbʊk ɪn ədˈvæns|미리 예약하시기를 권장합니다|']));
 }
